@@ -1,0 +1,32 @@
+{
+  "categories": [
+    {
+      "id": "aznet",
+      "title": "Azure subnet math",
+      "subtitle": "CIDR, gateways, reserved addresses",
+      "icon": "calculate",
+      "endorsement": false
+    },
+    {
+      "id": "aznsg",
+      "title": "Network security groups",
+      "subtitle": "Rules, priorities, defaults",
+      "icon": "security",
+      "endorsement": false
+    },
+    {
+      "id": "azstore",
+      "title": "Storage redundancy",
+      "subtitle": "LRS, ZRS, GRS, GZRS",
+      "icon": "storage",
+      "endorsement": false
+    },
+    {
+      "id": "azgov",
+      "title": "RBAC and blueprint",
+      "subtitle": "Roles, scopes, exam domains",
+      "icon": "fact_check",
+      "endorsement": false
+    }
+  ]
+}

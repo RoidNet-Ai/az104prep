@@ -1,0 +1,291 @@
+{
+ "category": "aznsg",
+ "questions": [
+  {
+   "id": "nsg-001",
+   "q": "What priority range can an Azure network security group rule use?",
+   "choices": [
+    "1 to 100",
+    "1000 to 9000",
+    "0 to 65535",
+    "100 to 4096"
+   ],
+   "answer": 3,
+   "explanation": "Rule priority is a number between 100 and 4096.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-002",
+   "q": "Two NSG rules could match the same packet. Which one is applied?",
+   "choices": [
+    "The rule with the higher priority number",
+    "The inbound rule wins over outbound",
+    "The rule with the lower priority number",
+    "The rule created first"
+   ],
+   "answer": 2,
+   "explanation": "Rules are processed in priority order; lower numbers have higher priority and processing stops at the first match.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-003",
+   "q": "What happens once traffic matches an NSG rule?",
+   "choices": [
+    "The rule is logged and evaluation continues",
+    "Processing stops and no further rules are evaluated",
+    "All remaining rules are still evaluated",
+    "The packet is queued for review"
+   ],
+   "answer": 1,
+   "explanation": "Once traffic matches a rule, processing stops.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-004",
+   "q": "Which default inbound NSG rule allows traffic inside the virtual network, and at what priority?",
+   "choices": [
+    "DenyAllInbound at 65000",
+    "AllowVNetInBound at priority 65000",
+    "AllowVNetInBound at 100",
+    "AllowInternetInBound at 65000 in the default configuration"
+   ],
+   "answer": 1,
+   "explanation": "The default inbound rule AllowVNetInBound uses priority 65000.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-005",
+   "q": "Which default inbound rule lets Azure Load Balancer probes reach your VMs?",
+   "choices": [
+    "AllowInternetInBound at 65001",
+    "AllowVNetInBound at 65001",
+    "AllowAzureLoadBalancerInBound at 100",
+    "AllowAzureLoadBalancerInBound at priority 65001"
+   ],
+   "answer": 3,
+   "explanation": "AllowAzureLoadBalancerInBound is a default rule at priority 65001.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-006",
+   "q": "What is the final default inbound NSG rule and its priority?",
+   "choices": [
+    "AllowAllInbound at 65500",
+    "DenyVNetInbound at 65500",
+    "DenyAllInbound at 4096",
+    "DenyAllInbound at 65500"
+   ],
+   "answer": 3,
+   "explanation": "The last default inbound rule is DenyAllInbound at priority 65500.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-007",
+   "q": "Which default outbound rules does Azure create in every NSG?",
+   "choices": [
+    "Only DenyAllOutBound",
+    "AllowInternetOutBound only",
+    "AllowAllOutBound and DenyVNetOutBound for a typical deployment and the standard review",
+    "AllowVnetOutBound, AllowInternetOutBound and DenyAllOutBound"
+   ],
+   "answer": 3,
+   "explanation": "Defaults: AllowVnetOutBound (65000), AllowInternetOutBound (65001) and DenyAllOutBound (65500).",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-008",
+   "q": "Can the default NSG security rules be removed?",
+   "choices": [
+    "Yes, at any time",
+    "No, but you can override them with higher-priority custom rules",
+    "Yes, but only DenyAll rules",
+    "Only through a support ticket"
+   ],
+   "answer": 1,
+   "explanation": "Default rules cannot be removed, but you can override them by creating rules with higher priorities.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-009",
+   "q": "NSGs are stateful. If an outbound rule allows traffic to port 80, what inbound rule is needed for the response?",
+   "choices": [
+    "An inbound deny rule",
+    "None, the return traffic is allowed automatically",
+    "A matching inbound allow rule in the default configuration",
+    "A rule with priority 65500"
+   ],
+   "answer": 1,
+   "explanation": "NSGs are stateful via flow records; return traffic for an allowed connection needs no extra rule.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-010",
+   "q": "Which five values make up the five-tuple an NSG uses to evaluate traffic?",
+   "choices": [
+    "Username, source, destination, port and protocol",
+    "Source, destination, MAC address, port and priority",
+    "Source, source port, destination, destination port and protocol",
+    "Source, destination, protocol, VLAN and TTL"
+   ],
+   "answer": 2,
+   "explanation": "Rules are evaluated on source, source port, destination, destination port and protocol.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-011",
+   "q": "You remove the NSG rule that allowed an active SSH session. What happens to that session?",
+   "choices": [
+    "It is redirected to the load balancer in the default configuration",
+    "It is throttled",
+    "It stays connected; rules only affect new connections",
+    "It is dropped immediately"
+   ],
+   "answer": 2,
+   "explanation": "New or updated rules apply only to new connections; existing connections are unaffected.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-012",
+   "q": "What can you specify as the source or destination of an NSG rule?",
+   "choices": [
+    "Only DNS names",
+    "Any, an IP address, a CIDR block, a service tag or an application security group",
+    "Only CIDR blocks",
+    "Only single IP addresses for a typical deployment and the standard review and the standard review"
+   ],
+   "answer": 1,
+   "explanation": "Sources and destinations can be Any, an IP, a CIDR block, a service tag or an application security group.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-013",
+   "q": "What do augmented security rules let you combine into one rule?",
+   "choices": [
+    "Multiple service tags",
+    "Multiple explicit IP addresses, ranges and ports",
+    "Multiple application security groups",
+    "Multiple NSGs"
+   ],
+   "answer": 1,
+   "explanation": "Augmented rules combine multiple IP addresses, ranges and ports in a single rule; you cannot combine multiple service tags or application groups.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-014",
+   "q": "Which protocols can an NSG rule specify?",
+   "choices": [
+    "Only TCP, UDP and ICMP",
+    "TCP, UDP, ICMP, ESP, AH or Any",
+    "Any protocol including GRE for a typical deployment",
+    "Only TCP and UDP"
+   ],
+   "answer": 1,
+   "explanation": "Protocol can be TCP, UDP, ICMP, ESP, AH or Any; ESP and AH are only available via ARM templates, not the portal.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-015",
+   "q": "Can two NSG rules share the same priority and direction?",
+   "choices": [
+    "Yes, always",
+    "Yes, if the actions differ",
+    "No, that combination must be unique",
+    "Yes, on different subnets"
+   ],
+   "answer": 2,
+   "explanation": "You cannot create two security rules with the same priority and direction.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-016",
+   "q": "In the default rules, what do VirtualNetwork, AzureLoadBalancer and Internet represent?",
+   "choices": [
+    "Resource group names",
+    "DNS zones",
+    "Reserved MAC addresses as the platform documents",
+    "Service tags, not IP addresses"
+   ],
+   "answer": 3,
+   "explanation": "They are service tags rather than IP addresses.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-017",
+   "q": "For inbound traffic, when does an NSG process traffic relative to NAT translation?",
+   "choices": [
+    "During translation",
+    "Before translation",
+    "Translation never happens for a typical deployment and the standard review",
+    "After Azure translates public IPs to private IPs"
+   ],
+   "answer": 3,
+   "explanation": "For inbound traffic, NSGs process traffic after Azure translates public IP addresses to private IP addresses.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-018",
+   "q": "What is the maximum length of an NSG rule name?",
+   "choices": [
+    "128 characters",
+    "24 characters",
+    "64 characters",
+    "80 characters"
+   ],
+   "answer": 3,
+   "explanation": "The name can be up to 80 characters long.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-019",
+   "q": "What does the Any protocol value in an NSG rule cover?",
+   "choices": [
+    "All IP protocols as the platform documents",
+    "TCP, UDP and ICMP",
+    "Only TCP",
+    "TCP and UDP only"
+   ],
+   "answer": 1,
+   "explanation": "In the default rules, Any encompasses TCP, UDP and ICMP.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-020",
+   "q": "Where can you associate an NSG to filter VM traffic?",
+   "choices": [
+    "A subnet, a network interface, or both",
+    "Only a route table",
+    "Only a virtual network",
+    "Only a subnet"
+   ],
+   "answer": 0,
+   "explanation": "NSGs filter traffic for resources such as VMs when associated with the VM's subnet or network interface.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-021",
+   "q": "A rule must end with which character pattern per the naming rules?",
+   "choices": [
+    "A hyphen",
+    "A word character or an underscore",
+    "Any character in the default configuration",
+    "A digit only"
+   ],
+   "answer": 1,
+   "explanation": "The name must begin with a word character and end with a word character or an underscore.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-022",
+   "q": "If the source is subnet 10.0.1.0/24 and the destination subnet 10.0.2.0/24, whose NSG filters the traffic for a VM in 10.0.2.0/24?",
+   "choices": [
+    "Only the virtual network gateway in the default configuration and the standard review",
+    "The NSG associated with the destination VM's network interface or subnet",
+    "Only the source subnet's NSG",
+    "Neither NSG applies"
+   ],
+   "answer": 1,
+   "explanation": "The NSG filters traffic for the destination VM because it is associated with that VM's network interface.",
+   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  }
+ ]
+}

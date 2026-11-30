@@ -1,0 +1,19 @@
+Cloud Admin Exam Prep - Azure Administrator (AZ-104) practice
+
+Study for the Azure Administrator AZ-104 exam with original questions and a subnet calculator. Practice the networking math the exam expects, and learn the official domains and the services each one covers.
+
+✅ 88 original questions in 4 topics: Azure subnet math, network security groups, storage redundancy, RBAC governance and exam blueprint
+✅ Every question names its Microsoft Learn source and the date it was read
+✅ Subnet calculator: network, broadcast, gateway and usable hosts with the 5 Azure-reserved addresses
+✅ Facts come from the official AZ-104 study guide and Microsoft Learn articles
+✅ Short quizzes, a missed-question queue, a daily question and reminders
+✅ Works offline, no account needed
+✅ English and Arabic app
+
+📚 How it works
+
+Pick a topic, answer, and read the explanation with its source. Subnet answers are computed with Python's ipaddress module and each explanation shows the arithmetic.
+
+🔒 Private by design: your answers stay on your device.
+
+This is an independent study aid for exam preparation. It is not affiliated with, sponsored by or endorsed by Microsoft. Azure is a trademark of the Microsoft group of companies.

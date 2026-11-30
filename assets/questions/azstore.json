@@ -1,0 +1,187 @@
+{
+ "category": "azstore",
+ "questions": [
+  {
+   "id": "sto-001",
+   "q": "How does locally redundant storage (LRS) replicate your data?",
+   "choices": [
+    "To a single physical datacenter in the primary region",
+    "Across three availability zones as the platform documents",
+    "Across three regions",
+    "To a paired secondary region"
+   ],
+   "answer": 0,
+   "explanation": "LRS replicates data within your storage account to a single physical datacenter in the primary region.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-002",
+   "q": "What durability does LRS provide for objects over a given year?",
+   "choices": [
+    "100%",
+    "99.9999999999% (12 nines) in the default configuration",
+    "At least 99.999999999% (11 nines)",
+    "99.9% (3 nines)"
+   ],
+   "answer": 2,
+   "explanation": "LRS provides at least 11 nines of durability over a given year.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-003",
+   "q": "Which redundancy option is the lowest cost?",
+   "choices": [
+    "GRS",
+    "ZRS",
+    "LRS",
+    "GZRS"
+   ],
+   "answer": 2,
+   "explanation": "LRS is the lowest-cost redundancy option and offers the least durability.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-004",
+   "q": "How does zone-redundant storage (ZRS) replicate data?",
+   "choices": [
+    "To three datacenters in one zone",
+    "To a single datacenter",
+    "Asynchronously to a paired region for a typical deployment and the standard review",
+    "Synchronously across three or more availability zones in the primary region"
+   ],
+   "answer": 3,
+   "explanation": "ZRS replicates to three or more availability zones in the primary region, each with independent power, cooling and networking.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-005",
+   "q": "What durability does ZRS provide over a given year?",
+   "choices": [
+    "11 nines",
+    "99.99% (4 nines)",
+    "16 nines",
+    "At least 99.9999999999% (12 nines)"
+   ],
+   "answer": 3,
+   "explanation": "ZRS offers at least 12 nines of durability over a given year.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-006",
+   "q": "When does a write to a ZRS storage account return successfully?",
+   "choices": [
+    "After one zone acknowledges",
+    "Immediately, before replication as the platform documents and the standard review",
+    "After geo-replication completes",
+    "Only after the data is written to replicas across the availability zones"
+   ],
+   "answer": 3,
+   "explanation": "A ZRS write is synchronous and returns only after data is written to all replicas across the zones (or all available zones).",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-007",
+   "q": "Which redundancy option does Microsoft recommend for high availability in the primary region?",
+   "choices": [
+    "RA-GRS only",
+    "None, all are equal",
+    "LRS",
+    "ZRS"
+   ],
+   "answer": 3,
+   "explanation": "Microsoft recommends ZRS for scenarios that require high availability in the primary region.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-008",
+   "q": "Your data must stay within one region for governance. Which options fit?",
+   "choices": [
+    "Only GRS",
+    "Only RA-GZRS",
+    "GRS or GZRS",
+    "LRS or ZRS"
+   ],
+   "answer": 3,
+   "explanation": "Microsoft lists LRS (and ZRS) for scenarios restricted to replicating data only within a region; geo options replicate to another region.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-009",
+   "q": "What happens to LRS data if a disaster such as a fire destroys the datacenter?",
+   "choices": [
+    "All replicas might be lost or unrecoverable",
+    "Data is restored from the secondary zone",
+    "Data fails over to a paired region automatically",
+    "Nothing, LRS survives region loss"
+   ],
+   "answer": 0,
+   "explanation": "With LRS, a disaster in the datacenter can lose or make unrecoverable all replicas; Microsoft recommends ZRS, GRS or GZRS to mitigate.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-010",
+   "q": "What do geo-redundant storage (GRS) and geo-zone-redundant storage (GZRS) add over LRS and ZRS?",
+   "choices": [
+    "Faster local reads",
+    "Replication to a secondary region",
+    "Lower cost",
+    "Support for unmanaged disks"
+   ],
+   "answer": 1,
+   "explanation": "GRS and GZRS are the secondary-region redundancy options; GZRS combines zone redundancy in the primary with geo-replication.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-011",
+   "q": "Which redundancy option does Microsoft recommend for Azure Files workloads?",
+   "choices": [
+    "GRS",
+    "GZRS",
+    "ZRS",
+    "LRS"
+   ],
+   "answer": 2,
+   "explanation": "Microsoft recommends ZRS for Azure Files workloads; if a zone is unavailable, no remounting of file shares is required.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-012",
+   "q": "Which redundancy option is a good choice when stored data can be easily reconstructed after a loss?",
+   "choices": [
+    "RA-GZRS",
+    "ZRS",
+    "LRS",
+    "GZRS"
+   ],
+   "answer": 2,
+   "explanation": "Microsoft lists easily reconstructable data as a good LRS scenario.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-013",
+   "q": "How do replicas behave for deletions and overwrites in storage redundancy?",
+   "choices": [
+    "All replicas reflect the same current state, so deletions and overwrites apply to every copy",
+    "Overwrites wait for manual approval",
+    "Deletions only apply to the primary replica",
+    "Replicas keep a 30-day history"
+   ],
+   "answer": 0,
+   "explanation": "All replicas reflect the same current state: redundancy protects against hardware failure, not data-modifying operations.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-014",
+   "q": "What does redundancy in Azure Storage protect against?",
+   "choices": [
+    "Application bugs",
+    "Ransomware",
+    "Hardware failure such as drive, server and rack failures",
+    "Accidental deletion as the platform documents and the standard review"
+   ],
+   "answer": 2,
+   "explanation": "Redundancy protects against hardware failure, not against data-modifying operations.",
+   "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  }
+ ]
+}

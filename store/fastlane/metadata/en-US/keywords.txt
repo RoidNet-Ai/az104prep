@@ -1,0 +1,1 @@
+azure administrator,az-104,cloud admin,subnet calculator,nsg,rbac,azure exam
