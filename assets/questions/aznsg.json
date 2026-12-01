@@ -286,6 +286,19 @@
    "answer": 1,
    "explanation": "The NSG filters traffic for the destination VM because it is associated with that VM's network interface.",
    "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read Nov 30 2026)"
+  },
+  {
+   "id": "nsg-023",
+   "q": "For inbound traffic, Azure processes the network security group associated with the subnet:",
+   "choices": [
+    "after the one on the network interface",
+    "only on weekends",
+    "in random order",
+    "before the one on the network interface"
+   ],
+   "answer": 3,
+   "explanation": "For inbound traffic, the subnet NSG rules are processed first, then the network interface NSG rules; outbound is the reverse order.",
+   "source": "How network security groups work (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works, read Dec 1 2026)"
   }
  ]
 }

@@ -234,6 +234,32 @@
    "answer": 2,
    "explanation": "KQL is a read-only request that processes data and returns results; it can analyze millions of records quickly.",
    "source": "Azure Monitor Logs overview (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-019",
+   "q": "How long does Azure Monitor store platform and custom metrics?",
+   "choices": [
+    "93 days",
+    "30 days",
+    "7 days",
+    "one year"
+   ],
+   "answer": 0,
+   "explanation": "Platform and custom metrics are stored for 93 days.",
+   "source": "Azure Monitor metrics overview (https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-platform-metrics, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-020",
+   "q": "On a single Metrics chart, how much data can you query at one time?",
+   "choices": [
+    "93 days",
+    "14 days",
+    "30 days",
+    "60 days"
+   ],
+   "answer": 2,
+   "explanation": "Although metrics are stored for 93 days, a single chart can query a maximum of 30 days of data; you can pan to see the full retention window.",
+   "source": "Azure Monitor metrics overview (https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-platform-metrics, read Dec 1 2026)"
   }
  ]
 }

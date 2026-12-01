@@ -234,6 +234,32 @@
    "answer": 2,
    "explanation": "The account default access tier can be set to hot, cool, or cold; the archive tier is set per blob, not as an account default.",
    "source": "Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "sto-019",
+   "q": "Locally redundant storage (LRS) replicates data to:",
+   "choices": [
+    "a single datacenter in the primary region",
+    "a paired secondary region in the same geography",
+    "three availability zones",
+    "two datacenters"
+   ],
+   "answer": 0,
+   "explanation": "LRS replicates data to a single physical datacenter in the primary region and is the lowest-cost redundancy option.",
+   "source": "Azure Storage redundancy (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Dec 1 2026)"
+  },
+  {
+   "id": "sto-020",
+   "q": "A write to a ZRS storage account succeeds only after the data is written to replicas across:",
+   "choices": [
+    "two datacenters in separate regions",
+    "one datacenter",
+    "five racks",
+    "three availability zones"
+   ],
+   "answer": 3,
+   "explanation": "ZRS writes are synchronous across replicas in three availability zones.",
+   "source": "Azure Storage redundancy (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Dec 1 2026)"
   }
  ]
 }

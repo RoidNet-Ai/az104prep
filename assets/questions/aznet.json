@@ -364,6 +364,19 @@
    "answer": 3,
    "explanation": "The FAQ states virtual networks do not support multicast or broadcast.",
    "source": "Azure Virtual Network FAQ (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq, read Nov 30 2026)"
+  },
+  {
+   "id": "net-029",
+   "q": "Virtual network peering routes traffic between virtual networks privately through:",
+   "choices": [
+    "IPv4 addresses",
+    "public gateways",
+    "NAT devices",
+    "VPN clients"
+   ],
+   "answer": 0,
+   "explanation": "Peering connects virtual networks and routes traffic between them privately through IPv4 addresses, including across regions with global virtual network peering.",
+   "source": "Azure Virtual Network FAQ (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq, read Dec 1 2026)"
   }
  ]
 }

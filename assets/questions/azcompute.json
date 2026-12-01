@@ -286,6 +286,19 @@
    "answer": 1,
    "explanation": "Encryption at host encrypts data stored on the VM host, covering the OS disk and temporary disks.",
    "source": "Encryption at host for Azure VMs (https://learn.microsoft.com/en-us/azure/virtual-machines/disks-enable-host-based-encryption-portal, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-023",
+   "q": "An availability set can have up to how many fault domains and update domains?",
+   "choices": [
+    "2 fault domains and 5 update domains",
+    "10 fault domains and 10 update domains",
+    "3 fault domains and 20 update domains",
+    "1 fault domain and 1 update domain"
+   ],
+   "answer": 2,
+   "explanation": "Each availability set can have up to 3 fault domains and 20 update domains, fixed at creation.",
+   "source": "Availability sets overview (https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview, read Dec 1 2026)"
   }
  ]
 }

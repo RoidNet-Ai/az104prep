@@ -390,6 +390,19 @@
    "answer": 1,
    "explanation": "Azure Advisor analyzes your configuration and usage and recommends improvements across cost, security, reliability, performance and operational excellence.",
    "source": "Introduction to Azure Advisor (https://learn.microsoft.com/en-us/azure/advisor/advisor-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "gov-031",
+   "q": "Which Azure RBAC built-in role grants full access to manage all resources but does not allow assigning roles to others?",
+   "choices": [
+    "Owner",
+    "Reader",
+    "Contributor",
+    "User Access Administrator"
+   ],
+   "answer": 2,
+   "explanation": "Contributor grants full access to manage all resources but does not allow you to assign roles in Azure RBAC; Owner can also assign roles.",
+   "source": "Azure RBAC built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read Dec 1 2026)"
   }
  ]
 }
