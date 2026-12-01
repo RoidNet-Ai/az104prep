@@ -87,7 +87,7 @@ class Strings {
       'smartEmpty': 'Nothing here yet. Answer some questions first.',
       'homePassChance': 'Practice progress estimate',
       'homePassChanceNeed': 'Answer 20 questions to see the estimate',
-      'homePassChanceNote': 'Based on accuracy and how much you covered. An estimate, not a promise.',
+      'homePassChanceNote': 'Based on accuracy and how much you covered. Your own practice accuracy, not a prediction.',
       'practiceStart': 'Start practice',
       'practiceAll': 'All questions',
       'practiceUnseen': 'Unseen only',
