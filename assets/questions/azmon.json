@@ -182,6 +182,58 @@
    "answer": 1,
    "explanation": "The RPO is the maximum acceptable period in which data might be lost, used to plan backup and replication schedules.",
    "source": "About Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-015",
+   "q": "What is a Log Analytics workspace in Azure Monitor?",
+   "choices": [
+    "A data store that holds the tables into which log data is collected",
+    "A virtual machine image gallery",
+    "A public DNS zone for log endpoints",
+    "A billing export container"
+   ],
+   "answer": 0,
+   "explanation": "A Log Analytics workspace is the primary Azure Monitor Logs resource: a data store holding tables into which you collect data.",
+   "source": "Azure Monitor Logs overview (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-016",
+   "q": "A log search alert rule in Azure Monitor fires when",
+   "choices": [
+    "any VM reboots",
+    "the subscription billing cycle ends",
+    "a particular condition occurs, to send a notification or take automated action",
+    "a new region becomes available"
+   ],
+   "answer": 2,
+   "explanation": "A log search alert rule (or a metric alert) sends a notification or takes automated action when a particular condition occurs.",
+   "source": "Azure Monitor Logs overview (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-017",
+   "q": "What do summary rules in a Log Analytics workspace do?",
+   "choices": [
+    "delete old tables on a schedule",
+    "aggregate data from one or more tables as the data arrives, improving query performance",
+    "encrypt all log data at rest",
+    "block writes from non-Azure sources"
+   ],
+   "answer": 1,
+   "explanation": "Summary rules aggregate data from one or more tables as the data arrives; querying the summarized custom table improves query performance and reduces errors and timeouts.",
+   "source": "Azure Monitor Logs overview (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-018",
+   "q": "In Azure Monitor, Kusto Query Language (KQL) queries are",
+   "choices": [
+    "read-write scripts that can alter tables",
+    "control-plane templates",
+    "read-only requests that process data and return results",
+    "compiled only inside VMs"
+   ],
+   "answer": 2,
+   "explanation": "KQL is a read-only request that processes data and returns results; it can analyze millions of records quickly.",
+   "source": "Azure Monitor Logs overview (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs, read Dec 1 2026)"
   }
  ]
 }

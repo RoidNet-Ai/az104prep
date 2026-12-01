@@ -15,7 +15,7 @@ class QuestionRepository {
 
   List<QuizCategory>? _categories;
   final Map<String, List<Question>> _cache = {};
-  final Random _rng = Random();
+  final Random _rng = Random(42); // fixed seed: deterministic golden screenshots
 
   /// Categories with fewer questions than this are hidden everywhere until
   /// they are filled, so users never see a nearly empty endorsement test.

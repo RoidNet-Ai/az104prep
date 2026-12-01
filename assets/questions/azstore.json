@@ -182,6 +182,58 @@
    "answer": 2,
    "explanation": "Redundancy protects against hardware failure, not against data-modifying operations.",
    "source": "Data redundancy - Azure Storage (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy, read Nov 30 2026)"
+  },
+  {
+   "id": "sto-015",
+   "q": "Which access tier is the offline tier with the lowest storage cost?",
+   "choices": [
+    "Hot tier",
+    "Archive tier",
+    "Cool tier",
+    "Cold tier"
+   ],
+   "answer": 1,
+   "explanation": "The archive tier is an offline tier for rarely accessed data and has the lowest storage cost, with higher retrieval costs and latency.",
+   "source": "Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "sto-016",
+   "q": "To read a blob that is in the archive tier, you must first",
+   "choices": [
+    "enable soft delete on the account",
+    "switch the account to zone-redundant storage",
+    "register the Storage resource provider",
+    "rehydrate it to an online tier such as hot, cool, or cold"
+   ],
+   "answer": 3,
+   "explanation": "While a blob is in the archive tier it cannot be read or modified; you must first rehydrate it to an online tier (hot, cool, or cold).",
+   "source": "Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "sto-017",
+   "q": "How long must data remain in the archive tier to avoid an early deletion charge?",
+   "choices": [
+    "At least 180 days",
+    "At least 30 days",
+    "At least 90 days",
+    "At least 7 days"
+   ],
+   "answer": 0,
+   "explanation": "Data must remain in the archive tier for at least 180 days; deleting or rehydrating earlier incurs a prorated early deletion charge.",
+   "source": "Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "sto-018",
+   "q": "The default access tier setting of a storage account can be set to",
+   "choices": [
+    "hot or archive only",
+    "any of hot, cool, cold, or archive",
+    "hot, cool, or cold",
+    "cold or archive only"
+   ],
+   "answer": 2,
+   "explanation": "The account default access tier can be set to hot, cool, or cold; the archive tier is set per blob, not as an account default.",
+   "source": "Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview, read Dec 1 2026)"
   }
  ]
 }
