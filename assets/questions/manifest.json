@@ -27,6 +27,20 @@
       "subtitle": "Roles, scopes, exam domains",
       "icon": "fact_check",
       "endorsement": false
+    },
+    {
+      "id": "azcompute",
+      "title": "Compute and App Service",
+      "subtitle": "VMs, containers, templates",
+      "icon": "computer",
+      "endorsement": false
+    },
+    {
+      "id": "azmon",
+      "title": "Monitor and backup",
+      "subtitle": "Metrics, logs, recovery",
+      "icon": "monitor_heart",
+      "endorsement": false
     }
   ]
 }

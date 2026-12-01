@@ -312,6 +312,84 @@
    "answer": 2,
    "explanation": "Manage costs by using alerts, budgets and Azure Advisor recommendations.",
    "source": "Study guide for Exam AZ-104: Microsoft Azure Administrator (https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104, read Nov 30 2026)"
+  },
+  {
+   "id": "gov-025",
+   "q": "What does Azure Policy do?",
+   "choices": [
+    "Creates and assigns rules that keep resources compliant",
+    "Stores secrets in a hardware security module",
+    "Monitors the uptime of each virtual machine",
+    "Moves resources between regions automatically"
+   ],
+   "answer": 0,
+   "explanation": "Azure Policy creates, assigns and manages policy definitions that enforce rules and effects over your resources.",
+   "source": "What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "gov-026",
+   "q": "What does a CanNotDelete resource lock prevent?",
+   "choices": [
+    "Reading the properties of the resource",
+    "Deleting the protected resource until the lock is removed",
+    "Moving the resource to another region",
+    "Tagging the resource with new values"
+   ],
+   "answer": 1,
+   "explanation": "A CanNotDelete lock lets authorized users read and modify a resource but blocks deletion until the lock is removed.",
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read Dec 1 2026)"
+  },
+  {
+   "id": "gov-027",
+   "q": "What are management groups used for?",
+   "choices": [
+    "Caching content close to end users",
+    "Grouping virtual machines by operating system",
+    "Organizing subscriptions into a hierarchy for governance at scale",
+    "Encrypting disks with customer-managed keys"
+   ],
+   "answer": 2,
+   "explanation": "Management groups organize subscriptions into a hierarchy so policies and access can be applied at scale.",
+   "source": "What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "gov-028",
+   "q": "What do budgets in Microsoft Cost Management provide?",
+   "choices": [
+    "Encryption keys for storage accounts",
+    "Automatic refunds for unused reservations",
+    "Free support for production workloads",
+    "Spending thresholds that trigger alerts when approached"
+   ],
+   "answer": 3,
+   "explanation": "Budgets let you set spending limits and alert stakeholders when costs approach or exceed the threshold.",
+   "source": "Create and manage budgets (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets, read Dec 1 2026)"
+  },
+  {
+   "id": "gov-029",
+   "q": "What are tags in Azure?",
+   "choices": [
+    "Name-value pairs that help organize resources and billing",
+    "Firewall rules applied to subnets",
+    "Backup schedules for virtual machines",
+    "Licenses assigned to users"
+   ],
+   "answer": 0,
+   "explanation": "Tags are name-value pairs applied to resources so you can organize them and track costs.",
+   "source": "Use tags to organize Azure resources (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources, read Dec 1 2026)"
+  },
+  {
+   "id": "gov-030",
+   "q": "What does Azure Advisor recommend?",
+   "choices": [
+    "New default passwords for each user",
+    "Improvements for cost, security, reliability and performance",
+    "The cheapest region for every workload",
+    "Which employees should get admin rights"
+   ],
+   "answer": 1,
+   "explanation": "Azure Advisor analyzes your configuration and usage and recommends improvements across cost, security, reliability, performance and operational excellence.",
+   "source": "Introduction to Azure Advisor (https://learn.microsoft.com/en-us/azure/advisor/advisor-overview, read Dec 1 2026)"
   }
  ]
 }

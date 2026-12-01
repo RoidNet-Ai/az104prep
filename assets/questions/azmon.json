@@ -1,0 +1,187 @@
+{
+ "category": "azmon",
+ "questions": [
+  {
+   "id": "mon-001",
+   "q": "What two main types of data does Azure Monitor collect?",
+   "choices": [
+    "Metrics and logs from Azure resources",
+    "Only billing records and cost invoices",
+    "Only guest operating system files",
+    "Only network packet captures"
+   ],
+   "answer": 0,
+   "explanation": "Azure Monitor collects metrics, which are numeric time series, and logs, which are records you query and analyze.",
+   "source": "Azure Monitor overview (https://learn.microsoft.com/en-us/azure/azure-monitor/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-002",
+   "q": "How do metrics differ from logs in Azure Monitor?",
+   "choices": [
+    "Metrics are stored for many years; logs always expire after a single day",
+    "Metrics are numeric time series; logs are records queried with KQL",
+    "Metrics cost nothing; logs are always free",
+    "Metrics apply to networks; logs apply only to storage"
+   ],
+   "answer": 1,
+   "explanation": "Metrics are lightweight numeric time series suited to near-real-time alerting, while logs are rich records analyzed with KQL.",
+   "source": "Azure Monitor overview (https://learn.microsoft.com/en-us/azure/azure-monitor/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-003",
+   "q": "Which query language does Azure Monitor Logs (Log Analytics) use?",
+   "choices": [
+    "XPath",
+    "Transact-SQL statements only",
+    "Kusto Query Language (KQL)",
+    "GraphQL"
+   ],
+   "answer": 2,
+   "explanation": "Azure Monitor Logs are queried with the Kusto Query Language (KQL).",
+   "source": "Log Analytics in Azure Monitor overview (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-004",
+   "q": "In Azure Monitor, what does an action group define?",
+   "choices": [
+    "The complete list of resources a single dashboard can display",
+    "The threshold value of each metric alert",
+    "The retention period for activity logs",
+    "Who gets notified and what actions run when an alert fires"
+   ],
+   "answer": 3,
+   "explanation": "An action group defines the notifications and actions, such as email or automation, that run when an alert fires.",
+   "source": "Action groups in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-005",
+   "q": "What does Azure Network Watcher provide?",
+   "choices": [
+    "Tools to monitor and diagnose network connectivity and traffic",
+    "A fully managed firewall shared across all of your subscriptions",
+    "A content delivery network for web apps",
+    "A private DNS zone hosting service"
+   ],
+   "answer": 0,
+   "explanation": "Azure Network Watcher provides tools to monitor, diagnose and view metrics and logs for network resources.",
+   "source": "What is Azure Network Watcher? (https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-006",
+   "q": "What is a Recovery Services vault used for?",
+   "choices": [
+    "Hosting DNS zones for private networks",
+    "Storing backup data and recovery points for Azure Backup and Site Recovery",
+    "Running containerized microservices",
+    "Caching virtual machine images"
+   ],
+   "answer": 1,
+   "explanation": "A Recovery Services vault stores backup data such as recovery points for Azure Backup and replicated data for Azure Site Recovery.",
+   "source": "Recovery Services vaults overview (https://learn.microsoft.com/en-us/azure/backup/backup-azure-recovery-services-vault-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-007",
+   "q": "What does a backup policy define?",
+   "choices": [
+    "The network routes between two regions",
+    "The administrator password of each virtual machine deployed",
+    "When backups run and how long recovery points are kept",
+    "The price tier of the storage account"
+   ],
+   "answer": 2,
+   "explanation": "A backup policy defines the backup schedule and the retention of recovery points.",
+   "source": "Azure Backup overview (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-008",
+   "q": "What does Azure Site Recovery do?",
+   "choices": [
+    "Encrypts secrets in a hardware module",
+    "Monitors application performance with distributed end-to-end tracing",
+    "Builds container images in the cloud",
+    "Replicates workloads to a secondary location for disaster recovery"
+   ],
+   "answer": 3,
+   "explanation": "Azure Site Recovery replicates workloads running on physical and virtual machines to a secondary site for disaster recovery.",
+   "source": "About Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-009",
+   "q": "What is the purpose of a test failover in Azure Site Recovery?",
+   "choices": [
+    "To validate recovery without affecting production workloads",
+    "To delete old recovery points and save cost",
+    "To speed up the ongoing replication traffic to the secondary region",
+    "To upgrade the guest operating system"
+   ],
+   "answer": 0,
+   "explanation": "A test failover validates that machines come up correctly in the target environment without impacting the production workload.",
+   "source": "Run a disaster recovery drill (test failover) (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-010",
+   "q": "What does Application Insights monitor?",
+   "choices": [
+    "The license compliance status of all Windows servers",
+    "The performance and usage of live applications",
+    "The physical temperature of datacenters",
+    "The staff count of the organization"
+   ],
+   "answer": 1,
+   "explanation": "Application Insights monitors live applications, collecting performance, availability and usage telemetry.",
+   "source": "Application Insights overview (https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-011",
+   "q": "What do diagnostic settings control in Azure Monitor?",
+   "choices": [
+    "The replication mode of a storage account",
+    "Which users can sign in to the Azure portal",
+    "Where platform logs and metrics are sent, such as Log Analytics or a storage account",
+    "The automatic scaling of an App Service plan"
+   ],
+   "answer": 2,
+   "explanation": "Diagnostic settings route platform logs and metrics to destinations such as a Log Analytics workspace, storage account or event hub.",
+   "source": "Diagnostic settings in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-012",
+   "q": "What does VM insights provide in Azure Monitor?",
+   "choices": [
+    "A way to resize VMs with no downtime",
+    "Automatic patching of the guest operating system each month",
+    "Free backups for every virtual machine",
+    "Performance and dependency monitoring for virtual machines"
+   ],
+   "answer": 3,
+   "explanation": "VM insights monitors the performance and health of virtual machines and maps their dependencies.",
+   "source": "VM insights overview (https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-013",
+   "q": "What can alert processing rules do in Azure Monitor?",
+   "choices": [
+    "Apply actions such as suppression to alerts at scale",
+    "Write new metric data into Log Analytics",
+    "Permanently change the severity level of past fired alerts",
+    "Create new resource groups automatically"
+   ],
+   "answer": 0,
+   "explanation": "Alert processing rules apply actions, such as suppressing notifications, to alerts as they fire at scale.",
+   "source": "Alert processing rules in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules, read Dec 1 2026)"
+  },
+  {
+   "id": "mon-014",
+   "q": "What does a recovery point objective (RPO) describe?",
+   "choices": [
+    "The maximum time allowed for restoring the full service",
+    "The maximum acceptable data loss measured in time",
+    "The number of backups kept per year",
+    "The bandwidth used by replication"
+   ],
+   "answer": 1,
+   "explanation": "The RPO is the maximum acceptable period in which data might be lost, used to plan backup and replication schedules.",
+   "source": "About Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read Dec 1 2026)"
+  }
+ ]
+}

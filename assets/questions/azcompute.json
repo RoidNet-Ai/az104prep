@@ -1,0 +1,291 @@
+{
+ "category": "azcompute",
+ "questions": [
+  {
+   "id": "cmp-001",
+   "q": "What does an availability set protect virtual machines against?",
+   "choices": [
+    "Hardware and maintenance events within a datacenter",
+    "Regional disasters that take down a whole region",
+    "Network outages between two Azure regions",
+    "Accidental deletion of files in a storage account"
+   ],
+   "answer": 0,
+   "explanation": "An availability set spreads VMs across fault domains and update domains inside one datacenter to protect against hardware and maintenance events.",
+   "source": "Azure availability sets (https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-002",
+   "q": "What do fault domains in an availability set represent?",
+   "choices": [
+    "Regions paired for disaster recovery purposes",
+    "Groups of VMs that share power and networking",
+    "Billing boundaries for each subscription",
+    "Separate versions of the same VM image"
+   ],
+   "answer": 1,
+   "explanation": "Fault domains are groups of VMs that share a common power source and network switch, so a hardware failure affects only one domain.",
+   "source": "Azure availability sets (https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-003",
+   "q": "What do update domains control in an availability set?",
+   "choices": [
+    "Which regions receive brand new Azure platform features first",
+    "Which VMs share the same public IP address",
+    "Which VMs are rebooted together during planned maintenance",
+    "Which users can restart each virtual machine"
+   ],
+   "answer": 2,
+   "explanation": "Update domains group VMs so planned maintenance reboots only one group at a time.",
+   "source": "Azure availability sets (https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-004",
+   "q": "What is an availability zone in Azure?",
+   "choices": [
+    "A folder that groups related resource groups",
+    "A billing region for reserved instances",
+    "A network security boundary around a subnet",
+    "A physically separate location within an Azure region"
+   ],
+   "answer": 3,
+   "explanation": "Availability zones are physically separate datacenter locations within a region, each with independent power, cooling and networking.",
+   "source": "What are Azure availability zones? (https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-005",
+   "q": "Which Azure service runs containers without requiring you to manage servers or a cluster?",
+   "choices": [
+    "Azure Container Instances",
+    "Azure Virtual Machine Scale Sets",
+    "Azure Dedicated Host",
+    "Azure Batch"
+   ],
+   "answer": 0,
+   "explanation": "Azure Container Instances runs containers on demand without managing virtual machines or adopting an orchestrator.",
+   "source": "What is Azure Container Instances? (https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-006",
+   "q": "What does Azure Kubernetes Service (AKS) provide?",
+   "choices": [
+    "A serverless platform that runs only a single container instance at a time",
+    "A managed Kubernetes cluster where Azure handles the control plane",
+    "A physical server dedicated to one customer",
+    "A file share service backed by Azure Storage"
+   ],
+   "answer": 1,
+   "explanation": "AKS is a managed Kubernetes service; Microsoft manages the control plane while you manage the agent nodes.",
+   "source": "What is Azure Kubernetes Service? (https://learn.microsoft.com/en-us/azure/aks/intro-kubernetes, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-007",
+   "q": "Which service runs containerized apps with event-driven scaling down to zero instances?",
+   "choices": [
+    "Azure Batch",
+    "Azure Container Registry",
+    "Azure Container Apps",
+    "Azure Virtual Desktop"
+   ],
+   "answer": 2,
+   "explanation": "Azure Container Apps runs containerized applications with event-driven autoscaling that can scale to zero.",
+   "source": "Azure Container Apps overview (https://learn.microsoft.com/en-us/azure/container-apps/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-008",
+   "q": "What does an App Service plan define?",
+   "choices": [
+    "The backup schedule for every Azure Storage account in the subscription",
+    "The source code repository for each deployment",
+    "The DNS zone used by the application",
+    "The compute resources, region and size for the apps it hosts"
+   ],
+   "answer": 3,
+   "explanation": "An App Service plan defines the region, number and size of the compute resources that host your apps.",
+   "source": "App Service plans overview (https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-009",
+   "q": "What is the main benefit of App Service deployment slots?",
+   "choices": [
+    "Swapping a staged app into production with no downtime",
+    "Running the app free of charge for one year",
+    "Deploying the app to several regions at once automatically",
+    "Removing the need for an App Service plan"
+   ],
+   "answer": 0,
+   "explanation": "Deployment slots let you stage and validate a build, then swap it into production with no downtime.",
+   "source": "Set up staging environments in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-010",
+   "q": "What is an Azure Resource Manager (ARM) template?",
+   "choices": [
+    "A script that must run imperatively on each resource",
+    "Declarative JSON that defines the resources to deploy",
+    "A monitoring dashboard for resource health",
+    "A pricing worksheet for a subscription"
+   ],
+   "answer": 1,
+   "explanation": "An ARM template is declarative JSON that defines the infrastructure and configuration to deploy.",
+   "source": "What are ARM templates? (https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-011",
+   "q": "How does Bicep relate to ARM templates?",
+   "choices": [
+    "Bicep is a runtime that hosts container images",
+    "Bicep replaces the need for any Azure subscription",
+    "Bicep is a language that compiles into ARM JSON templates",
+    "Bicep is a command used only for billing exports"
+   ],
+   "answer": 2,
+   "explanation": "Bicep is a domain-specific language for deploying Azure resources that transpiles into standard ARM template JSON.",
+   "source": "What is Bicep? (https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-012",
+   "q": "What does a Virtual Machine Scale Set provide?",
+   "choices": [
+    "A VPN gateway between two virtual networks",
+    "A single VM with guaranteed maximum size",
+    "A storage account shared across regions",
+    "A group of identical VMs that can scale with demand"
+   ],
+   "answer": 3,
+   "explanation": "Virtual Machine Scale Sets deploy and manage a set of identical VMs that scale automatically with demand.",
+   "source": "What are virtual machine scale sets? (https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-013",
+   "q": "When you move a VM to another resource group, what must move with it?",
+   "choices": [
+    "Its dependent resources such as disks and network interfaces",
+    "Every resource that currently exists in the source subscription",
+    "Only the public IP address",
+    "Nothing, a VM always moves alone"
+   ],
+   "answer": 0,
+   "explanation": "A VM's dependent resources, such as its disks and network interfaces, must move together to the new resource group.",
+   "source": "Move resources to a new resource group or subscription (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-014",
+   "q": "What is an Azure Spot Virtual Machine?",
+   "choices": [
+    "A VM permanently reserved for one organization on dedicated hardware",
+    "A VM that uses spare capacity at a discount and can be evicted",
+    "A VM that always runs in two regions at once",
+    "A VM with a guaranteed uptime of 100 percent"
+   ],
+   "answer": 1,
+   "explanation": "Spot VMs use unused Azure capacity at a deep discount and can be evicted when Azure needs the capacity back.",
+   "source": "Use Azure Spot Virtual Machines (https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-015",
+   "q": "Which option gives a single-tier VM workload the highest availability within one region?",
+   "choices": [
+    "Using one unmanaged disk for every VM",
+    "Placing all of the VMs on the same fault domain",
+    "Deploying the VMs across availability zones",
+    "Choosing the smallest available VM size"
+   ],
+   "answer": 2,
+   "explanation": "Spreading VMs across availability zones protects against datacenter-level failures within a region.",
+   "source": "What are Azure availability zones? (https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-016",
+   "q": "What is a managed disk in Azure?",
+   "choices": [
+    "A disk stored only in the secondary region",
+    "A disk that is billed only when the VM is stopped",
+    "A disk that can attach to two VMs at the same time",
+    "A disk whose storage account is managed by Azure for you"
+   ],
+   "answer": 3,
+   "explanation": "With managed disks, Azure manages the underlying storage accounts, so you only specify the disk type and size.",
+   "source": "Introduction to Azure managed disks (https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-017",
+   "q": "What does an Azure Dedicated Host provide?",
+   "choices": [
+    "A physical server dedicated to one organization",
+    "A shared host with the lowest possible cost",
+    "A container runtime without an operating system",
+    "A network appliance for private connectivity"
+   ],
+   "answer": 0,
+   "explanation": "Azure Dedicated Host gives you a physical server dedicated to your organization, for compliance or licensing needs.",
+   "source": "Azure Dedicated Hosts (https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-018",
+   "q": "Which App Service feature adds or removes instances automatically based on metrics?",
+   "choices": [
+    "Deployment slots",
+    "Autoscale",
+    "Custom domains",
+    "Hybrid connections"
+   ],
+   "answer": 1,
+   "explanation": "Autoscale adjusts the instance count of an App Service plan automatically based on metrics or a schedule.",
+   "source": "Scale up an app in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/manage-scale-up, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-019",
+   "q": "What is Azure Compute Gallery used for?",
+   "choices": [
+    "Storing application logs for one year",
+    "Hosting public container images for any registered developer worldwide",
+    "Sharing VM images across teams and regions in an organization",
+    "Caching static web content close to users"
+   ],
+   "answer": 2,
+   "explanation": "Azure Compute Gallery (formerly Shared Image Gallery) stores and shares VM image versions across an organization and its regions.",
+   "source": "Store and share images in an Azure Compute Gallery (https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-020",
+   "q": "What format does an exported ARM template use?",
+   "choices": [
+    "Python module",
+    "YAML",
+    "PowerShell script",
+    "JSON"
+   ],
+   "answer": 3,
+   "explanation": "Exporting a deployment produces an ARM template in JSON format.",
+   "source": "Export template in the Azure portal (https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/export-template-portal, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-021",
+   "q": "Which command converts an existing ARM template JSON file into Bicep?",
+   "choices": [
+    "az bicep decompile",
+    "az deployment group create",
+    "az account show",
+    "az vm run-command invoke"
+   ],
+   "answer": 0,
+   "explanation": "The Bicep CLI command az bicep decompile converts an ARM template JSON file into a Bicep file.",
+   "source": "Decompile ARM template JSON to Bicep (https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/decompile, read Dec 1 2026)"
+  },
+  {
+   "id": "cmp-022",
+   "q": "What is encryption at host for Azure virtual machines?",
+   "choices": [
+    "A VPN tunnel between two virtual networks",
+    "Encryption of data stored on the physical host of the VM",
+    "A firewall rule applied directly to the guest operating system",
+    "A certificate stored in Azure Key Vault only"
+   ],
+   "answer": 1,
+   "explanation": "Encryption at host encrypts data stored on the VM host, covering the OS disk and temporary disks.",
+   "source": "Encryption at host for Azure VMs (https://learn.microsoft.com/en-us/azure/virtual-machines/disks-enable-host-based-encryption-portal, read Dec 1 2026)"
+  }
+ ]
+}
