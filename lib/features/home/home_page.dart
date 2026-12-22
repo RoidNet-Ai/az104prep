@@ -51,6 +51,9 @@ class HomePage extends ConsumerWidget {
     'computer': Icons.computer,
     'lan': Icons.lan,
     'quiz': Icons.quiz,
+    'fact_check': Icons.fact_check,
+    'security': Icons.security,
+    'storage': Icons.storage,
   };
 
   @override
