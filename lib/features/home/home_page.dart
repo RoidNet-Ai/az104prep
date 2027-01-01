@@ -56,6 +56,20 @@ class HomePage extends ConsumerWidget {
     'fact_check': Icons.fact_check,
     'security': Icons.security,
     'storage': Icons.storage,
+    'badge': Icons.badge_outlined,
+    'admin_panel_settings': Icons.admin_panel_settings_outlined,
+    'policy': Icons.policy_outlined,
+    'cloud_sync': Icons.cloud_sync_outlined,
+    'folder': Icons.folder_outlined,
+    'folder_shared': Icons.folder_shared_outlined,
+    'apps': Icons.apps,
+    'description': Icons.description_outlined,
+    'dns': Icons.dns_outlined,
+    'security': Icons.security,
+    'query_stats': Icons.query_stats,
+    'backup': Icons.backup_outlined,
+    'monitoring': Icons.monitor_heart_outlined,
+    'group': Icons.group_outlined,
   };
 
   @override
