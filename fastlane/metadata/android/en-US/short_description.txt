@@ -1,1 +1,1 @@
-Azure Administrator (AZ-104) practice with subnet math. Works offline.
+AZ-104 practice: sourced explanations, mock exams, Arabic.

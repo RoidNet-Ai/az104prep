@@ -1,19 +1,43 @@
-Cloud Admin Exam Prep - Azure Administrator (AZ-104) practice
+AZ-104 Prep: Azure Admin 2027 is a practice app for the Microsoft Azure Administrator Associate exam (AZ-104). It gives you original questions written for this app, an explanation for every answer, and the official Microsoft Learn page the answer comes from, so you can check the fact instead of trusting it.
 
-Study for the Azure Administrator AZ-104 exam with original questions and a subnet calculator. Practice the networking math the exam expects, and learn the official domains and the services each one covers.
+WHAT IS INSIDE
 
-✅ 88 original questions in 4 topics: Azure subnet math, network security groups, storage redundancy, RBAC governance and exam blueprint
-✅ Every question names its Microsoft Learn source and the date it was read
-✅ Subnet calculator: network, broadcast, gateway and usable hosts with the 5 Azure-reserved addresses
-✅ Facts come from the official AZ-104 study guide and Microsoft Learn articles
-✅ Short quizzes, a missed-question queue, a daily question and reminders
-✅ Works offline, no account needed
-✅ English and Arabic app
+330 original questions across the five domains Microsoft publishes for AZ-104:
+- Identity and governance: users and groups, sign-in and MFA, roles and scopes, policy, locks and cost
+- Storage: redundancy and durability, blobs, tiers and SAS, Azure Files and File Sync
+- Compute: virtual machines and availability, App Service and containers, templates and deployment
+- Virtual networking: subnets and CIDR maths, network security group rules, DNS and load balancing
+- Monitor and maintain: metrics and alerts, Log Analytics and KQL, backup and recovery
 
-📚 How it works
+Every question is a four-choice item in the style of the exam, with a written explanation that says why the right answer is right and why the tempting one is wrong. The Microsoft Learn source is printed under the explanation and opens in one tap.
 
-Pick a topic, answer, and read the explanation with its source. Subnet answers are computed with Python's ipaddress module and each explanation shows the arithmetic.
+HOW PRACTICE WORKS
 
-🔒 Private by design: your answers stay on your device.
+Pick a lesson and answer at your own pace. A wrong answer goes into the review queue and stays there until you have answered it correctly twice, which is how a missed fact becomes a known one. Bookmark anything you want to come back to. The search screen looks through questions, choices and explanations, so a term you half-remember is one word away.
 
-This is an independent study aid for exam preparation. It is not affiliated with, sponsored by or endorsed by Microsoft. Azure is a trademark of the Microsoft group of companies.
+A timed mock exam mixes all five domains in the published proportions and scores you at the end, with the same per-domain breakdown so you know which area to open next.
+
+WHAT IT DOES NOT DO
+
+It does not sell you a pass. There is no prediction, no score guarantee and no claim to be an official product. It is a practice bank with sources, and it is honest about the size of that bank: 330 questions today, more added in updates.
+
+ARABIC AND ENGLISH
+
+The whole interface, the explanations and the store text are in Arabic and English. Arabic is written as simple Fusha with Latin digits (0-9), laid out right to left, not machine translated.
+
+OFFLINE, NO ACCOUNT
+
+Everything works without a connection and nothing is uploaded. There is no sign-in, no cloud sync and no analytics profile. Your progress stays on the phone.
+
+FREE AND PRO
+
+35% of every lesson is free, capped at 100 questions per lesson, with ads. Pro removes all ads and opens every question in every lesson. The plans are weekly, monthly, yearly and lifetime, and the lifetime option is there for the person studying for one exam. Prices are shown by the store before you buy.
+
+Subscriptions renew automatically at the price shown until you cancel, and the store charges your account. Manage or cancel any time in your store account settings.
+
+INDEPENDENT
+
+This app is independent. It is not affiliated with, endorsed by or sponsored by Microsoft. AZ-104 and Azure are trademarks of the Microsoft group of companies. All questions are original and none is a real exam item.
+
+Privacy policy: https://roidnet.com/links/app-privacy.html
+Terms of use: https://roidnet.com/links/app-terms.html

@@ -24,7 +24,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [prefsProvider.overrideWithValue(prefs)],
-        child: const CdlPrepApp(),
+        child: const Az104PrepApp(),
       ),
     );
     await tester.pumpAndSettle();
@@ -32,7 +32,7 @@ void main() {
         reason: 'initial en label visible');
     expect(find.text('الرئيسية'), findsNothing);
 
-    final element = tester.element(find.byType(CdlPrepApp));
+    final element = tester.element(find.byType(Az104PrepApp));
     final container = ProviderScope.containerOf(element);
     await container.read(progressProvider.notifier).setLocale('ar');
     await tester.pumpAndSettle();
@@ -55,7 +55,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [prefsProvider.overrideWithValue(prefs)],
-        child: const CdlPrepApp(),
+        child: const Az104PrepApp(),
       ),
     );
     await tester.pumpAndSettle();

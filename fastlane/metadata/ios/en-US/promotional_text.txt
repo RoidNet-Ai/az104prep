@@ -1,1 +1,1 @@
-Azure Administrator (AZ-104) practice with subnet math and a calculator. Works offline.
+330 original AZ-104 questions, each with an explanation and the Microsoft Learn source it comes from.

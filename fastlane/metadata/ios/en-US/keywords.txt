@@ -1,1 +1,1 @@
-azure administrator,az-104,cloud admin,subnet calculator,nsg,rbac,azure exam
+az104,azure,administrator,cloud,exam,practice,mock,storage,networking,rbac
