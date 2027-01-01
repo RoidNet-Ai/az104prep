@@ -58,6 +58,7 @@ class _InlineAdCardState extends State<InlineAdCard> {
           if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
+          debugPrint('Ads: native failed ${error.code} ${error.message}');
           ad.dispose();
           if (mounted) {
             setState(() {

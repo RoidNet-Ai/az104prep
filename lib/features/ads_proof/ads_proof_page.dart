@@ -34,9 +34,9 @@ class _AdsProofPageState extends State<AdsProofPage> {
     super.initState();
     SemanticsBinding.instance.ensureSemantics();
     if (_sequence) {
-      Timer(const Duration(seconds: 14), () => _run('interstitial', AdFlow.interstitial));
-      Timer(const Duration(seconds: 45), () => _run('app-open', AdFlow.onResume));
-      Timer(const Duration(seconds: 76), () async {
+      Timer(const Duration(seconds: 25), () => _run('interstitial', AdFlow.interstitial));
+      Timer(const Duration(seconds: 60), () => _run('app-open', AdFlow.onResume));
+      Timer(const Duration(seconds: 95), () async {
         final earned = await AdFlow.rewarded();
         if (mounted) setState(() => _last = 'rewarded earned=$earned');
       });

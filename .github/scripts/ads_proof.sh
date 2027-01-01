@@ -13,12 +13,12 @@ adb logcat -c
 adb shell am start -W -n "${PKG}/${ACT}"
 shot() { adb shell screencap -p "/sdcard/$1.png"; adb pull "/sdcard/$1.png" "proof/$1.png" >/dev/null 2>&1; }
 
-sleep 12; shot 01_banner_and_native          # banner loaded, native in the list
-sleep 10; shot 02_interstitial               # fired at t=14
-adb shell input tap 1000 120                 # close the interstitial (top-right X)
-sleep 18; shot 03_app_open                   # fired at t=45
-adb shell input tap 1000 120                 # close the app-open ad
-sleep 30; shot 04_rewarded                   # fired at t=76
+sleep 20; shot 01_banner_and_native          # banner + native, nothing covering them
+sleep 12; shot 02_interstitial               # fired at t=25
+adb shell input tap 1010 95                  # close the interstitial (top-right X)
+sleep 34; shot 03_app_open                   # fired at t=60
+adb shell input tap 1010 95                  # close the app-open ad
+sleep 34; shot 04_rewarded                   # fired at t=95
 adb logcat -d > proof/logcat.txt
 echo "== ads lines"; grep -i -E 'Ads: |AdsInit' proof/logcat.txt | tail -20
 echo "== verdict"
