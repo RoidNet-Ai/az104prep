@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/ad_flow.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
@@ -81,8 +82,8 @@ final _router = GoRouter(
   ],
 );
 
-class CdlPrepApp extends ConsumerWidget {
-  const CdlPrepApp({super.key});
+class Az104PrepApp extends ConsumerWidget {
+  const Az104PrepApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -105,9 +106,45 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => _FirstRunGate(child: child!),
+      builder: (context, child) => _AppOpenGate(child: _FirstRunGate(child: child!)),
     );
   }
+}
+
+/// Shows the app-open ad when the app comes back from the background. It sits
+/// above the router so a resume from any screen can show it, and it never fires
+/// on the first launch of a session.
+class _AppOpenGate extends StatefulWidget {
+  const _AppOpenGate({required this.child});
+  final Widget child;
+
+  @override
+  State<_AppOpenGate> createState() => _AppOpenGateState();
+}
+
+class _AppOpenGateState extends State<_AppOpenGate>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      AdFlow.onResume();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Routes a first-time user through onboarding and the disclaimer once.

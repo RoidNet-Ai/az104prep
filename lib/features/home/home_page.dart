@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/banner_ad_bar.dart';
+import '../../core/ads/inline_ad_card.dart';
+import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -185,6 +187,7 @@ class HomePage extends ConsumerWidget {
           for (final d in ref.watch(domainsProvider).value ?? const <Domain>[])
             ...[
               _DomainHeader(domain: d),
+              if (d.id == 'storage') const InlineAdCard(),
               for (final l in ref
                       .watch(domainLessonsProvider(d.id))
                       .value ??
@@ -274,8 +277,11 @@ class _CategoryTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final questions =
-        ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
+    final all = ref.watch(categoryQuestionsProvider(category.id)).value ??
+        const <Question>[];
+    final pro = ref.watch(billingProvider).pro;
+    final free = QuestionRepository.freeLimit(all.length);
+    final questions = pro || all.length <= free ? all : all.take(free).toList();
     final progress = ref.watch(progressProvider);
     final answered =
         questions.where((q) => progress.attempts.containsKey(q.id)).length;
@@ -296,7 +302,12 @@ class _CategoryTile extends ConsumerWidget {
         ),
         subtitle: Text(empty
             ? context.tr('comingSoon')
-            : context.tr('questionsCount', {'n': '${questions.length}'}) +
+            : context.tr('questionsCount', {'n': '${all.length}'}) +
+                (pro || all.length <= free
+                    ? ''
+                    : '  ·  ' +
+                        context.tr('freeShareNote',
+                            {'free': '$free', 'total': '${all.length}'})) +
                 (answered > 0
                     ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
                     : '')),

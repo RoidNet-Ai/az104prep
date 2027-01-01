@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/ads/ad_flow.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -125,6 +126,8 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         dateIso: DateTime.now().toIso8601String(),
       ));
     }
+    if (!mounted) return;
+    await AdFlow.atBreak();
     if (!mounted) return;
     context.pushReplacement('/results', extra: outcome);
   }

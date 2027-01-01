@@ -12,6 +12,11 @@ import '../state/app_state.dart';
 class BillingConfig {
   BillingConfig._();
 
+  /// The single source the ads code reads. It mirrors the "pro" entitlement so
+  /// a widget that is not a ConsumerWidget can still hide an ad, and it is
+  /// updated wherever the entitlement changes.
+  static final ValueNotifier<bool> isPro = ValueNotifier<bool>(false);
+
   static const String androidKey = String.fromEnvironment('RC_ANDROID_KEY');
   static const String iosKey = String.fromEnvironment('RC_IOS_KEY');
 
@@ -79,8 +84,10 @@ class BillingNotifier extends Notifier<BillingState> {
   @override
   BillingState build() {
     final prefs = ref.watch(prefsProvider);
+    final cached = prefs.getBool(_proKey) ?? false;
+    BillingConfig.isPro.value = cached;
     Future.microtask(_init);
-    return BillingState(pro: prefs.getBool(_proKey) ?? false);
+    return BillingState(pro: cached);
   }
 
   Future<void> _init() async {
@@ -102,6 +109,7 @@ class BillingNotifier extends Notifier<BillingState> {
   void _apply(CustomerInfo info) {
     final pro = info.entitlements.active.containsKey(BillingConfig.entitlement);
     ref.read(prefsProvider).setBool(_proKey, pro);
+    BillingConfig.isPro.value = pro;
     state = state.copyWith(pro: pro);
   }
 
