@@ -16,19 +16,6 @@
   },
   {
    "id": "blob-access-002",
-   "q": "What is the maximum lifetime of a user delegation SAS?",
-   "choices": [
-    "1 hour",
-    "24 hours",
-    "7 days",
-    "1 year"
-   ],
-   "answer": 2,
-   "explanation": "A user delegation SAS can be valid for up to 7 days, which is the documented limit.",
-   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
-  },
-  {
-   "id": "blob-access-003",
    "q": "You must revoke a service SAS that has already been handed out, without rotating the account key. What do you use?",
    "choices": [
     "A new SAS",
@@ -41,7 +28,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
   },
   {
-   "id": "blob-access-004",
+   "id": "blob-access-003",
    "q": "Which storage tier is designed for data that must be kept for at least 180 days and is rarely read?",
    "choices": [
     "Hot",
@@ -50,11 +37,11 @@
     "Archive"
    ],
    "answer": 3,
-   "explanation": "Archive has the lowest storage cost and the highest retrieval cost and latency, and it is intended for long-term retention of at least 180 days.",
-   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+   "explanation": "Archive has the lowest storage cost and the highest retrieval cost and latency, and data there should be stored for a minimum of 180 days.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
   },
   {
-   "id": "blob-access-005",
+   "id": "blob-access-004",
    "q": "Blobs in the archive tier must be read. What must happen first?",
    "choices": [
     "Nothing, they are readable",
@@ -67,7 +54,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-006",
+   "id": "blob-access-005",
    "q": "A lifecycle rule must move blobs to cool after 30 days without access and delete them after 365 days. Which feature do you configure?",
    "choices": [
     "Blob versioning",
@@ -80,7 +67,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
   },
   {
-   "id": "blob-access-007",
+   "id": "blob-access-006",
    "q": "Which two conditions must hold for last-accessed tracking to drive a lifecycle rule?",
    "choices": [
     "Versioning is on and the account is premium",
@@ -93,7 +80,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
   },
   {
-   "id": "blob-access-008",
+   "id": "blob-access-007",
    "q": "Blobs must be prevented from modification or deletion for seven years to meet a legal requirement. What do you configure?",
    "choices": [
     "Soft delete",
@@ -106,7 +93,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-009",
+   "id": "blob-access-008",
    "q": "Which authentication method is preferred for an application reading blobs, when it runs in Azure?",
    "choices": [
     "Account key in configuration",
@@ -119,7 +106,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-010",
+   "id": "blob-access-009",
    "q": "A container must allow anonymous read access. Which statement is correct today?",
    "choices": [
     "It is allowed by default",
@@ -132,7 +119,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-011",
+   "id": "blob-access-010",
    "q": "You need to copy 5 TB of files into a container and keep a log of what transferred. Which tool is designed for this?",
    "choices": [
     "The portal upload",
@@ -145,7 +132,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10"
   },
   {
-   "id": "blob-access-012",
+   "id": "blob-access-011",
    "q": "AzCopy must synchronise a directory so that files deleted at the source are deleted at the destination. Which command and flag?",
    "choices": [
     "azcopy copy --overwrite",
@@ -158,7 +145,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10"
   },
   {
-   "id": "blob-access-013",
+   "id": "blob-access-012",
    "q": "A blob must be readable by anyone with the link for exactly 48 hours, and the link must stop working afterwards. What do you create?",
    "choices": [
     "A public container",
@@ -171,7 +158,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
   },
   {
-   "id": "blob-access-014",
+   "id": "blob-access-013",
    "q": "Which permission does a SAS need to write a new blob but not to read existing ones?",
    "choices": [
     "Read",
@@ -184,7 +171,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
   },
   {
-   "id": "blob-access-015",
+   "id": "blob-access-014",
    "q": "Which statement about blob leases is correct?",
    "choices": [
     "A lease prevents all reads",
@@ -197,7 +184,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-016",
+   "id": "blob-access-015",
    "q": "Data in a container must be queryable with SQL-like syntax without downloading it. Which feature do you use?",
    "choices": [
     "Blob index tags",
@@ -210,7 +197,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-017",
+   "id": "blob-access-016",
    "q": "You must replicate blobs from a source account to another account in a different region as they are written. What do you configure?",
    "choices": [
     "AzCopy on a schedule",
@@ -223,7 +210,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-018",
+   "id": "blob-access-017",
    "q": "A SAS is generated with an IP restriction. What does that restrict?",
    "choices": [
     "Which account can be used",
@@ -236,7 +223,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
   },
   {
-   "id": "blob-access-019",
+   "id": "blob-access-018",
    "q": "Which setting protects against the accidental deletion of an entire container?",
    "choices": [
     "Blob soft delete only",
@@ -249,7 +236,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-020",
+   "id": "blob-access-019",
    "q": "An application must write blobs with the lowest latency and no cross-region copy. Which redundancy and tier fit?",
    "choices": [
     "RA-GRS with cool tier",
@@ -262,7 +249,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-021",
+   "id": "blob-access-020",
    "q": "Which two ways can a client authenticate to blob storage? (Choose the best answer.)",
    "choices": [
     "Entra ID with a data-plane role, or a SAS",
@@ -275,7 +262,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
   },
   {
-   "id": "blob-access-022",
+   "id": "blob-access-021",
    "q": "You must find every blob with the tag project=alpha without scanning contents. Which feature do you use?",
    "choices": [
     "Blob index tags",
