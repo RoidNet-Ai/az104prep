@@ -13,12 +13,32 @@ void main() {
     final manifestRaw =
         await rootBundle.loadString('assets/questions/manifest.json');
     final manifest = jsonDecode(manifestRaw) as Map<String, dynamic>;
-    final cats = manifest['categories'] as List<dynamic>;
-    expect(cats, isNotEmpty);
+    final domains = manifest['domains'] as List<dynamic>;
+    final lessons = manifest['lessons'] as List<dynamic>;
+    expect(domains.length, 5, reason: 'AZ-104 has five domains');
+    expect(lessons, isNotEmpty);
+
+    // Every lesson must belong to a declared domain, and every domain's lesson
+    // list must match the lessons that name it.
+    final domainIds = domains
+        .map((d) => (d as Map<String, dynamic>)['id'] as String)
+        .toSet();
+    final declared = <String>{};
+    for (final d in domains) {
+      final m = d as Map<String, dynamic>;
+      for (final id in (m['lessons'] as List<dynamic>).cast<String>()) {
+        declared.add(id);
+        expect(domainIds.contains(m['id']), isTrue);
+      }
+    }
+    final named = lessons
+        .map((l) => (l as Map<String, dynamic>)['id'] as String)
+        .toSet();
+    expect(named, declared, reason: 'manifest lessons and domain lists disagree');
 
     var total = 0;
-    for (final c in cats) {
-      final id = (c as Map<String, dynamic>)['id'] as String;
+    for (final l in lessons) {
+      final id = (l as Map<String, dynamic>)['id'] as String;
       final raw = await rootBundle.loadString('assets/questions/$id.json');
       final j = jsonDecode(raw) as Map<String, dynamic>;
       final qs = (j['questions'] as List<dynamic>)
@@ -35,8 +55,8 @@ void main() {
       }
       total += qs.length;
     }
-    expect(total, greaterThanOrEqualTo(20),
-        reason: 'bank should be rich, got $total');
+    expect(total, greaterThanOrEqualTo(300),
+        reason: 'bank should be deep, got $total');
   });
 
   test('repository search finds known questions', () async {
