@@ -76,13 +76,13 @@ class _CategoryExamTile extends ConsumerWidget {
     if (questions.isEmpty) return const SizedBox.shrink();
     final n = questions.length < 20 ? questions.length : 20;
     return _ExamTile(
-      title: context.cat(category.id, category.title),
+      title: context.l10nTitle(category.title, category.titleAr),
       count: n,
       timeSec: timeFor(n),
       icon: Icons.assignment_outlined,
       onTap: () => context.push('/quiz',
           extra: QuizConfig(
-            title: '${context.cat(category.id, context.cat(category.id, category.title))} ${context.tr('examSuffix')}',
+            title: '${context.l10nTitle(category.title, category.titleAr)} ${context.tr('examSuffix')}',
             questions: pick(questions, n),
             mode: QuizMode.exam,
             categoryId: category.id,

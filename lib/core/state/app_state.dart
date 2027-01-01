@@ -57,12 +57,10 @@ class ProgressData {
     this.themeCode = 'system',
     this.dailyGoal = AppConfig.defaultDailyGoal,
     this.onboarded = false,
-    this.targetClass = 'A',
-    this.endorsements = const {},
+    this.startDomain = '',
     this.disclaimerAccepted = false,
-    this.lastCategory = '',
+    this.lastLesson = '',
     this.localeCode = 'system',
-    this.testWindow = '',
     this.firstPaywallShown = false,
     this.resultPaywallShown = false,
     this.welcomeShown = false,
@@ -86,17 +84,14 @@ class ProgressData {
   final String themeCode;
   final int dailyGoal;
   final bool onboarded;
-  final String targetClass;
-  final Set<String> endorsements;
+  /// The domain the user chose to start with, used to order the home list.
+  final String startDomain;
   final bool disclaimerAccepted;
-  final String lastCategory;
+  final String lastLesson;
 
   /// 'system', 'en', 'es' or 'ar'.
   final String localeCode;
 
-  /// Planned test date window: '' (not asked), 'soon' (within 2 weeks),
-  /// 'month' (within a month), 'later', 'none'.
-  final String testWindow;
   final bool firstPaywallShown;
   final bool resultPaywallShown;
   final bool welcomeShown;
@@ -169,12 +164,10 @@ class ProgressData {
     String? themeCode,
     int? dailyGoal,
     bool? onboarded,
-    String? targetClass,
-    Set<String>? endorsements,
+    String? startDomain,
     bool? disclaimerAccepted,
-    String? lastCategory,
+    String? lastLesson,
     String? localeCode,
-    String? testWindow,
     bool? firstPaywallShown,
     bool? resultPaywallShown,
     bool? welcomeShown,
@@ -189,12 +182,10 @@ class ProgressData {
       themeCode: themeCode ?? this.themeCode,
       dailyGoal: dailyGoal ?? this.dailyGoal,
       onboarded: onboarded ?? this.onboarded,
-      targetClass: targetClass ?? this.targetClass,
-      endorsements: endorsements ?? this.endorsements,
+      startDomain: startDomain ?? this.startDomain,
       disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
-      lastCategory: lastCategory ?? this.lastCategory,
+      lastLesson: lastLesson ?? this.lastLesson,
       localeCode: localeCode ?? this.localeCode,
-      testWindow: testWindow ?? this.testWindow,
       firstPaywallShown: firstPaywallShown ?? this.firstPaywallShown,
       resultPaywallShown: resultPaywallShown ?? this.resultPaywallShown,
       welcomeShown: welcomeShown ?? this.welcomeShown,
@@ -229,13 +220,10 @@ class ProgressNotifier extends Notifier<ProgressData> {
         themeCode: j['themeCode'] as String? ?? 'system',
         dailyGoal: j['dailyGoal'] as int? ?? AppConfig.defaultDailyGoal,
         onboarded: j['onboarded'] as bool? ?? false,
-        targetClass: j['targetClass'] as String? ?? 'A',
-        endorsements:
-            ((j['endorsements'] as List<dynamic>?) ?? []).cast<String>().toSet(),
+        startDomain: j['startDomain'] as String? ?? '',
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
-        lastCategory: j['lastCategory'] as String? ?? '',
+        lastLesson: j['lastLesson'] as String? ?? '',
         localeCode: j['localeCode'] as String? ?? 'system',
-        testWindow: j['testWindow'] as String? ?? '',
         firstPaywallShown: j['firstPaywallShown'] as bool? ?? false,
         resultPaywallShown: j['resultPaywallShown'] as bool? ?? false,
         welcomeShown: j['welcomeShown'] as bool? ?? false,
@@ -260,12 +248,10 @@ class ProgressNotifier extends Notifier<ProgressData> {
         'themeCode': s.themeCode,
         'dailyGoal': s.dailyGoal,
         'onboarded': s.onboarded,
-        'targetClass': s.targetClass,
-        'endorsements': s.endorsements.toList(),
+        'startDomain': s.startDomain,
         'disclaimerAccepted': s.disclaimerAccepted,
-        'lastCategory': s.lastCategory,
+        'lastLesson': s.lastLesson,
         'localeCode': s.localeCode,
-        'testWindow': s.testWindow,
         'firstPaywallShown': s.firstPaywallShown,
         'resultPaywallShown': s.resultPaywallShown,
         'welcomeShown': s.welcomeShown,
@@ -328,11 +314,6 @@ class ProgressNotifier extends Notifier<ProgressData> {
     await _save();
   }
 
-  Future<void> setTestWindow(String w) async {
-    state = state.copyWith(testWindow: w);
-    await _save();
-  }
-
   Future<void> markPaywall({bool? first, bool? result, bool? welcome}) async {
     state = state.copyWith(
       firstPaywallShown: first,
@@ -347,11 +328,11 @@ class ProgressNotifier extends Notifier<ProgressData> {
     await _save();
   }
 
-  Future<void> completeOnboarding(String targetClass, Set<String> endors) async {
+  Future<void> completeOnboarding(String domain, int goal) async {
     state = state.copyWith(
       onboarded: true,
-      targetClass: targetClass,
-      endorsements: endors,
+      startDomain: domain,
+      dailyGoal: goal,
     );
     await _save();
   }
@@ -361,8 +342,8 @@ class ProgressNotifier extends Notifier<ProgressData> {
     await _save();
   }
 
-  Future<void> setLastCategory(String id) async {
-    state = state.copyWith(lastCategory: id);
+  Future<void> setLastLesson(String id) async {
+    state = state.copyWith(lastLesson: id);
     await _save();
   }
 

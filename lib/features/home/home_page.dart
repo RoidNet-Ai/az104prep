@@ -59,7 +59,6 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
     final total = allAsync.value?.length ?? 0;
 
@@ -183,7 +182,55 @@ class HomePage extends ConsumerWidget {
           Text(context.tr('homeCategories'),
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          for (final c in cats) _CategoryTile(category: c, icons: _icons),
+          for (final d in ref.watch(domainsProvider).value ?? const <Domain>[])
+            ...[
+              _DomainHeader(domain: d),
+              for (final l in ref
+                      .watch(domainLessonsProvider(d.id))
+                      .value ??
+                  const <Lesson>[])
+                _CategoryTile(category: l, icons: _icons),
+              const SizedBox(height: 8),
+            ],
+        ],
+      ),
+    );
+  }
+}
+
+/// One exam domain: its name, its published weight, and the lessons under it.
+class _DomainHeader extends StatelessWidget {
+  const _DomainHeader({required this.domain});
+  final Domain domain;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              context.l10nTitle(domain.title, domain.titleAr),
+              style: theme.textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
+          ),
+          if (domain.weight.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                '${domain.weight}%',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSecondaryContainer,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -233,7 +280,6 @@ class _CategoryTile extends ConsumerWidget {
     final answered =
         questions.where((q) => progress.attempts.containsKey(q.id)).length;
     final empty = questions.isEmpty;
-    final allSample = questions.isNotEmpty && questions.every((q) => q.sample);
 
     return Card(
       child: ListTile(
@@ -243,14 +289,9 @@ class _CategoryTile extends ConsumerWidget {
                 : Theme.of(context).colorScheme.primary),
         title: Row(
           children: [
-            Flexible(child: Text(context.cat(category.id, category.title))),
-            if (allSample) ...[
-              const SizedBox(width: 6),
-              Chip(
-                label: Text(context.tr('sampleTag')),
-                visualDensity: VisualDensity.compact,
-              ),
-            ],
+            Flexible(
+                child:
+                    Text(context.l10nTitle(category.title, category.titleAr))),
           ],
         ),
         subtitle: Text(empty
@@ -268,11 +309,11 @@ class _CategoryTile extends ConsumerWidget {
             : () {
                 ref
                     .read(progressProvider.notifier)
-                    .setLastCategory(category.id);
+                    .setLastLesson(category.id);
                 context.push(
                   '/quiz',
                   extra: QuizConfig(
-                    title: context.cat(category.id, category.title),
+                    title: context.l10nTitle(category.title, category.titleAr),
                     questions: List.of(questions)..shuffle(),
                     mode: QuizMode.practice,
                     categoryId: category.id,

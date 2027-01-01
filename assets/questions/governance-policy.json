@@ -1,0 +1,291 @@
+{
+ "lesson": "governance-policy",
+ "questions": [
+  {
+   "id": "governance-policy-001",
+   "q": "A policy must prevent the creation of storage accounts with public blob access, but existing accounts must be reported only. What do you configure?",
+   "choices": [
+    "A single Deny policy",
+    "A policy with Deny for new resources and an audit or remediation for existing ones",
+    "A resource lock",
+    "A budget alert"
+   ],
+   "answer": 1,
+   "explanation": "Policy evaluates new and updated resources, so Deny stops new ones while an audit or a modify remediation handles what already exists.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-002",
+   "q": "Which policy effect can add a tag to a resource at deployment time?",
+   "choices": [
+    "Deny",
+    "Append",
+    "Audit",
+    "Disabled"
+   ],
+   "answer": 1,
+   "explanation": "Append adds the missing field to the request, which is how a required tag value gets onto resources that did not specify it.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-003",
+   "q": "You need to deploy diagnostic settings on every new storage account automatically. Which effect do you use?",
+   "choices": [
+    "AuditIfNotExists",
+    "DeployIfNotExists with a remediation task",
+    "Deny",
+    "Append"
+   ],
+   "answer": 1,
+   "explanation": "DeployIfNotExists deploys the related resource when the condition is not met, and the remediation task fixes resources that already exist.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-004",
+   "q": "An initiative must be assigned to a subscription, but one resource group is exempt. What do you create?",
+   "choices": [
+    "A new subscription",
+    "A policy exemption scoped to the resource group",
+    "A deny assignment",
+    "A resource lock"
+   ],
+   "answer": 1,
+   "explanation": "Exemptions lift an assignment for a scope without editing the definition, and they are the supported way to carve out one resource group.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-005",
+   "q": "Which resource lock setting prevents deletion but still allows changes?",
+   "choices": [
+    "ReadOnly",
+    "CanNotDelete",
+    "DoNotModify",
+    "DenyDelete"
+   ],
+   "answer": 1,
+   "explanation": "CanNotDelete blocks delete operations while update operations still work. ReadOnly blocks both.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+  },
+  {
+   "id": "governance-policy-006",
+   "q": "A ReadOnly lock is placed on a storage account. Which operation still succeeds?",
+   "choices": [
+    "Writing a blob",
+    "Deleting the account",
+    "Reading the account's properties",
+    "Changing the access tier"
+   ],
+   "answer": 2,
+   "explanation": "Locks apply to the control plane. Reading properties is a control-plane read and is allowed; writes and deletes are refused.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+  },
+  {
+   "id": "governance-policy-007",
+   "q": "Which statement about resource locks and inheritance is correct?",
+   "choices": [
+    "Locks apply only to the resource they are placed on",
+    "Locks inherit from the scope where they are placed down to child resources",
+    "Locks apply to data-plane operations",
+    "Locks can be removed by Contributor"
+   ],
+   "answer": 1,
+   "explanation": "A lock at a resource group or subscription inherits to the resources beneath it, and removing a lock needs Microsoft.Authorization/locks/delete.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+  },
+  {
+   "id": "governance-policy-008",
+   "q": "Tags must be present on every resource. Which two approaches enforce that?",
+   "choices": [
+    "A policy with a deny effect on missing tags, or a modify effect that adds them",
+    "A resource lock",
+    "A Conditional Access policy",
+    "An access review"
+   ],
+   "answer": 0,
+   "explanation": "Deny refuses resources without the tag, and Modify adds or corrects tags on existing resources through remediation.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-009",
+   "q": "Are tags inherited from a resource group by its resources?",
+   "choices": [
+    "Yes, always",
+    "No, not by default; a policy can enforce or inherit them",
+    "Only for virtual machines",
+    "Only when the resource is created in the portal"
+   ],
+   "answer": 1,
+   "explanation": "Tags are not inherited automatically. A policy with the Modify effect or an inherit definition is what carries them down.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-010",
+   "q": "You must prevent the deletion of a resource group that holds production data, including by Owners. What do you use?",
+   "choices": [
+    "A deny assignment",
+    "A CanNotDelete lock",
+    "A budget alert",
+    "An access review"
+   ],
+   "answer": 1,
+   "explanation": "A lock applies to every principal, including Owner. A deny assignment can be removed by whoever manages assignments; a lock is the direct control for deletion.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+  },
+  {
+   "id": "governance-policy-011",
+   "q": "Which object holds a policy definition that can be assigned across many subscriptions?",
+   "choices": [
+    "A resource group",
+    "A management group",
+    "A storage account",
+    "A virtual network"
+   ],
+   "answer": 1,
+   "explanation": "Definitions and assignments at a management group flow to every subscription beneath it, which is how one standard is applied company-wide.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-012",
+   "q": "A deployment must be rejected when a resource is created outside the approved regions. Which policy effect and field do you use?",
+   "choices": [
+    "Audit with a tag condition",
+    "Deny with the allowed locations parameter",
+    "Append with a location field",
+    "DeployIfNotExists with a template"
+   ],
+   "answer": 1,
+   "explanation": "The built-in allowed locations policy uses Deny with a list parameter, so any other region fails at deployment.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-013",
+   "q": "What does a policy remediation task do?",
+   "choices": [
+    "Deletes non-compliant resources",
+    "Brings existing resources into compliance for deployIfNotExists and modify policies",
+    "Assigns roles",
+    "Creates subscriptions"
+   ],
+   "answer": 1,
+   "explanation": "Remediation applies the policy's deploy or modify effect to resources that already exist, using a managed identity with the needed rights.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-014",
+   "q": "Which identity does a policy assignment use to deploy remediation resources?",
+   "choices": [
+    "The signed-in user's identity",
+    "A managed identity created for the assignment with the required role",
+    "A shared service account",
+    "The tenant's global administrator"
+   ],
+   "answer": 1,
+   "explanation": "The assignment carries a system- or user-assigned managed identity, and it needs a role such as Contributor or a narrower one at the remediation scope.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-015",
+   "q": "You must report on compliance for a regulatory standard across the tenant. What do you assign?",
+   "choices": [
+    "A single policy definition",
+    "A regulatory compliance initiative",
+    "A resource lock",
+    "A budget"
+   ],
+   "answer": 1,
+   "explanation": "Initiatives group the definitions for a standard and report a single compliance percentage against it.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-016",
+   "q": "A subscription must not be able to create any resource in a region where data residency forbids it. Where is the policy assigned?",
+   "choices": [
+    "At each resource",
+    "At the subscription or a management group above it",
+    "At the resource group only",
+    "On the storage account"
+   ],
+   "answer": 1,
+   "explanation": "Assign at the subscription or management group so every resource beneath inherits the restriction; a resource-scope assignment would not cover new resources.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-017",
+   "q": "Which statement about the difference between Azure Policy and RBAC is correct?",
+   "choices": [
+    "RBAC controls what a principal can do; policy controls what a resource may look like",
+    "They are interchangeable",
+    "Policy assigns permissions",
+    "RBAC enforces resource properties"
+   ],
+   "answer": 0,
+   "explanation": "RBAC answers who may perform an operation. Policy answers whether the resulting resource is allowed by the rules, regardless of who deploys it.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-018",
+   "q": "A budget alert must notify the team at 80 percent of spend. What does a budget do?",
+   "choices": [
+    "Blocks spending at the limit",
+    "Sends alerts at configured thresholds; it does not stop spending",
+    "Deletes resources",
+    "Changes prices"
+   ],
+   "answer": 1,
+   "explanation": "Budgets are alerting only. Stopping spend needs a policy, a quota, or a manual action; the budget itself cannot block.",
+   "source": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/"
+  },
+  {
+   "id": "governance-policy-019",
+   "q": "You need to move a resource to another resource group. Which statement is correct?",
+   "choices": [
+    "All resources support move",
+    "Some resource types cannot be moved, and the move is validated first",
+    "Moving changes the resource ID permanently",
+    "Move requires deleting the resource"
+   ],
+   "answer": 1,
+   "explanation": "Move is supported per resource type, and the portal or API validates before moving. Resources that fail validation must be recreated.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "governance-policy-020",
+   "q": "Which tool reports cost by resource group and can be scheduled?",
+   "choices": [
+    "Activity log",
+    "Cost analysis with an export",
+    "Metrics explorer",
+    "NSG flow logs"
+   ],
+   "answer": 1,
+   "explanation": "Cost analysis reads the billing data, and an export writes it on a schedule to storage for reporting.",
+   "source": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/"
+  },
+  {
+   "id": "governance-policy-021",
+   "q": "A policy assignment shows resources as non-compliant but nothing is enforced. What is the likely effect in use?",
+   "choices": [
+    "Deny",
+    "Audit",
+    "Append",
+    "Modify"
+   ],
+   "answer": 1,
+   "explanation": "Audit only records non-compliance. Enforcement comes from Deny, Modify or DeployIfNotExists.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "governance-policy-022",
+   "q": "Which control prevents a user from deleting a virtual machine but still allows them to resize it?",
+   "choices": [
+    "Reader role",
+    "CanNotDelete lock",
+    "ReadOnly lock",
+    "Deny assignment"
+   ],
+   "answer": 1,
+   "explanation": "CanNotDelete blocks delete operations and leaves updates such as resize allowed.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+  }
+ ]
+}

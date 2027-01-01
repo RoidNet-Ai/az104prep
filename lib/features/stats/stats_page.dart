@@ -18,7 +18,7 @@ class StatsPage extends ConsumerWidget {
 
     String catTitle(String id) {
       for (final c in cats) {
-        if (c.id == id) return context.cat(c.id, c.title);
+        if (c.id == id) return context.l10nTitle(c.title, c.titleAr);
       }
       return id;
     }
@@ -129,7 +129,7 @@ class _CategoryStatTile extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Expanded(child: Text(context.cat(category.id, category.title))),
+                Expanded(child: Text(context.l10nTitle(category.title, category.titleAr))),
                 Text(attempts == 0 ? '-' : '${(acc * 100).round()}%'),
               ],
             ),

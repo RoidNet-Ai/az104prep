@@ -8,8 +8,9 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 
-/// Four short steps: welcome and language, license class, test date, daily
-/// goal with a plan preview. The paywall follows right after the disclaimer.
+/// Three short steps: welcome with the language switch, the domain to start
+/// with, and a daily goal with a plan preview. The disclaimer follows, then the
+/// first paywall.
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
 
@@ -19,25 +20,18 @@ class OnboardingPage extends ConsumerStatefulWidget {
 
 class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   int _step = 0;
-  String _klass = 'A';
-  final Set<String> _endorsements = {};
-  String _window = 'month';
+  String _domain = '';
   int _goal = AppConfig.defaultDailyGoal;
 
-  static const _options = <String, String>{
-    'aznet': 'Azure subnet math',
-    'aznsg': 'Network security groups',
-    'azstore': 'Storage redundancy',
-    'azgov': 'RBAC and blueprint',
-  };
-
-  static const _steps = 4;
+  static const _steps = 3;
 
   Future<void> _finish() async {
     final n = ref.read(progressProvider.notifier);
-    await n.completeOnboarding(_klass, _endorsements);
-    await n.setTestWindow(_window);
-    await n.setDailyGoal(_goal);
+    final domains = await ref.read(questionRepositoryProvider).domains();
+    final chosen = _domain.isNotEmpty
+        ? _domain
+        : (domains.isEmpty ? '' : domains.first.id);
+    await n.completeOnboarding(chosen, _goal);
     if (mounted) context.go('/disclaimer');
   }
 
@@ -45,8 +39,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget build(BuildContext context) {
     final body = switch (_step) {
       0 => _welcome(context),
-      1 => _classStep(context),
-      2 => _dateStep(context),
+      1 => _domainStep(context),
       _ => _goalStep(context),
     };
     return Scaffold(
@@ -101,7 +94,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        Icon(Icons.local_shipping, size: 56, color: theme.colorScheme.primary),
+        Icon(Icons.cloud_queue, size: 56, color: theme.colorScheme.primary),
         const SizedBox(height: 16),
         Text(context.tr('welcomeTitle'), style: theme.textTheme.headlineSmall),
         const SizedBox(height: 8),
@@ -119,78 +112,22 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           ),
         const SizedBox(height: 20),
         Text(context.tr('settingsLanguage'),
-            style: theme.textTheme.titleMedium),
+            style: theme.textTheme.titleSmall),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           children: [
-            for (final (code, label) in [
-              ('system', context.tr('langSystem')),
-              ('en', 'English'),
-              ('ar', 'العربية'),
-            ])
+            for (final entry in const {
+              'system': 'langSystem',
+              'en': 'langEn',
+              'ar': 'langAr',
+            }.entries)
               ChoiceChip(
-                label: Text(label),
-                selected: progress.localeCode == code,
-                onSelected: (_) =>
-                    ref.read(progressProvider.notifier).setLocale(code),
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Text(context.tr('translatedNote'), style: theme.textTheme.bodySmall),
-      ],
-    );
-  }
-
-  Widget _classStep(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(context.tr('onboardingTitle'), style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 8),
-        Text(context.tr('onboardingSubtitle'),
-            style: theme.textTheme.bodyMedium),
-        const SizedBox(height: 20),
-        Text(context.tr('onboardingClass'), style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
-        RadioGroup<String>(
-          groupValue: _klass,
-          onChanged: (v) => setState(() => _klass = v ?? 'A'),
-          child: Column(
-            children: [
-              for (final (code, title, desc) in [
-                ('A', context.tr('classA'), context.tr('classADesc')),
-                ('B', context.tr('classB'), context.tr('classBDesc')),
-                ('C', context.tr('classC'), context.tr('classCDesc')),
-              ])
-                Card(
-                  child: RadioListTile<String>(
-                    value: code,
-                    title: Text(title),
-                    subtitle: Text(desc),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        Text(context.tr('onboardingEndorsements'),
-            style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final e in _options.entries.where((e) =>
-                (ref.watch(categoriesProvider).value ?? const <QuizCategory>[])
-                    .any((c) => c.id == e.key)))
-              FilterChip(
-                label: Text(context.cat(e.key, e.value)),
-                selected: _endorsements.contains(e.key),
-                onSelected: (sel) => setState(() =>
-                    sel ? _endorsements.add(e.key) : _endorsements.remove(e.key)),
+                label: Text(context.tr(entry.value)),
+                selected: progress.localeCode == entry.key,
+                onSelected: (_) => ref
+                    .read(progressProvider.notifier)
+                    .setLocale(entry.key),
               ),
           ],
         ),
@@ -198,30 +135,44 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     );
   }
 
-  Widget _dateStep(BuildContext context) {
+  Widget _domainStep(BuildContext context) {
     final theme = Theme.of(context);
+    final domains = ref.watch(domainsProvider).value ?? const <Domain>[];
+    final selected = _domain.isNotEmpty
+        ? _domain
+        : (domains.isEmpty ? '' : domains.first.id);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(context.tr('dateTitle'), style: theme.textTheme.headlineSmall),
+        Text(context.tr('pickDomainTitle'),
+            style: theme.textTheme.headlineSmall),
         const SizedBox(height: 8),
-        Text(context.tr('dateSub'), style: theme.textTheme.bodyMedium),
+        Text(context.tr('pickDomainSub'), style: theme.textTheme.bodyMedium),
         const SizedBox(height: 16),
-        RadioGroup<String>(
-          groupValue: _window,
-          onChanged: (v) => setState(() => _window = v ?? 'month'),
-          child: Column(
-            children: [
-              for (final w in ['soon', 'month', 'later', 'none'])
-                Card(
-                  child: RadioListTile<String>(
-                    value: w,
-                    title: Text(context.tr('date_$w')),
-                  ),
-                ),
-            ],
+        for (final d in domains)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Card(
+              color: d.id == selected
+                  ? theme.colorScheme.primaryContainer
+                  : null,
+              child: ListTile(
+                leading: Icon(_icon(d.icon),
+                    color: d.id == selected
+                        ? theme.colorScheme.onPrimaryContainer
+                        : theme.colorScheme.primary),
+                title: Text(context.l10nTitle(d.title, d.titleAr)),
+                subtitle: Text(context.l10nTitle(d.subtitle, d.subtitleAr)),
+                trailing: d.weight.isEmpty
+                    ? null
+                    : Text(
+                        context.tr('domainWeightNote', {'w': d.weight}),
+                        style: theme.textTheme.labelSmall,
+                      ),
+                onTap: () => setState(() => _domain = d.id),
+              ),
+            ),
           ),
-        ),
       ],
     );
   }
@@ -229,7 +180,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget _goalStep(BuildContext context) {
     final theme = Theme.of(context);
     final total = ref.watch(allQuestionsProvider).value?.length ?? 0;
-    final days = total == 0 ? 0 : (total / _goal).ceil();
+    final days = _goal == 0 ? 0 : (total / _goal).ceil();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -237,29 +188,46 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         const SizedBox(height: 8),
         Text(context.tr('goalSub'), style: theme.textTheme.bodyMedium),
         const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final n in AppConfig.dailyGoalOptions)
-              ChoiceChip(
-                label: Text('$n'),
-                selected: _goal == n,
-                onSelected: (_) => setState(() => _goal = n),
+        for (final n in AppConfig.dailyGoalOptions)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Card(
+              color: n == _goal ? theme.colorScheme.primaryContainer : null,
+              child: ListTile(
+                leading: Icon(Icons.flag_outlined,
+                    color: n == _goal
+                        ? theme.colorScheme.onPrimaryContainer
+                        : theme.colorScheme.primary),
+                title: Text('$n'),
+                trailing: n == _goal ? const Icon(Icons.check) : null,
+                onTap: () => setState(() => _goal = n),
               ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              context.tr('goalPlan',
-                  {'n': '$_goal', 'total': '$total', 'days': '$days'}),
-              style: theme.textTheme.titleMedium,
             ),
           ),
+        const SizedBox(height: 8),
+        Text(
+          context.tr('goalPlan',
+              {'n': '$_goal', 'total': '$total', 'days': '$days'}),
+          style: theme.textTheme.bodySmall,
         ),
       ],
     );
+  }
+
+  static IconData _icon(String name) {
+    switch (name) {
+      case 'badge':
+        return Icons.badge_outlined;
+      case 'storage':
+        return Icons.storage;
+      case 'computer':
+        return Icons.computer;
+      case 'lan':
+        return Icons.lan_outlined;
+      case 'monitor_heart':
+        return Icons.monitor_heart_outlined;
+      default:
+        return Icons.school_outlined;
+    }
   }
 }

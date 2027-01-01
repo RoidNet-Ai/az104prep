@@ -1,0 +1,291 @@
+{
+ "lesson": "blob-access",
+ "questions": [
+  {
+   "id": "blob-access-001",
+   "q": "A partner needs to upload files to one container for 7 days without an account key. What do you issue?",
+   "choices": [
+    "The storage account key",
+    "A user delegation SAS or a service SAS scoped to the container with write permission and an expiry",
+    "A connection string",
+    "An Entra ID guest account with Owner"
+   ],
+   "answer": 1,
+   "explanation": "A SAS grants scoped, time-limited access without the key. The user delegation form is backed by Entra ID and is the preferred shape for blobs.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+  },
+  {
+   "id": "blob-access-002",
+   "q": "What is the maximum lifetime of a user delegation SAS?",
+   "choices": [
+    "1 hour",
+    "24 hours",
+    "7 days",
+    "1 year"
+   ],
+   "answer": 2,
+   "explanation": "A user delegation SAS can be valid for up to 7 days, which is the documented limit.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+  },
+  {
+   "id": "blob-access-003",
+   "q": "You must revoke a service SAS that has already been handed out, without rotating the account key. What do you use?",
+   "choices": [
+    "A new SAS",
+    "A stored access policy referenced by the SAS, then delete or modify the policy",
+    "A resource lock",
+    "Blob versioning"
+   ],
+   "answer": 1,
+   "explanation": "A SAS tied to a stored access policy inherits the policy's validity, so changing or deleting the policy revokes it. Up to five policies are allowed per container.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+  },
+  {
+   "id": "blob-access-004",
+   "q": "Which storage tier is designed for data that must be kept for at least 180 days and is rarely read?",
+   "choices": [
+    "Hot",
+    "Cool",
+    "Cold",
+    "Archive"
+   ],
+   "answer": 3,
+   "explanation": "Archive has the lowest storage cost and the highest retrieval cost and latency, and it is intended for long-term retention of at least 180 days.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-005",
+   "q": "Blobs in the archive tier must be read. What must happen first?",
+   "choices": [
+    "Nothing, they are readable",
+    "They must be rehydrated to hot, cool or cold, which takes time",
+    "They must be copied to a new account",
+    "They must be deleted and restored"
+   ],
+   "answer": 1,
+   "explanation": "Archive blobs are offline. Reading requires rehydration, and the standard priority can take hours while high priority is faster and costs more.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-006",
+   "q": "A lifecycle rule must move blobs to cool after 30 days without access and delete them after 365 days. Which feature do you configure?",
+   "choices": [
+    "Blob versioning",
+    "Lifecycle management policy",
+    "Soft delete",
+    "Immutable storage"
+   ],
+   "answer": 1,
+   "explanation": "Lifecycle management rules act on last-modified or last-accessed age and can tier or delete blobs on a schedule.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
+  },
+  {
+   "id": "blob-access-007",
+   "q": "Which two conditions must hold for last-accessed tracking to drive a lifecycle rule?",
+   "choices": [
+    "Versioning is on and the account is premium",
+    "Last access time tracking is enabled and the rule uses it",
+    "The container is immutable",
+    "The account uses LRS"
+   ],
+   "answer": 1,
+   "explanation": "The account must have last access time tracking enabled before a rule can use days after last access, and the rule must reference it.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
+  },
+  {
+   "id": "blob-access-008",
+   "q": "Blobs must be prevented from modification or deletion for seven years to meet a legal requirement. What do you configure?",
+   "choices": [
+    "Soft delete",
+    "An immutable policy with a time-based retention or a legal hold",
+    "A CanNotDelete lock",
+    "Versioning"
+   ],
+   "answer": 1,
+   "explanation": "Immutable storage (WORM) blocks modification and deletion for the retention period or until the legal hold is cleared.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-009",
+   "q": "Which authentication method is preferred for an application reading blobs, when it runs in Azure?",
+   "choices": [
+    "Account key in configuration",
+    "A managed identity with the Storage Blob Data Reader role",
+    "A SAS in source control",
+    "Anonymous public access"
+   ],
+   "answer": 1,
+   "explanation": "A managed identity with a data-plane RBAC role removes the secret from the application and can be revoked centrally.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-010",
+   "q": "A container must allow anonymous read access. Which statement is correct today?",
+   "choices": [
+    "It is allowed by default",
+    "Anonymous access can be disabled at the account level and is often blocked by policy",
+    "It requires a SAS",
+    "It is only for tables"
+   ],
+   "answer": 1,
+   "explanation": "Anonymous blob access is a setting that can be disabled on the account, and many organisations deny it by policy. It is not the default posture.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-011",
+   "q": "You need to copy 5 TB of files into a container and keep a log of what transferred. Which tool is designed for this?",
+   "choices": [
+    "The portal upload",
+    "AzCopy with the copy command and a log file",
+    "Storage Explorer only",
+    "A PowerShell loop"
+   ],
+   "answer": 1,
+   "explanation": "AzCopy is the command-line tool built for large transfers, supports resumption and logs, and writes to blob, file and ADLS endpoints.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10"
+  },
+  {
+   "id": "blob-access-012",
+   "q": "AzCopy must synchronise a directory so that files deleted at the source are deleted at the destination. Which command and flag?",
+   "choices": [
+    "azcopy copy --overwrite",
+    "azcopy sync --delete-destination=true",
+    "azcopy remove --all",
+    "azcopy login"
+   ],
+   "answer": 1,
+   "explanation": "azcopy sync mirrors a source to a destination, and delete-destination controls whether deletions propagate.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10"
+  },
+  {
+   "id": "blob-access-013",
+   "q": "A blob must be readable by anyone with the link for exactly 48 hours, and the link must stop working afterwards. What do you create?",
+   "choices": [
+    "A public container",
+    "A SAS with an expiry 48 hours out",
+    "A stored access policy with no expiry",
+    "An account key"
+   ],
+   "answer": 1,
+   "explanation": "A SAS with a fixed expiry satisfies the time limit without exposing the key or making the container public.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+  },
+  {
+   "id": "blob-access-014",
+   "q": "Which permission does a SAS need to write a new blob but not to read existing ones?",
+   "choices": [
+    "Read",
+    "Write and create",
+    "Delete",
+    "List"
+   ],
+   "answer": 1,
+   "explanation": "Blob SAS permissions are granular: write covers creating and writing, and create is needed to create a new blob where the service distinguishes it.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+  },
+  {
+   "id": "blob-access-015",
+   "q": "Which statement about blob leases is correct?",
+   "choices": [
+    "A lease prevents all reads",
+    "A lease locks a blob for write and delete operations for a period",
+    "A lease is permanent",
+    "A lease replaces RBAC"
+   ],
+   "answer": 1,
+   "explanation": "A lease provides exclusive write and delete access for a duration, which is how concurrent writers are serialised.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-016",
+   "q": "Data in a container must be queryable with SQL-like syntax without downloading it. Which feature do you use?",
+   "choices": [
+    "Blob index tags",
+    "Blob query acceleration",
+    "Lifecycle management",
+    "Object replication"
+   ],
+   "answer": 1,
+   "explanation": "Blob query (acceleration) runs a SQL-like query over the blob's content and returns only the matching rows, which cuts egress.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-017",
+   "q": "You must replicate blobs from a source account to another account in a different region as they are written. What do you configure?",
+   "choices": [
+    "AzCopy on a schedule",
+    "Object replication",
+    "RA-GRS",
+    "A lifecycle rule"
+   ],
+   "answer": 1,
+   "explanation": "Object replication copies blobs asynchronously between accounts, including across regions, and it is configured on the destination.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-018",
+   "q": "A SAS is generated with an IP restriction. What does that restrict?",
+   "choices": [
+    "Which account can be used",
+    "Which client IP addresses may use the SAS",
+    "Which blobs are visible",
+    "The time of day"
+   ],
+   "answer": 1,
+   "explanation": "The IP range in a SAS limits use to requests from those addresses, which narrows a leaked link's usefulness.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+  },
+  {
+   "id": "blob-access-019",
+   "q": "Which setting protects against the accidental deletion of an entire container?",
+   "choices": [
+    "Blob soft delete only",
+    "Container soft delete",
+    "Versioning",
+    "A lease"
+   ],
+   "answer": 1,
+   "explanation": "Container soft delete keeps a deleted container recoverable for the retention period, separately from blob soft delete.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-020",
+   "q": "An application must write blobs with the lowest latency and no cross-region copy. Which redundancy and tier fit?",
+   "choices": [
+    "RA-GRS with cool tier",
+    "LRS with hot tier",
+    "GZRS with archive tier",
+    "GRS with cold tier"
+   ],
+   "answer": 1,
+   "explanation": "LRS keeps writes in one region and the hot tier is optimised for frequent access, which is the low-latency path.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-021",
+   "q": "Which two ways can a client authenticate to blob storage? (Choose the best answer.)",
+   "choices": [
+    "Entra ID with a data-plane role, or a SAS",
+    "Account key only",
+    "Anonymous access only",
+    "A resource lock"
+   ],
+   "answer": 0,
+   "explanation": "Entra ID with a data-plane RBAC role and a SAS are the two supported ways to authorise blob data access without handing over the account key.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "blob-access-022",
+   "q": "You must find every blob with the tag project=alpha without scanning contents. Which feature do you use?",
+   "choices": [
+    "Blob index tags",
+    "Lifecycle management",
+    "Object replication",
+    "Soft delete"
+   ],
+   "answer": 0,
+   "explanation": "Blob index tags are key-value tags stored with the blob and queryable through the service, which finds blobs without reading them.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  }
+ ]
+}

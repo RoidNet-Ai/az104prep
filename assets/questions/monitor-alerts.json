@@ -1,0 +1,291 @@
+{
+ "lesson": "monitor-alerts",
+ "questions": [
+  {
+   "id": "monitor-alerts-001",
+   "q": "An alert must fire when a VM's CPU stays above 90 percent for five minutes. Which alert type and signal?",
+   "choices": [
+    "An activity log alert on the VM",
+    "A metric alert on the Percentage CPU metric with an aggregation and window",
+    "A log alert on heartbeat",
+    "A service health alert"
+   ],
+   "answer": 1,
+   "explanation": "Percentage CPU is a platform metric, so a metric alert with a five-minute window and an average aggregation is the direct signal.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-002",
+   "q": "Which object does an alert use to notify a team by email and call a webhook?",
+   "choices": [
+    "An action group",
+    "A data collection rule",
+    "A diagnostic setting",
+    "A workbook"
+   ],
+   "answer": 0,
+   "explanation": "An action group holds the notification and action definitions (email, SMS, webhook, function, Logic App) that an alert invokes.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-003",
+   "q": "Alerts must be suppressed during a planned maintenance window. What do you configure?",
+   "choices": [
+    "An alert processing rule with a suppression window",
+    "A resource lock",
+    "A diagnostic setting",
+    "A data collection rule"
+   ],
+   "answer": 0,
+   "explanation": "Alert processing rules can suppress notifications on a schedule or by scope without editing each alert rule.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-004",
+   "q": "How long is activity log data retained by default?",
+   "choices": [
+    "7 days",
+    "30 days",
+    "90 days",
+    "365 days"
+   ],
+   "answer": 2,
+   "explanation": "The activity log keeps 90 days by default; longer retention requires sending it to a Log Analytics workspace or a storage account.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-005",
+   "q": "A metric must be kept for a year for reporting. What do you do?",
+   "choices": [
+    "Nothing, metrics are kept for a year",
+    "Send the metric to a Log Analytics workspace or a storage account with a diagnostic setting",
+    "Create an alert",
+    "Use a workbook"
+   ],
+   "answer": 1,
+   "explanation": "Platform metrics are kept for 93 days. Longer retention needs a diagnostic setting that exports them to Log Analytics or storage.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-006",
+   "q": "Which signal type tells you that an Azure service in your region is having an outage?",
+   "choices": [
+    "Service health alert",
+    "Metric alert on CPU",
+    "Log alert on a custom table",
+    "Activity log alert on a resource"
+   ],
+   "answer": 0,
+   "explanation": "Service Health reports platform incidents and planned maintenance for the services and regions you use.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-007",
+   "q": "An alert fires but no email arrives. What is the first thing to check?",
+   "choices": [
+    "The action group's notification settings and whether the rule has an action group attached",
+    "The VM's CPU",
+    "The storage account's tier",
+    "The resource lock"
+   ],
+   "answer": 0,
+   "explanation": "An alert rule without an action group records the alert but notifies nobody, so the action group and its email/webhook configuration are the first check.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-008",
+   "q": "Which statement about metric alert dimensions is correct?",
+   "choices": [
+    "Dimensions split a metric by a property such as instance or status code",
+    "Dimensions are not supported",
+    "Dimensions are only for logs",
+    "Dimensions replace action groups"
+   ],
+   "answer": 0,
+   "explanation": "Dimensions let one rule watch a specific slice of a metric, such as a single backend instance or an HTTP status code.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-009",
+   "q": "You need a dashboard that combines metrics from several resources. What do you use?",
+   "choices": [
+    "Azure Workbooks or a shared dashboard",
+    "A resource lock",
+    "A backup policy",
+    "An NSG rule"
+   ],
+   "answer": 0,
+   "explanation": "Workbooks and dashboards combine metrics, logs and text from many resources into one view that can be shared.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-010",
+   "q": "Which component collects guest OS performance counters from a VM?",
+   "choices": [
+    "The Azure Monitor Agent with a data collection rule",
+    "The platform metrics pipeline alone",
+    "An NSG flow log",
+    "The activity log"
+   ],
+   "answer": 0,
+   "explanation": "Guest counters come from the Azure Monitor Agent, which sends data to the workspace defined in a data collection rule.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-011",
+   "q": "An alert must run a Logic App that opens a ticket. Which action group action type?",
+   "choices": [
+    "Logic App",
+    "Automation Runbook",
+    "Webhook only",
+    "Email"
+   ],
+   "answer": 0,
+   "explanation": "Action groups support Logic Apps, Functions, Automation runbooks, webhooks and notification channels.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-012",
+   "q": "Which metric should be watched for an App Service app that is running out of memory?",
+   "choices": [
+    "Memory working set",
+    "Requests",
+    "Http 5xx",
+    "Data In"
+   ],
+   "answer": 0,
+   "explanation": "Memory working set reports the app's memory use, which is the signal for a memory problem.",
+   "source": "https://learn.microsoft.com/en-us/azure/app-service/overview"
+  },
+  {
+   "id": "monitor-alerts-013",
+   "q": "What does the alert rule's evaluation frequency control?",
+   "choices": [
+    "How often the condition is evaluated",
+    "How long the alert stays open",
+    "Who is notified",
+    "The retention of the alert"
+   ],
+   "answer": 0,
+   "explanation": "Evaluation frequency is how often the rule checks the signal; the window is the period of data it looks at.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-014",
+   "q": "Which two scopes can a metric alert rule target? (Choose the best answer.)",
+   "choices": [
+    "A single resource, or multiple resources of the same type",
+    "Only a subscription",
+    "Only a resource group",
+    "Only a management group"
+   ],
+   "answer": 0,
+   "explanation": "Metric alerts target a resource, and multi-resource rules target several resources of the same type in a scope.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-015",
+   "q": "A log alert must fire when a specific event id appears more than 10 times in 15 minutes. Which query shape is correct?",
+   "choices": [
+    "A KQL query with a where filter, then a summarize count and a threshold",
+    "A metric alert on a counter",
+    "An activity log alert",
+    "A service health alert"
+   ],
+   "answer": 0,
+   "explanation": "Log alerts evaluate a KQL query, and the number of rows or an aggregated value is compared with the threshold over the window.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries"
+  },
+  {
+   "id": "monitor-alerts-016",
+   "q": "Which statement about diagnostic settings is correct?",
+   "choices": [
+    "One setting can send platform logs and metrics to a workspace, storage and an event hub",
+    "Only logs can be exported",
+    "Only one destination per setting",
+    "Diagnostic settings are per subscription only"
+   ],
+   "answer": 0,
+   "explanation": "A diagnostic setting chooses categories and can fan out to Log Analytics, storage and Event Hubs at once, per resource.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-017",
+   "q": "What is the difference between a metric and a log in Azure Monitor?",
+   "choices": [
+    "Metrics are numeric time series; logs are structured records queried with KQL",
+    "Logs are numeric; metrics are text",
+    "They are the same",
+    "Metrics are only for VMs"
+   ],
+   "answer": 0,
+   "explanation": "Metrics are lightweight numeric series kept for 93 days; logs are records in a workspace queried with KQL and retained per the workspace.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-018",
+   "q": "A production alert must page on-call only outside business hours. What do you configure?",
+   "choices": [
+    "An action group with an email/SMS receiver and an alert processing rule with a schedule",
+    "A metric alert only",
+    "A resource lock",
+    "A backup policy"
+   ],
+   "answer": 0,
+   "explanation": "The action group defines who is notified, and the processing rule applies the schedule that limits it to the required hours.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-019",
+   "q": "Which recommendation engine suggests right-sizing and cost savings?",
+   "choices": [
+    "Azure Advisor",
+    "Service Health",
+    "Network Watcher",
+    "Cost analysis"
+   ],
+   "answer": 0,
+   "explanation": "Advisor produces recommendations across reliability, security, performance, cost and operational excellence.",
+   "source": "https://learn.microsoft.com/en-us/azure/advisor/advisor-overview"
+  },
+  {
+   "id": "monitor-alerts-020",
+   "q": "An alert rule is disabled but the resource still has a problem. What is the effect?",
+   "choices": [
+    "No alert is evaluated or fired",
+    "The alert fires silently",
+    "The resource is fixed",
+    "The action group runs"
+   ],
+   "answer": 0,
+   "explanation": "A disabled rule is not evaluated, so nothing fires and nobody is notified until it is enabled again.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+  },
+  {
+   "id": "monitor-alerts-021",
+   "q": "Which metric indicates that a storage account is being throttled?",
+   "choices": [
+    "Throttling errors or client throttling errors",
+    "Ingress",
+    "Egress",
+    "Transactions"
+   ],
+   "answer": 0,
+   "explanation": "Throttling and client throttling error metrics count requests the service rejected for rate, which is the signal for throttling.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "monitor-alerts-022",
+   "q": "What does the activity log record?",
+   "choices": [
+    "Control-plane operations such as create, update and delete on resources",
+    "Guest OS events",
+    "Application traces",
+    "Network flows"
+   ],
+   "answer": 0,
+   "explanation": "The activity log records subscription-level control-plane events: who did what to which resource and when.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  }
+ ]
+}

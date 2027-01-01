@@ -1,0 +1,291 @@
+{
+ "lesson": "vnet-subnets",
+ "questions": [
+  {
+   "id": "vnet-subnets-001",
+   "q": "A virtual network uses 10.20.0.0/16. A subnet is created with the prefix 10.20.4.0/24. How many usable IP addresses does the subnet provide for resources?",
+   "choices": [
+    "256",
+    "251",
+    "254",
+    "250"
+   ],
+   "answer": 1,
+   "explanation": "A /24 holds 256 addresses, and Azure reserves five in every subnet (network address, the default gateway, two DNS addresses and the broadcast address), leaving 251 usable.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+  },
+  {
+   "id": "vnet-subnets-002",
+   "q": "Which is the smallest subnet size Azure supports for a normal subnet?",
+   "choices": [
+    "/30",
+    "/29",
+    "/28",
+    "/27"
+   ],
+   "answer": 1,
+   "explanation": "/29 is the smallest subnet Azure allows, which gives eight addresses and three usable after the five reserved ones.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+  },
+  {
+   "id": "vnet-subnets-003",
+   "q": "How many IP addresses does Azure reserve in each subnet?",
+   "choices": [
+    "2",
+    "3",
+    "5",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "Azure reserves five addresses per subnet: the network address, the gateway, two for Azure DNS, and the broadcast address.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+  },
+  {
+   "id": "vnet-subnets-004",
+   "q": "A subnet must hold 500 virtual machines. What is the smallest prefix that works?",
+   "choices": [
+    "/24",
+    "/23",
+    "/22",
+    "/25"
+   ],
+   "answer": 1,
+   "explanation": "A /23 has 512 addresses, and after the five reserved addresses 507 remain, which covers 500 hosts. A /24 would leave only 251.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+  },
+  {
+   "id": "vnet-subnets-005",
+   "q": "Two virtual networks must be peered. Their address spaces are 10.10.0.0/16 and 10.10.5.0/24. What happens?",
+   "choices": [
+    "Peering succeeds because the spaces differ",
+    "Peering fails because the address spaces overlap",
+    "Peering succeeds with a warning",
+    "Peering requires a VPN gateway"
+   ],
+   "answer": 1,
+   "explanation": "Peering requires non-overlapping address spaces. 10.10.5.0/24 sits inside 10.10.0.0/16, so the peering is refused.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+  },
+  {
+   "id": "vnet-subnets-006",
+   "q": "A virtual network has the address space 172.16.0.0/20. Which of these is a valid subnet inside it?",
+   "choices": [
+    "172.16.16.0/24",
+    "172.16.15.0/24",
+    "172.16.32.0/24",
+    "172.16.255.0/24"
+   ],
+   "answer": 1,
+   "explanation": "172.16.0.0/20 covers 172.16.0.0 to 172.16.15.255, so 172.16.15.0/24 is the only listed subnet inside the range.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-007",
+   "q": "A subnet must be dedicated to a VPN gateway. What name must it have?",
+   "choices": [
+    "GatewaySubnet",
+    "AzureGateway",
+    "VpnSubnet",
+    "Any name works"
+   ],
+   "answer": 0,
+   "explanation": "Azure identifies the gateway subnet by the exact name GatewaySubnet; any other name means the gateway cannot be deployed.",
+   "source": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
+  },
+  {
+   "id": "vnet-subnets-008",
+   "q": "Which address range is recommended for a gateway subnet?",
+   "choices": [
+    "/29",
+    "/28 or larger",
+    "/27 or larger",
+    "Any size"
+   ],
+   "answer": 2,
+   "explanation": "A /27 or larger is recommended for a gateway subnet so the gateway has room for its instances and future SKUs.",
+   "source": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
+  },
+  {
+   "id": "vnet-subnets-009",
+   "q": "Resources in two subnets of the same virtual network must not communicate. What do you use?",
+   "choices": [
+    "A network security group with deny rules between the subnets",
+    "A route table only",
+    "A private endpoint",
+    "A service endpoint"
+   ],
+   "answer": 0,
+   "explanation": "Subnets in one VNet route to each other by default, so the block has to be an NSG rule (or Azure Firewall) that denies the traffic.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+  },
+  {
+   "id": "vnet-subnets-010",
+   "q": "A virtual network must provide 4,000 addresses. Which prefix is the smallest that works?",
+   "choices": [
+    "/20",
+    "/21",
+    "/22",
+    "/19"
+   ],
+   "answer": 0,
+   "explanation": "A /20 provides 4,096 addresses, which is the smallest of the listed prefixes that covers 4,000.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-011",
+   "q": "What does a user-defined route with the next hop type VirtualNetworkGateway do?",
+   "choices": [
+    "Sends traffic to the internet",
+    "Sends traffic to the VPN or ExpressRoute gateway",
+    "Drops traffic",
+    "Sends traffic to a peering"
+   ],
+   "answer": 1,
+   "explanation": "The VirtualNetworkGateway next hop sends matching traffic to the gateway, which is how forced tunnelling to on-premises is built.",
+   "source": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
+  },
+  {
+   "id": "vnet-subnets-012",
+   "q": "Which statement about the default system routes is correct?",
+   "choices": [
+    "They cannot be overridden",
+    "They can be overridden by user-defined routes with a longer prefix or by BGP routes",
+    "They only apply to peered networks",
+    "They only apply to the gateway subnet"
+   ],
+   "answer": 1,
+   "explanation": "System routes are defaults. A user-defined route for the same prefix, or a learned BGP route, takes precedence.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-013",
+   "q": "A subnet must reach a storage account over the Microsoft backbone without a public IP on the subnet's resources. Which feature?",
+   "choices": [
+    "A service endpoint for Microsoft.Storage on the subnet",
+    "A NAT gateway",
+    "A public IP on each VM",
+    "A VPN gateway"
+   ],
+   "answer": 0,
+   "explanation": "A service endpoint routes traffic to the service over the Azure backbone and lets the storage firewall allow that subnet.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-014",
+   "q": "A storage account must be reachable only through a private IP inside a VNet. What do you create?",
+   "choices": [
+    "A service endpoint",
+    "A private endpoint with a private DNS zone",
+    "A NAT gateway",
+    "A route table"
+   ],
+   "answer": 1,
+   "explanation": "A private endpoint places a private IP for the service in the subnet, and the private DNS zone resolves the service name to it.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-015",
+   "q": "Which statement about subnet delegation is correct?",
+   "choices": [
+    "It assigns the subnet to a service such as App Service or Container Apps",
+    "It deletes the subnet",
+    "It creates a peering",
+    "It applies an NSG"
+   ],
+   "answer": 0,
+   "explanation": "Delegation gives a platform service control of a dedicated subnet, which is how VNet integration for App Service works.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-016",
+   "q": "A VM must have a public IP that survives a stop and start. What do you configure?",
+   "choices": [
+    "A dynamic public IP",
+    "A static public IP with the standard SKU",
+    "A NAT gateway",
+    "A load balancer"
+   ],
+   "answer": 1,
+   "explanation": "A static public IP keeps the address; a dynamic one can change when the resource is deallocated.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-017",
+   "q": "Two subnets must share a single outbound public IP for internet access. What do you deploy?",
+   "choices": [
+    "A public IP on each VM",
+    "A NAT gateway associated with the subnets",
+    "A VPN gateway",
+    "A private endpoint"
+   ],
+   "answer": 1,
+   "explanation": "A NAT gateway gives the associated subnets a shared, static outbound address with no inbound exposure.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vnet-subnets-018",
+   "q": "Which statement about VNet peering and transitivity is correct?",
+   "choices": [
+    "Peering is transitive by default",
+    "Peering is non-transitive; a hub-and-spoke design needs a gateway or firewall in the hub",
+    "Peering requires a VPN",
+    "Peering only works in one region"
+   ],
+   "answer": 1,
+   "explanation": "Peered networks do not pass traffic through to each other's peers. Hub-and-spoke needs routing through the hub, for example with Azure Firewall or a gateway.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+  },
+  {
+   "id": "vnet-subnets-019",
+   "q": "What does the AllowGatewayTransit setting on a peering do?",
+   "choices": [
+    "Lets the peered network use the local network's VPN gateway",
+    "Blocks all traffic",
+    "Enables global peering",
+    "Creates a route table"
+   ],
+   "answer": 0,
+   "explanation": "Gateway transit lets a spoke use the hub's gateway for on-premises connectivity instead of deploying a gateway per spoke.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+  },
+  {
+   "id": "vnet-subnets-020",
+   "q": "Which two address spaces can be peered across regions?",
+   "choices": [
+    "Only within the same region",
+    "Any two VNets in different regions with global peering",
+    "Only through ExpressRoute",
+    "Only if both are in the same subscription"
+   ],
+   "answer": 1,
+   "explanation": "Global VNet peering connects VNets in different regions, subject to the same non-overlap rule.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+  },
+  {
+   "id": "vnet-subnets-021",
+   "q": "A subnet needs 1,000 usable addresses. Which prefix is the smallest that provides them?",
+   "choices": [
+    "/22",
+    "/23",
+    "/21",
+    "/24"
+   ],
+   "answer": 0,
+   "explanation": "A /22 has 1,024 addresses and 1,019 usable after the five reserved, which is the smallest listed prefix that covers 1,000.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+  },
+  {
+   "id": "vnet-subnets-022",
+   "q": "Which record type resolves a name to an IPv4 address in Azure DNS?",
+   "choices": [
+    "A",
+    "AAAA",
+    "CNAME",
+    "TXT"
+   ],
+   "answer": 0,
+   "explanation": "An A record maps a name to an IPv4 address; AAAA is IPv6, CNAME is an alias and TXT carries text.",
+   "source": "https://learn.microsoft.com/en-us/azure/dns/dns-overview"
+  }
+ ]
+}

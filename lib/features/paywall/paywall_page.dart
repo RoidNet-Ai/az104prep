@@ -53,10 +53,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   }
 
   String _defaultKind(Map<String, Package> pk) {
-    final w = ref.read(progressProvider).testWindow;
-    if ((w == 'soon' || w == 'month') && pk.containsKey(BillingConfig.monthly)) {
-      return BillingConfig.monthly;
-    }
     if (pk.containsKey(BillingConfig.yearly)) return BillingConfig.yearly;
     return pk.keys.isEmpty ? '' : pk.keys.first;
   }

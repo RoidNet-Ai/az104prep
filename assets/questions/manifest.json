@@ -1,46 +1,219 @@
 {
-  "categories": [
-    {
-      "id": "aznet",
-      "title": "Azure subnet math",
-      "subtitle": "CIDR, gateways, reserved addresses",
-      "icon": "calculate",
-      "endorsement": false
-    },
-    {
-      "id": "aznsg",
-      "title": "Network security groups",
-      "subtitle": "Rules, priorities, defaults",
-      "icon": "security",
-      "endorsement": false
-    },
-    {
-      "id": "azstore",
-      "title": "Storage redundancy",
-      "subtitle": "LRS, ZRS, GRS, GZRS",
-      "icon": "storage",
-      "endorsement": false
-    },
-    {
-      "id": "azgov",
-      "title": "RBAC and blueprint",
-      "subtitle": "Roles, scopes, exam domains",
-      "icon": "fact_check",
-      "endorsement": false
-    },
-    {
-      "id": "azcompute",
-      "title": "Compute and App Service",
-      "subtitle": "VMs, containers, templates",
-      "icon": "computer",
-      "endorsement": false
-    },
-    {
-      "id": "azmon",
-      "title": "Monitor and backup",
-      "subtitle": "Metrics, logs, recovery",
-      "icon": "monitor_heart",
-      "endorsement": false
-    }
-  ]
+ "exam": {
+  "code": "AZ-104",
+  "name": "Microsoft Azure Administrator",
+  "nameAr": "مسؤول Azure",
+  "updated": "2027-01",
+  "officialUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+  "domainsCount": 5
+ },
+ "domains": [
+  {
+   "id": "identity",
+   "icon": "badge",
+   "weight": "20-25",
+   "title": "Identity and governance",
+   "titleAr": "الهوية والحوكمة",
+   "subtitle": "Users, roles, policy and locks",
+   "subtitleAr": "المستخدمون والأدوار والسياسات والأقفال",
+   "lessons": [
+    "entra-identities",
+    "rbac-scopes",
+    "governance-policy"
+   ]
+  },
+  {
+   "id": "storage",
+   "icon": "storage",
+   "weight": "15-20",
+   "title": "Storage",
+   "titleAr": "التخزين",
+   "subtitle": "Redundancy, blobs, files and access",
+   "subtitleAr": "التكرار والكائنات والملفات والوصول",
+   "lessons": [
+    "storage-redundancy",
+    "blob-access",
+    "files-and-sync"
+   ]
+  },
+  {
+   "id": "compute",
+   "icon": "computer",
+   "weight": "20-25",
+   "title": "Compute",
+   "titleAr": "الحوسبة",
+   "subtitle": "VMs, App Service and templates",
+   "subtitleAr": "الأجهزة الافتراضية وخدمة التطبيقات والقوالب",
+   "lessons": [
+    "vms-availability",
+    "app-service",
+    "arm-templates"
+   ]
+  },
+  {
+   "id": "networking",
+   "icon": "lan",
+   "weight": "15-20",
+   "title": "Virtual networking",
+   "titleAr": "الشبكات الافتراضية",
+   "subtitle": "Subnets, NSG rules, DNS and load balancing",
+   "subtitleAr": "الشبكات الفرعية وقواعد الأمن وDNS وموازنة الحمل",
+   "lessons": [
+    "vnet-subnets",
+    "nsg-rules",
+    "connectivity-dns"
+   ]
+  },
+  {
+   "id": "monitoring",
+   "icon": "monitor_heart",
+   "weight": "10-15",
+   "title": "Monitor and maintain",
+   "titleAr": "المراقبة والصيانة",
+   "subtitle": "Alerts, logs, backup and recovery",
+   "subtitleAr": "التنبيهات والسجلات والنسخ الاحتياطي والاستعادة",
+   "lessons": [
+    "monitor-alerts",
+    "log-analytics",
+    "backup-dr"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "entra-identities",
+   "domain": "identity",
+   "icon": "group",
+   "title": "Users, groups and sign-in",
+   "titleAr": "المستخدمون والمجموعات وتسجيل الدخول",
+   "subtitle": "Members, guests, MFA and PIM",
+   "subtitleAr": "الأعضاء والضيوف والمصادقة وإدارة الأدوار"
+  },
+  {
+   "id": "rbac-scopes",
+   "domain": "identity",
+   "icon": "admin_panel_settings",
+   "title": "Roles and scopes",
+   "titleAr": "الأدوار والنطاقات",
+   "subtitle": "Least privilege across scopes",
+   "subtitleAr": "أقل صلاحية عبر النطاقات"
+  },
+  {
+   "id": "governance-policy",
+   "domain": "identity",
+   "icon": "policy",
+   "title": "Policy, locks and cost",
+   "titleAr": "السياسات والأقفال والتكلفة",
+   "subtitle": "Enforce standards, protect resources",
+   "subtitleAr": "فرض المعايير وحماية الموارد"
+  },
+  {
+   "id": "storage-redundancy",
+   "domain": "storage",
+   "icon": "cloud_sync",
+   "title": "Redundancy and durability",
+   "titleAr": "التكرار ومتانة البيانات",
+   "subtitle": "LRS, ZRS, GRS, GZRS",
+   "subtitleAr": "LRS وZRS وGRS وGZRS"
+  },
+  {
+   "id": "blob-access",
+   "domain": "storage",
+   "icon": "folder",
+   "title": "Blobs, tiers and SAS",
+   "titleAr": "الكائنات والطبقات ورموز الوصول",
+   "subtitle": "Tiers, lifecycle, SAS and immutability",
+   "subtitleAr": "الطبقات ودورة الحياة ورموز SAS والثبات"
+  },
+  {
+   "id": "files-and-sync",
+   "domain": "storage",
+   "icon": "folder_shared",
+   "title": "Files and File Sync",
+   "titleAr": "الملفات والمزامنة",
+   "subtitle": "SMB, NFS, identity and tiering",
+   "subtitleAr": "SMB وNFS والهوية والترتيب الطبقي"
+  },
+  {
+   "id": "vms-availability",
+   "domain": "compute",
+   "icon": "dns",
+   "title": "VMs and availability",
+   "titleAr": "الأجهزة الافتراضية والتوافر",
+   "subtitle": "Zones, sets, disks and extensions",
+   "subtitleAr": "المناطق والمجموعات والأقراص والملحقات"
+  },
+  {
+   "id": "app-service",
+   "domain": "compute",
+   "icon": "apps",
+   "title": "App Service and containers",
+   "titleAr": "خدمة التطبيقات والحاويات",
+   "subtitle": "Plans, slots, scale and containers",
+   "subtitleAr": "الخطط والفتحات والتوسع والحاويات"
+  },
+  {
+   "id": "arm-templates",
+   "domain": "compute",
+   "icon": "description",
+   "title": "Templates and deployment",
+   "titleAr": "القوالب والنشر",
+   "subtitle": "ARM, Bicep and deployment modes",
+   "subtitleAr": "ARM وBicep وأوضاع النشر"
+  },
+  {
+   "id": "vnet-subnets",
+   "domain": "networking",
+   "icon": "lan",
+   "title": "VNets and subnet math",
+   "titleAr": "الشبكات وحساب الشبكات الفرعية",
+   "subtitle": "CIDR, reserved addresses, peering",
+   "subtitleAr": "CIDR والعناوين المحجوزة والاقتران"
+  },
+  {
+   "id": "nsg-rules",
+   "domain": "networking",
+   "icon": "security",
+   "title": "NSG rules",
+   "titleAr": "قواعد أمن الشبكة",
+   "subtitle": "Priorities, tags and ASGs",
+   "subtitleAr": "الأولويات والوسوم ومجموعات الأمان"
+  },
+  {
+   "id": "connectivity-dns",
+   "domain": "networking",
+   "icon": "dns",
+   "title": "Connectivity, DNS and load balancing",
+   "titleAr": "الاتصال وDNS وموازنة الحمل",
+   "subtitle": "Peering, VPN, DNS, load balancers",
+   "subtitleAr": "الاقتران وVPN وDNS وموازنات الحمل"
+  },
+  {
+   "id": "monitor-alerts",
+   "domain": "monitoring",
+   "icon": "monitoring",
+   "title": "Metrics and alerts",
+   "titleAr": "المقاييس والتنبيهات",
+   "subtitle": "Signals, action groups, suppression",
+   "subtitleAr": "الإشارات ومجموعات الإجراءات والكتم"
+  },
+  {
+   "id": "log-analytics",
+   "domain": "monitoring",
+   "icon": "query_stats",
+   "title": "Log Analytics and KQL",
+   "titleAr": "تحليل السجلات وKQL",
+   "subtitle": "Tables, queries and retention",
+   "subtitleAr": "الجداول والاستعلامات والاحتفاظ"
+  },
+  {
+   "id": "backup-dr",
+   "domain": "monitoring",
+   "icon": "backup",
+   "title": "Backup and recovery",
+   "titleAr": "النسخ الاحتياطي والاستعادة",
+   "subtitle": "Vaults, policies, RPO and failover",
+   "subtitleAr": "الخزائن والسياسات وRPO والتجاوز"
+  }
+ ]
 }

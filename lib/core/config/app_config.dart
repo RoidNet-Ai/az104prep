@@ -8,8 +8,10 @@ class AppConfig {
   // Identity
   static const String packageName = 'com.roidnet.az104prep';
   static const String packageSuffix = 'az104prep';
-  static const String appName = 'Cloud Admin Exam Prep';
-  static const String storeTitle = 'Cloud Admin Exam Prep';
+  static const String appName = 'AZ-104 Prep';
+  static const String storeTitle = 'AZ-104 Prep: Azure Admin 2027';
+  static const String officialExamUrl =
+      'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104';
   static const String developerName = 'RoidNet';
 
   // Monetization: AdMob banner on Home and Practice.

@@ -48,12 +48,12 @@ class _PracticeTile extends ConsumerWidget {
       ).showSnackBar(SnackBar(content: Text(context.tr('emptyCategoryBody'))));
       return;
     }
-    ref.read(progressProvider.notifier).setLastCategory(category.id);
+    ref.read(progressProvider.notifier).setLastLesson(category.id);
     context.push(
       '/quiz',
       extra: QuizConfig(
         title:
-            '${context.cat(category.id, context.cat(category.id, category.title))}$suffix',
+            '${context.l10nTitle(category.title, category.titleAr)}$suffix',
         questions: List.of(pool)..shuffle(),
         mode: QuizMode.practice,
         categoryId: category.id,
@@ -69,7 +69,7 @@ class _PracticeTile extends ConsumerWidget {
     if (questions.isEmpty) {
       return Card(
         child: ListTile(
-          title: Text(context.cat(category.id, category.title)),
+          title: Text(context.l10nTitle(category.title, category.titleAr)),
           subtitle: Text(context.tr('comingSoon')),
           enabled: false,
         ),
@@ -85,7 +85,7 @@ class _PracticeTile extends ConsumerWidget {
 
     return Card(
       child: ExpansionTile(
-        title: Text(context.cat(category.id, category.title)),
+        title: Text(context.l10nTitle(category.title, category.titleAr)),
         subtitle: Text(
           context.tr('practiceTileSub', {
             'n': '${questions.length}',

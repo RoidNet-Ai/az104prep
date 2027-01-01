@@ -110,10 +110,8 @@ void main() {
         'themeCode': 'system',
         'dailyGoal': 20,
         'onboarded': true,
-        'targetClass': 'A',
-        'endorsements': <String>[],
         'disclaimerAccepted': true,
-        'lastCategory': 'aznet',
+        'lastLesson': 'vnet-subnets',
       }),
     });
     final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;

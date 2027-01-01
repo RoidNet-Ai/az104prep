@@ -1,0 +1,291 @@
+{
+ "lesson": "vms-availability",
+ "questions": [
+  {
+   "id": "vms-availability-001",
+   "q": "A workload must tolerate the failure of a single datacenter within a region and needs the highest SLA. What do you deploy?",
+   "choices": [
+    "A single VM with premium disks",
+    "VMs across availability zones",
+    "VMs in an availability set",
+    "A VM with a managed disk snapshot"
+   ],
+   "answer": 1,
+   "explanation": "Availability zones are separate physical locations in a region, and VMs spread across them reach the 99.99 percent SLA. An availability set only protects against host and rack failure inside one datacenter.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
+  },
+  {
+   "id": "vms-availability-002",
+   "q": "Which two constructs does an availability set use to spread VMs?",
+   "choices": [
+    "Regions and zones",
+    "Fault domains and update domains",
+    "Resource groups and subscriptions",
+    "Scale sets and slots"
+   ],
+   "answer": 1,
+   "explanation": "An availability set distributes VMs across fault domains (separate power and network) and update domains (separate maintenance batches).",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
+  },
+  {
+   "id": "vms-availability-003",
+   "q": "A VM must be resized with no downtime. Which statement is correct?",
+   "choices": [
+    "Every resize requires a restart",
+    "Some resizes are possible without a restart when the target size is available on the current host",
+    "Resizing deletes the disks",
+    "Resizing changes the region"
+   ],
+   "answer": 1,
+   "explanation": "A resize that fits on the current host can happen live; a size that needs different hardware requires a restart and possibly a redeploy.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-004",
+   "q": "Which disk type is required for a VM that needs sub-millisecond latency and very high IOPS?",
+   "choices": [
+    "Standard HDD",
+    "Standard SSD",
+    "Premium SSD",
+    "Ultra disk"
+   ],
+   "answer": 3,
+   "explanation": "Ultra disks are the tier designed for the highest IOPS and lowest latency, and they are available only in supported regions and zone configurations.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-005",
+   "q": "A VM's OS disk must survive the loss of the host. Where must it be stored?",
+   "choices": [
+    "On the local temp disk",
+    "On a managed disk",
+    "In the VM's memory",
+    "On an ephemeral OS disk"
+   ],
+   "answer": 1,
+   "explanation": "Managed disks are replicated storage independent of the host. An ephemeral OS disk lives on the host and is lost with it.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-006",
+   "q": "Which VM size family should be chosen for a memory-intensive database?",
+   "choices": [
+    "B-series",
+    "E-series",
+    "F-series",
+    "N-series"
+   ],
+   "answer": 1,
+   "explanation": "E-series are memory optimised. B-series are burstable, F-series are compute optimised and N-series are GPU.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-007",
+   "q": "You need to run a script on a VM after deployment without logging in. What do you use?",
+   "choices": [
+    "A Custom Script Extension",
+    "A resource lock",
+    "An NSG rule",
+    "A managed identity"
+   ],
+   "answer": 0,
+   "explanation": "The Custom Script Extension downloads and runs a script on the VM, which is the standard post-deployment configuration path.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-008",
+   "q": "Which statement about proximity placement groups is correct?",
+   "choices": [
+    "They spread VMs across regions",
+    "They keep VMs physically close to reduce latency",
+    "They replace availability zones",
+    "They encrypt disks"
+   ],
+   "answer": 1,
+   "explanation": "A proximity placement group co-locates resources in the same datacenter to minimise network latency between them.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
+  },
+  {
+   "id": "vms-availability-009",
+   "q": "A VM must be backed up daily with a 30-day retention. What do you configure?",
+   "choices": [
+    "A snapshot schedule only",
+    "A Recovery Services vault with a backup policy",
+    "Blob versioning",
+    "A resource lock"
+   ],
+   "answer": 1,
+   "explanation": "Azure Backup uses a vault and a policy that defines schedule and retention, and it manages the snapshots and their lifecycle.",
+   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+  },
+  {
+   "id": "vms-availability-010",
+   "q": "Which VM setting must be enabled to install the Azure Monitor Agent through an extension and collect guest logs?",
+   "choices": [
+    "A system-assigned managed identity and the agent extension",
+    "A public IP",
+    "A resource lock",
+    "Accelerated networking"
+   ],
+   "answer": 0,
+   "explanation": "The agent needs the extension and an identity to authenticate to the data collection endpoint, plus a data collection rule.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  {
+   "id": "vms-availability-011",
+   "q": "A VM must have a static private IP that does not change across restarts. What do you configure?",
+   "choices": [
+    "Dynamic allocation",
+    "A static private IP on the NIC",
+    "A public IP",
+    "A DNS label"
+   ],
+   "answer": 1,
+   "explanation": "Setting the NIC's private IP allocation to static keeps the address across stops, starts and redeployments.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  {
+   "id": "vms-availability-012",
+   "q": "Which statement about ephemeral OS disks is correct?",
+   "choices": [
+    "They are replicated to another region",
+    "They use the host's local storage and are not persisted",
+    "They are the default for all VMs",
+    "They require a premium disk"
+   ],
+   "answer": 1,
+   "explanation": "Ephemeral OS disks use local host storage, which gives lower latency but loses the OS disk when the VM is deallocated or moved.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-013",
+   "q": "A VM must be reachable on port 443 from the internet. Which two things are needed?",
+   "choices": [
+    "A public IP and an NSG rule allowing 443 inbound",
+    "A private IP only",
+    "A resource lock",
+    "A backup policy"
+   ],
+   "answer": 0,
+   "explanation": "The VM needs a public address and a network security rule that permits the traffic; the default deny rule blocks it otherwise.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+  },
+  {
+   "id": "vms-availability-014",
+   "q": "Which statement about VM extensions is correct?",
+   "choices": [
+    "Only one extension can be installed per VM",
+    "Several extensions can be installed, and their order can be controlled",
+    "Extensions require a restart of the subscription",
+    "Extensions are only for Windows"
+   ],
+   "answer": 1,
+   "explanation": "Multiple extensions can coexist, and the extension sequence can be set so one runs after another.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-015",
+   "q": "A workload must survive the loss of an entire region. What do you configure?",
+   "choices": [
+    "Availability zones",
+    "Azure Site Recovery to a secondary region",
+    "An availability set",
+    "A proximity placement group"
+   ],
+   "answer": 1,
+   "explanation": "Site Recovery replicates VMs to a secondary region and orchestrates failover, which is the cross-region requirement.",
+   "source": "https://learn.microsoft.com/en-us/azure/reliability/"
+  },
+  {
+   "id": "vms-availability-016",
+   "q": "Which VM disk caching option should be used for a read-heavy OS disk?",
+   "choices": [
+    "None",
+    "Read-only",
+    "Read/write",
+    "Write-only"
+   ],
+   "answer": 1,
+   "explanation": "Read-only caching is the recommendation for OS disks and read-heavy data disks; read/write caching is used for write-heavy workloads where durability allows.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-017",
+   "q": "A VM must join an Azure virtual network and also reach an on-premises network. What does the VNet need?",
+   "choices": [
+    "A public IP on every VM",
+    "A gateway subnet and a VPN or ExpressRoute connection",
+    "An NSG only",
+    "A NAT gateway only"
+   ],
+   "answer": 1,
+   "explanation": "On-premises connectivity terminates on a gateway in a dedicated gateway subnet, either VPN or ExpressRoute.",
+   "source": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
+  },
+  {
+   "id": "vms-availability-018",
+   "q": "Which action protects a VM from being deleted by a Contributor?",
+   "choices": [
+    "A backup policy",
+    "A CanNotDelete lock",
+    "A Reader role",
+    "An NSG rule"
+   ],
+   "answer": 1,
+   "explanation": "A lock applies to all principals regardless of role, so Contributor cannot delete the VM while the lock exists.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+  },
+  {
+   "id": "vms-availability-019",
+   "q": "What is the difference between stopping and deallocating a VM?",
+   "choices": [
+    "Nothing",
+    "A stopped VM still holds compute resources and bills; deallocated releases them",
+    "Deallocating deletes the disks",
+    "Stopping deletes the OS"
+   ],
+   "answer": 1,
+   "explanation": "Deallocate releases the host allocation so compute billing stops. A guest-level shutdown alone leaves the VM allocated.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-020",
+   "q": "Which image source can be used to create a VM with the same configuration repeatedly?",
+   "choices": [
+    "A running VM's memory dump",
+    "A custom image in a Compute Gallery or a managed image",
+    "A storage account key",
+    "A resource lock"
+   ],
+   "answer": 1,
+   "explanation": "A custom image (or a gallery image version) captures the configuration and can be deployed repeatedly and versioned.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+  },
+  {
+   "id": "vms-availability-021",
+   "q": "A VM must run a container workload without managing an orchestrator. Which service fits?",
+   "choices": [
+    "Azure Container Apps",
+    "Azure Kubernetes Service",
+    "A virtual machine scale set",
+    "App Service Web App"
+   ],
+   "answer": 0,
+   "explanation": "Container Apps runs containers with scaling and revisions and no cluster to manage, which is the requirement.",
+   "source": "https://learn.microsoft.com/en-us/azure/container-apps/overview"
+  },
+  {
+   "id": "vms-availability-022",
+   "q": "Which setting controls how many update domains a scale set uses?",
+   "choices": [
+    "The platform decides and it cannot be set",
+    "The fault domain count on the scale set",
+    "The OS disk type",
+    "The load balancer SKU"
+   ],
+   "answer": 1,
+   "explanation": "For scale sets the fault domain count (which maps to update behaviour across zones or groups) is a property of the scale set, set at creation.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview"
+  }
+ ]
+}

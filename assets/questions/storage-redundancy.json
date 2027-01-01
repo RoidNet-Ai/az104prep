@@ -1,0 +1,291 @@
+{
+ "lesson": "storage-redundancy",
+ "questions": [
+  {
+   "id": "storage-redundancy-001",
+   "q": "A storage account must survive the loss of a single datacenter and still be readable from the secondary region during an outage. Which option meets both?",
+   "choices": [
+    "LRS",
+    "ZRS",
+    "RA-GRS",
+    "GZRS without read access"
+   ],
+   "answer": 2,
+   "explanation": "RA-GRS keeps three copies locally plus three in a paired region and exposes the secondary endpoint for reads. GRS alone keeps the secondary copies but does not serve reads from them.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-002",
+   "q": "Which redundancy option stores three copies across three availability zones in the primary region?",
+   "choices": [
+    "LRS",
+    "ZRS",
+    "GRS",
+    "RA-GRS"
+   ],
+   "answer": 1,
+   "explanation": "ZRS spreads replicas across availability zones in the primary region, so a single zone failure does not take the data offline.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-003",
+   "q": "Which two protections does GZRS combine?",
+   "choices": [
+    "Zone redundancy in the primary region and geo-replication to a secondary region",
+    "Two independent subscriptions",
+    "Read access to the secondary region and immutable blobs",
+    "Two separate storage accounts in one region"
+   ],
+   "answer": 0,
+   "explanation": "GZRS copies data across three or more availability zones in the primary region with ZRS, then replicates asynchronously to a secondary region, so it covers both a zone failure and a regional disaster.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-004",
+   "q": "A workload writes once and reads rarely from a second region, and the cost of the extra read endpoint is not justified. Which option is the cheapest fit?",
+   "choices": [
+    "RA-GRS",
+    "GRS",
+    "GZRS",
+    "RA-GZRS"
+   ],
+   "answer": 1,
+   "explanation": "GRS gives the cross-region copy without the readable secondary endpoint, so it is cheaper than RA-GRS while keeping the same durability.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-005",
+   "q": "Which storage account types support ZRS in every region where the account can be created?",
+   "choices": [
+    "All account types in all regions",
+    "No; ZRS is available only in regions that have availability zones and for the supported account types",
+    "Only premium file shares",
+    "Only accounts created before 2020"
+   ],
+   "answer": 1,
+   "explanation": "ZRS depends on the region having availability zones and on the account type supporting it, which is why it cannot be assumed everywhere.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-006",
+   "q": "A storage account is used for a queue that must remain available if a zone fails. What do you choose?",
+   "choices": [
+    "LRS",
+    "ZRS",
+    "GRS",
+    "RA-GRS"
+   ],
+   "answer": 1,
+   "explanation": "ZRS keeps the data available through a zone failure in the primary region, which is the requirement stated.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-007",
+   "q": "What is the durability figure commonly quoted for LRS?",
+   "choices": [
+    "11 nines over a given year",
+    "12 nines over a given year",
+    "16 nines over a given year",
+    "9 nines over a given year"
+   ],
+   "answer": 0,
+   "explanation": "LRS is quoted at 11 nines of durability in a year; ZRS at 12 and GRS/GZRS at 16.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-008",
+   "q": "Which option gives both zone redundancy in the primary region and a readable secondary endpoint?",
+   "choices": [
+    "RA-GRS",
+    "RA-GZRS",
+    "ZRS",
+    "GRS"
+   ],
+   "answer": 1,
+   "explanation": "RA-GZRS combines zone redundancy in the primary region with a readable copy in the paired secondary region.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-009",
+   "q": "A storage account is created with GRS. A read request is sent to the secondary endpoint. What happens?",
+   "choices": [
+    "It succeeds",
+    "It fails unless the account is RA-GRS or RA-GZRS",
+    "It is redirected to the primary",
+    "It returns stale data"
+   ],
+   "answer": 1,
+   "explanation": "Only the RA- variants expose a readable secondary endpoint. With plain GRS the secondary is for failover, not for reads.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-010",
+   "q": "Which statement about a customer-initiated failover of a GRS account is correct?",
+   "choices": [
+    "It is instant and loses nothing",
+    "It promotes the secondary region and can lose data written but not yet replicated",
+    "It requires a support ticket",
+    "It converts the account to LRS permanently"
+   ],
+   "answer": 1,
+   "explanation": "Failover promotes the secondary, and because replication is asynchronous some recent writes may not have arrived. The account remains geo-redundant afterwards.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-011",
+   "q": "A premium block blob account is required. Which redundancy options does it support?",
+   "choices": [
+    "LRS and ZRS only",
+    "LRS, ZRS, GRS and GZRS",
+    "LRS only",
+    "ZRS only"
+   ],
+   "answer": 0,
+   "explanation": "Premium block blob accounts support LRS and ZRS. Geo-redundant options are not available for them.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-012",
+   "q": "Which account kind is the general recommendation for new storage accounts that need blobs, files, queues and tables?",
+   "choices": [
+    "Storage (general-purpose v1)",
+    "General-purpose v2",
+    "BlobStorage",
+    "FileStorage"
+   ],
+   "answer": 1,
+   "explanation": "General-purpose v2 supports every storage service plus access tiers, lifecycle management and the newer redundancy options.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "storage-redundancy-013",
+   "q": "Data must remain readable in the secondary region during a regional outage without a failover. Which setting achieves that?",
+   "choices": [
+    "GRS with a manual failover",
+    "RA-GRS or RA-GZRS",
+    "LRS with versioning",
+    "ZRS with soft delete"
+   ],
+   "answer": 1,
+   "explanation": "The read-access variants serve reads from the secondary endpoint before any failover, which is the requirement.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-014",
+   "q": "Which storage service does not support read-access geo-redundant storage (RA-GRS) or RA-GZRS?",
+   "choices": [
+    "Blobs",
+    "Tables",
+    "Azure Files",
+    "Queues"
+   ],
+   "answer": 2,
+   "explanation": "Azure Files does not support read-access geo-redundant storage. Blob, table and queue data in the account can be read from the secondary region with an RA- option; file shares cannot.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-015",
+   "q": "A storage account must keep data in the same region for regulatory reasons. Which option satisfies that and still tolerates a zone failure?",
+   "choices": [
+    "GRS",
+    "RA-GRS",
+    "ZRS",
+    "GZRS"
+   ],
+   "answer": 2,
+   "explanation": "ZRS keeps every replica inside the primary region's zones, so no data leaves the region and a zone failure is survived.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-016",
+   "q": "You change a storage account's redundancy from LRS to ZRS. What is true about the operation?",
+   "choices": [
+    "It is not supported for any account",
+    "It is supported for certain account types and regions, and may take time to complete",
+    "It deletes the data",
+    "It requires recreating the account in all cases"
+   ],
+   "answer": 1,
+   "explanation": "Conversion between redundancy options is supported for eligible accounts and regions, and it runs as a background operation.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-017",
+   "q": "Which endpoint does a client use to read blobs from the secondary region of an RA-GRS account?",
+   "choices": [
+    "The primary blob endpoint",
+    "The account-secondary blob endpoint",
+    "A separate storage account",
+    "The queue endpoint"
+   ],
+   "answer": 1,
+   "explanation": "RA accounts expose a -secondary suffix endpoint per service, and reads there return the last replicated copy.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-018",
+   "q": "Which two costs rise when moving from LRS to GRS? (Choose the best answer.)",
+   "choices": [
+    "Only egress",
+    "Storage cost and cross-region replication bandwidth",
+    "Only transaction cost",
+    "No cost changes"
+   ],
+   "answer": 1,
+   "explanation": "The extra copies and the replication traffic across regions both add cost, which is why the geo options cost more than LRS.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-019",
+   "q": "A file share must be available through a zone failure and must use SMB. Which account type fits?",
+   "choices": [
+    "Premium file share with ZRS",
+    "BlobStorage with LRS",
+    "General-purpose v1 with GRS",
+    "Premium block blob with LRS"
+   ],
+   "answer": 0,
+   "explanation": "Premium file shares support ZRS, which keeps SMB shares available through a zone failure in a supported region.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"
+  },
+  {
+   "id": "storage-redundancy-020",
+   "q": "Which statement about the paired region for GRS is correct?",
+   "choices": [
+    "You choose any region",
+    "The pair is defined by Azure and is fixed per region",
+    "The pair must be in the same country",
+    "There is no pair"
+   ],
+   "answer": 1,
+   "explanation": "Azure defines region pairs, and the secondary region is that fixed pair. Some regions have no pair, which is why geo-redundancy is not offered everywhere.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  },
+  {
+   "id": "storage-redundancy-021",
+   "q": "Blob data must be recoverable after an accidental overwrite. Which two features address that?",
+   "choices": [
+    "Soft delete and versioning",
+    "LRS and ZRS",
+    "Lifecycle management and archive tier",
+    "SAS and stored access policies"
+   ],
+   "answer": 0,
+   "explanation": "Soft delete keeps deleted blobs for a retention period, and versioning keeps previous versions of an overwritten blob.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"
+  },
+  {
+   "id": "storage-redundancy-022",
+   "q": "Which tool reports the replication status of a storage account?",
+   "choices": [
+    "Metrics explorer only",
+    "The account's replication section, including last sync time",
+    "NSG flow logs",
+    "Activity log only"
+   ],
+   "answer": 1,
+   "explanation": "The replication state and the last sync time are shown on the account, and they are the facts to check before a failover decision.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+  }
+ ]
+}

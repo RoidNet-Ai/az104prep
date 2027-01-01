@@ -1,0 +1,291 @@
+{
+ "lesson": "arm-templates",
+ "questions": [
+  {
+   "id": "arm-templates-001",
+   "q": "An ARM template is deployed twice with the same parameters. What is the expected result?",
+   "choices": [
+    "The resources are duplicated",
+    "The deployment is idempotent and the resources end in the declared state",
+    "The deployment fails",
+    "The resource group is deleted"
+   ],
+   "answer": 1,
+   "explanation": "ARM deployments are idempotent: the same template and parameters bring the resources to the declared state without duplicating them.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-002",
+   "q": "What is the difference between incremental and complete deployment modes?",
+   "choices": [
+    "Nothing",
+    "Complete mode deletes resources in the group that the template does not declare; incremental leaves them",
+    "Incremental deletes resources",
+    "Complete mode is for subscriptions only"
+   ],
+   "answer": 1,
+   "explanation": "Complete mode reconciles the resource group to the template, which removes undeclared resources. Incremental only adds or updates.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-003",
+   "q": "A template must deploy a storage account whose name depends on the environment. What do you use?",
+   "choices": [
+    "A hardcoded name",
+    "A parameter with an allowed values list, or a variable built from a uniqueString",
+    "A resource lock",
+    "A policy"
+   ],
+   "answer": 1,
+   "explanation": "Parameters supply environment values, and uniqueString (or a naming convention) builds a globally unique name that stays deterministic.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-004",
+   "q": "Which template section declares the resources to create?",
+   "choices": [
+    "parameters",
+    "variables",
+    "resources",
+    "outputs"
+   ],
+   "answer": 2,
+   "explanation": "The resources section is the declaration of what to deploy; parameters, variables and outputs support it.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-005",
+   "q": "A template must run a script on a VM after the VM is created. Which two elements are needed?",
+   "choices": [
+    "A dependsOn on the VM and an extension resource",
+    "An output and a variable",
+    "A lock and a policy",
+    "A tag and a parameter"
+   ],
+   "answer": 0,
+   "explanation": "The extension is a resource that depends on the VM, so dependsOn orders the deployment and the extension runs after the VM exists.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-006",
+   "q": "Which statement about Bicep compared with ARM JSON is correct?",
+   "choices": [
+    "Bicep is a different resource provider",
+    "Bicep is a declarative language that compiles to ARM JSON",
+    "Bicep cannot use modules",
+    "Bicep requires the portal"
+   ],
+   "answer": 1,
+   "explanation": "Bicep is a domain-specific language that transpiles to ARM templates, with modules, loops and symbolic references.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-007",
+   "q": "A template must deploy a variable number of storage accounts. Which feature do you use?",
+   "choices": [
+    "A copy loop",
+    "A parameter",
+    "An output",
+    "A lock"
+   ],
+   "answer": 0,
+   "explanation": "The copy loop repeats a resource declaration for each item in a count or array.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-008",
+   "q": "Which deployment scope can a template target besides a resource group?",
+   "choices": [
+    "Only a resource group",
+    "Subscription, management group and tenant",
+    "Only the tenant",
+    "Only a storage account"
+   ],
+   "answer": 1,
+   "explanation": "Templates can deploy at resource group, subscription, management group and tenant scope, which is how policies and role assignments are deployed.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-009",
+   "q": "A deployment fails with an authorization error on a role assignment. What is the likely cause?",
+   "choices": [
+    "The template is invalid",
+    "The deploying identity lacks Owner or User Access Administrator at that scope",
+    "The resource group does not exist",
+    "The region is wrong"
+   ],
+   "answer": 1,
+   "explanation": "Creating role assignments requires the role-assignment write permission, which Contributor does not include.",
+   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+  },
+  {
+   "id": "arm-templates-010",
+   "q": "What does the what-if operation do?",
+   "choices": [
+    "Deploys the template",
+    "Shows the changes the deployment would make without making them",
+    "Deletes the resource group",
+    "Validates JSON syntax only"
+   ],
+   "answer": 1,
+   "explanation": "what-if evaluates the template against the current state and lists creates, changes and deletes, which is the pre-deployment review.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-011",
+   "q": "Which file describes the parameters for a template so a pipeline can pass values?",
+   "choices": [
+    "A parameters file",
+    "An output file",
+    "A lock file",
+    "A policy file"
+   ],
+   "answer": 0,
+   "explanation": "A parameters file supplies values per environment, and it is passed to the deployment alongside the template.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-012",
+   "q": "A resource must be created only after another resource exists. How is that expressed?",
+   "choices": [
+    "A variable",
+    "dependsOn or a symbolic reference",
+    "An output",
+    "A tag"
+   ],
+   "answer": 1,
+   "explanation": "dependsOn (or an implicit reference through a symbolic name in Bicep) creates the ordering between resources.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-013",
+   "q": "Which statement about template outputs is correct?",
+   "choices": [
+    "They change the deployed resources",
+    "They return values from the deployment, such as a connection endpoint",
+    "They are required",
+    "They replace parameters"
+   ],
+   "answer": 1,
+   "explanation": "Outputs surface values after deployment for pipelines or nested templates; they do not alter resources.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-014",
+   "q": "A nested template must be reused across deployments. What is the recommended approach?",
+   "choices": [
+    "Copy the JSON into each template",
+    "Use a linked or nested template, or a Bicep module",
+    "Use a resource lock",
+    "Use a policy"
+   ],
+   "answer": 1,
+   "explanation": "Linked templates and Bicep modules keep one definition and reuse it, which is the DRY approach.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-015",
+   "q": "Which permission does a deployment need to create resources in a resource group?",
+   "choices": [
+    "Reader",
+    "Contributor on the resource group or above",
+    "Backup Operator",
+    "Key Vault Reader"
+   ],
+   "answer": 1,
+   "explanation": "Creating resources requires write permission at the target scope, which Contributor provides.",
+   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+  },
+  {
+   "id": "arm-templates-016",
+   "q": "Which statement about the deployment history is correct?",
+   "choices": [
+    "It is not kept",
+    "It keeps a record per deployment with inputs, outputs and errors",
+    "It only keeps failures",
+    "It is stored in the template"
+   ],
+   "answer": 1,
+   "explanation": "The resource group keeps a deployment history with each deployment's parameters, outputs and error detail.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-017",
+   "q": "A template must apply a tag to every resource it creates. What is the cleanest way?",
+   "choices": [
+    "Add the tag to each resource",
+    "Define the tag in a variable and reference it in each resource, or apply it with a policy",
+    "Use an output",
+    "Use a lock"
+   ],
+   "answer": 1,
+   "explanation": "A shared variable (or a policy) keeps the tag consistent instead of repeating a literal in every resource.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "arm-templates-018",
+   "q": "Which statement about template validation is correct?",
+   "choices": [
+    "Validation deploys the resources",
+    "Validation checks syntax and some semantic rules without deploying",
+    "Validation requires Contributor",
+    "Validation is not available"
+   ],
+   "answer": 1,
+   "explanation": "Template validation catches structural problems before deployment, but it does not prove the deployment will succeed at runtime.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-019",
+   "q": "An existing resource must be referenced rather than recreated. Which construct do you use?",
+   "choices": [
+    "A copy loop",
+    "A reference to the existing resource by id or the existing keyword in Bicep",
+    "An output",
+    "A parameter"
+   ],
+   "answer": 1,
+   "explanation": "Referencing an existing resource by id (or Bicep's existing) reads it without redeclaring or recreating it.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-020",
+   "q": "Which two things does a deployment's error detail usually name? (Choose the best answer.)",
+   "choices": [
+    "The resource and the operation that failed",
+    "The billing account",
+    "The user's password",
+    "The region's price list"
+   ],
+   "answer": 0,
+   "explanation": "Deployment errors name the resource type, the operation and the provider's message, which is what to read first.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  },
+  {
+   "id": "arm-templates-021",
+   "q": "A policy denies a resource SKU that a template requests. What happens at deployment?",
+   "choices": [
+    "The deployment succeeds",
+    "The deployment fails with a policy violation",
+    "The SKU is changed automatically",
+    "The policy is disabled"
+   ],
+   "answer": 1,
+   "explanation": "Policy evaluates the request during deployment, and a deny effect fails it with the policy name in the error.",
+   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+  },
+  {
+   "id": "arm-templates-022",
+   "q": "Which feature lets a template deploy resources to several resource groups in one operation?",
+   "choices": [
+    "A nested deployment with a resource group scope",
+    "A variable",
+    "An output",
+    "A tag"
+   ],
+   "answer": 0,
+   "explanation": "Nested deployments at subscription scope can target different resource groups, which is how one template spans groups.",
+   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+  }
+ ]
+}

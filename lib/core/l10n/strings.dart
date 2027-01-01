@@ -20,7 +20,7 @@ class Strings {
 
   static const Map<String, Map<String, String>> _table = {
     'en': {
-      'appName': 'Cloud Admin Exam Prep',
+      'appName': 'AZ-104 Prep',
       'tabHome': 'Home',
       'tabPractice': 'Practice',
       'tabExam': 'Quiz',
@@ -194,13 +194,18 @@ class Strings {
       'back': 'Back',
       'continue': 'Continue',
       'retry': 'Try again',
-      'welcomeTitle': 'Practice subnet math',
-      'welcomeSub': 'Practice that follows your progress, with every answer explained and sourced.',
-      'welcomeB1': 'Original questions with a named source on every one',
-      'welcomeB2': 'Timed practice quizzes',
-      'welcomeB3': 'See your progress and weak topics',
+      'pickDomainTitle': 'Where do you want to start?',
+      'pickDomainSub': 'The five domains below are the exam as Microsoft publishes it. Pick one to begin; every domain stays open.',
+      'domainWeightNote': '{w}% of the exam',
+      'welcomeTitle': 'Practise Azure administration',
+      'welcomeSub': 'Original AZ-104 questions, with an explanation and a source for every answer.',
+      'welcomeB1': 'Questions written for this app, never real exam items',
+      'welcomeB2': 'A timed mock exam and a review queue of what you miss',
+      'welcomeB3': 'Works offline, in English and Arabic, with no account',
       'settingsLanguage': 'Language',
       'langSystem': 'Device language',
+      'langEn': 'English',
+      'langAr': 'العربية',
       'translatedNote': 'The app and the explanations are translated. Questions and answer choices stay in English, like the real test.',
       'dateTitle': 'When is your test?',
       'dateSub': 'We use this to set your study pace.',
@@ -267,7 +272,7 @@ class Strings {
       'cat_azgov': 'RBAC and blueprint',
     },
     'ar': {
-      'appName': 'تحضير مسؤول السحابة',
+      'appName': 'تحضير AZ-104',
       'tabHome': 'الرئيسية',
       'tabPractice': 'التدريب',
       'tabExam': 'اختبار',
@@ -411,13 +416,22 @@ class Strings {
       'back': 'رجوع',
       'continue': 'متابعة',
       'retry': 'إعادة المحاولة',
-      'welcomeTitle': 'تدرّب على حسابات الشبكات',
+      'pickDomainTitle': 'من أين تريد أن تبدأ؟',
+      'pickDomainSub': 'المجالات الخمسة أدناه هي الاختبار كما تنشره مايكروسوفت. اختر واحداً للبداية، وكل المجالات تبقى مفتوحة.',
+      'domainWeightNote': '{w}% من الاختبار',
+      'welcomeTitle': 'تدرّب على إدارة Azure',
+      'welcomeSub': 'أسئلة AZ-104 أصلية، مع شرح ومصدر لكل إجابة.',
+      'welcomeB1': 'أسئلة مكتوبة لهذا التطبيق، وليست أسئلة اختبار حقيقية',
+      'welcomeB2': 'اختبار تجريبي بوقت، وقائمة مراجعة لما تخطئ فيه',
+      'welcomeB3': 'يعمل دون إنترنت، بالعربية والإنجليزية، وبلا حساب',
       'welcomeSub': 'تدريب يتبع تقدمك، مع شرح لكل إجابة ومصدرها.',
       'welcomeB1': 'أسئلة أصلية مع مصدر معلن لكل سؤال',
       'welcomeB2': 'اختبارات تدريبية بوقت محدد',
       'welcomeB3': 'تابع تقدمك ومواضيعك الضعيفة',
       'settingsLanguage': 'اللغة',
       'langSystem': 'لغة الجهاز',
+      'langEn': 'English',
+      'langAr': 'العربية',
       'translatedNote': 'التطبيق والشروح مترجمان. تبقى الأسئلة وخيارات الإجابة بالإنجليزية، مثل الاختبار الحقيقي.',
       'dateTitle': 'متى اختبارك؟',
       'dateSub': 'نستخدم ذلك لضبط وتيرة دراستك.',
@@ -487,13 +501,14 @@ class Strings {
 }
 
 extension Tr on BuildContext {
-  /// Localised category title, falling back to the manifest title.
-  String cat(String id, String fallback) {
-    final v = Strings.of(this).t('cat_$id');
-    return v == 'cat_$id' ? fallback : v;
-  }
-
-
   String tr(String key, [Map<String, String> args = const {}]) =>
       Strings.of(this).t(key, args);
+
+  /// The Arabic text when the UI is Arabic and a translation exists, otherwise
+  /// the English one. Titles live in the question manifest, not in this table,
+  /// so the app and the bank cannot drift apart.
+  String l10nTitle(String en, String ar) {
+    final code = Localizations.localeOf(this).languageCode;
+    return code == 'ar' && ar.isNotEmpty ? ar : en;
+  }
 }
