@@ -117,8 +117,8 @@ void main() {
     final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
 
     final repo = QuestionRepository();
-    final general = (await tester.runAsync(() => repo.questionsFor('aznet')))!;
-    final hazmat = (await tester.runAsync(() => repo.questionsFor('aznsg')))!;
+    final general = (await tester.runAsync(() => repo.questionsFor('vnet-subnets')))!;
+    final hazmat = (await tester.runAsync(() => repo.questionsFor('nsg-rules')))!;
 
     Future<void> shot(String name) => expectLater(
           find.byType(MaterialApp),
@@ -149,10 +149,10 @@ void main() {
         title: 'Azure subnet math',
         questions: qs,
         mode: QuizMode.practice,
-        categoryId: 'aznet',
+        categoryId: 'vnet-subnets',
       );
       await _pumpScreen(tester, QuizPage(config: quiz), prefs);
-      await answered(qs, 'aznet', false);
+      await answered(qs, 'vnet-subnets', false);
       await shot('02_quiz');
       await _pumpScreen(tester, const CalcPage(), prefs);
       await shot('03_calc');
@@ -172,9 +172,9 @@ void main() {
                   title: 'Network security groups',
                   questions: hq,
                   mode: QuizMode.practice,
-                  categoryId: 'aznsg')),
+                  categoryId: 'nsg-rules')),
           prefs);
-      await answered(hq, 'aznsg', true);
+      await answered(hq, 'nsg-rules', true);
       await shot('07_dark_quiz');
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('08_dark_home');
