@@ -168,6 +168,9 @@ class _FirstRunGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // A proof build that starts on the ads proof screen must not be redirected
+    // into onboarding: the screen is the thing being photographed.
+    if (_startOnAdsProof) return child;
     final progress = ref.watch(progressProvider);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final router = _router;
