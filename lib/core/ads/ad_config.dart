@@ -61,8 +61,12 @@ class AdConfig {
       'ca-app-pub-3940256099942544/9257395921';
   static const String _proofAppOpenIos =
       'ca-app-pub-3940256099942544/5662855259';
+  // Google's "Native Advanced Video" test unit. The plain Native Advanced test
+  // unit (2247696110) is refused by the SDK on some emulators with
+  // "Incorrect native ad response. Click actions were not properly specified"
+  // (error 0), which is a server-side rejection of that test unit, not app code.
   static const String _proofNativeAndroid =
-      'ca-app-pub-3940256099942544/2247696110';
+      'ca-app-pub-3940256099942544/1044960115';
   static const String _proofNativeIos =
       'ca-app-pub-3940256099942544/3986624511';
   static const String _proofRewardedAndroid =
