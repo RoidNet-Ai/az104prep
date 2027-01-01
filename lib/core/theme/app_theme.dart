@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 /// [AppColors.wrong] or [AppColors.warning], which return a shade that
 /// meets WCAG AA (>= 4.5:1) against the current theme's surfaces.
 class AppColors {
-  static const Color seed = Color(0xFF2E7D32); // green
+  /// Azure blue: the app's own identity, not a template colour shared with
+  /// the other exam-prep apps.
+  static const Color seed = Color(0xFF0078D4);
 
   // Light-theme shades: AA on surface (#F7F9FE) and cards.
   static const Color _correctLight = Color(0xFF1B7340); // 5.6:1 / 5.0:1
