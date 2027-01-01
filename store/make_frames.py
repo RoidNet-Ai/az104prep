@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "test", "screenshots")
 OUT = os.path.join(ROOT, "store", "frames")
-NAVY, BLUE, BRIGHT = (10, 60, 20), (35, 110, 45), (90, 170, 100)
-AMBER, WHITE = (255, 255, 255), (255, 255, 255)
+NAVY, BLUE, BRIGHT = (6, 22, 44), (0, 78, 140), (0, 120, 212)
+AMBER, WHITE = (255, 185, 0), (255, 255, 255)
 FONT = {
     "en": "/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf",
     "ar": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -21,8 +21,18 @@ SCREENS = ["01_home", "02_quiz", "03_calc", "04_exam", "05_stats", "06_practice"
 FIT = {"02_quiz", "07_dark_quiz", "11_daily"}
 # (line 1 white, line 2 amber)
 HEAD = {
-    "en": {"03_calc": ('Tiers Split', 'And Draw'), "01_home": ("Practice Subnet", "Math"), "02_quiz": ("Know the", "Blueprint"), "04_exam": ("Timed", "Quizzes"), "05_stats": ("Track", "Progress"), "06_practice": ("Practice", "By Topic"), "07_dark_quiz": ("Study In", "Dark Mode"), "08_dark_home": ("Light Or", "Dark"), "09_search": ("Search Any", "Rule"), "10_settings": ("Daily", "Reminders"), "11_daily": ("Question Of", "The Day")},
-    "ar": {"03_calc": ('شرائح وتقسيم', 'وسلفة'), "01_home": ("تدرّب على", "الشبكات"), "02_quiz": ("اعرف", "الخطة"), "04_exam": ("اختبارات", "مؤقتة"), "05_stats": ("تابع", "التقدم"), "06_practice": ("تدرّب", "حسب الموضوع"), "07_dark_quiz": ("ادرس في", "الوضع الداكن"), "08_dark_home": ("فاتح", "أو داكن"), "09_search": ("ابحث عن", "أي قاعدة"), "10_settings": ("تذكير", "يومي"), "11_daily": ("سؤال", "اليوم")},
+    "en": {"01_home": ("Five Domains", "One App"), "02_quiz": ("Every Answer", "Sourced"),
+           "03_calc": ("Subnet Maths", "Solved"), "04_exam": ("Timed Mock", "Exam"),
+           "05_stats": ("See Your", "Weak Spots"), "06_practice": ("Practice By", "Domain"),
+           "07_dark_quiz": ("Study In", "Dark Mode"), "08_dark_home": ("Light Or", "Dark"),
+           "09_search": ("Search Every", "Explanation"), "10_settings": ("Arabic And", "English"),
+           "11_daily": ("Question Of", "The Day")},
+    "ar": {"01_home": ("خمسة مجالات", "في تطبيق"), "02_quiz": ("كل إجابة", "بمصدرها"),
+           "03_calc": ("حساب الشبكات", "بسرعة"), "04_exam": ("اختبار تجريبي", "بوقت"),
+           "05_stats": ("اعرف", "نقاط ضعفك"), "06_practice": ("تدرّب حسب", "المجال"),
+           "07_dark_quiz": ("ادرس في", "الوضع الداكن"), "08_dark_home": ("فاتح", "أو داكن"),
+           "09_search": ("ابحث في", "كل شرح"), "10_settings": ("عربي", "وإنجليزي"),
+           "11_daily": ("سؤال", "اليوم")},
 }
 GOOGLE = ["01_home", "02_quiz", "03_calc", "04_exam", "05_stats",
           "06_practice", "07_dark_quiz", "11_daily", "10_settings"]
