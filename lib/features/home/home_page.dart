@@ -65,8 +65,6 @@ class HomePage extends ConsumerWidget {
     'apps': Icons.apps,
     'description': Icons.description_outlined,
     'dns': Icons.dns_outlined,
-    'security': Icons.security,
-    'query_stats': Icons.query_stats,
     'backup': Icons.backup_outlined,
     'monitoring': Icons.monitor_heart_outlined,
     'group': Icons.group_outlined,
