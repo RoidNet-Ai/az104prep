@@ -3,19 +3,6 @@
  "questions": [
   {
    "id": "vms-availability-001",
-   "q": "A workload must tolerate the failure of a single datacenter within a region and needs the highest SLA. What do you deploy?",
-   "choices": [
-    "A single VM with premium disks",
-    "VMs across availability zones",
-    "VMs in an availability set",
-    "A VM with a managed disk snapshot"
-   ],
-   "answer": 1,
-   "explanation": "Availability zones are separate physical locations in a region, and VMs spread across them reach the 99.99 percent SLA. An availability set only protects against host and rack failure inside one datacenter.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
-  },
-  {
-   "id": "vms-availability-002",
    "q": "Which two constructs does an availability set use to spread VMs?",
    "choices": [
     "Regions and zones",
@@ -24,11 +11,11 @@
     "Scale sets and slots"
    ],
    "answer": 1,
-   "explanation": "An availability set distributes VMs across fault domains (separate power and network) and update domains (separate maintenance batches).",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
+   "explanation": "An availability set distributes VMs across fault domains (separate power and network) and update domains (separate maintenance batches). A set can have up to 3 fault domains and 20 update domains, and the values cannot be changed after creation.",
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview"
   },
   {
-   "id": "vms-availability-003",
+   "id": "vms-availability-002",
    "q": "A VM must be resized with no downtime. Which statement is correct?",
    "choices": [
     "Every resize requires a restart",
@@ -41,7 +28,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-004",
+   "id": "vms-availability-003",
    "q": "Which disk type is required for a VM that needs sub-millisecond latency and very high IOPS?",
    "choices": [
     "Standard HDD",
@@ -54,7 +41,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-005",
+   "id": "vms-availability-004",
    "q": "A VM's OS disk must survive the loss of the host. Where must it be stored?",
    "choices": [
     "On the local temp disk",
@@ -67,7 +54,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-006",
+   "id": "vms-availability-005",
    "q": "Which VM size family should be chosen for a memory-intensive database?",
    "choices": [
     "B-series",
@@ -80,7 +67,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-007",
+   "id": "vms-availability-006",
    "q": "You need to run a script on a VM after deployment without logging in. What do you use?",
    "choices": [
     "A Custom Script Extension",
@@ -93,7 +80,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-008",
+   "id": "vms-availability-007",
    "q": "Which statement about proximity placement groups is correct?",
    "choices": [
     "They spread VMs across regions",
@@ -106,7 +93,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
   },
   {
-   "id": "vms-availability-009",
+   "id": "vms-availability-008",
    "q": "A VM must be backed up daily with a 30-day retention. What do you configure?",
    "choices": [
     "A snapshot schedule only",
@@ -119,7 +106,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
   },
   {
-   "id": "vms-availability-010",
+   "id": "vms-availability-009",
    "q": "Which VM setting must be enabled to install the Azure Monitor Agent through an extension and collect guest logs?",
    "choices": [
     "A system-assigned managed identity and the agent extension",
@@ -132,7 +119,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
   },
   {
-   "id": "vms-availability-011",
+   "id": "vms-availability-010",
    "q": "A VM must have a static private IP that does not change across restarts. What do you configure?",
    "choices": [
     "Dynamic allocation",
@@ -145,7 +132,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
   },
   {
-   "id": "vms-availability-012",
+   "id": "vms-availability-011",
    "q": "Which statement about ephemeral OS disks is correct?",
    "choices": [
     "They are replicated to another region",
@@ -158,7 +145,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-013",
+   "id": "vms-availability-012",
    "q": "A VM must be reachable on port 443 from the internet. Which two things are needed?",
    "choices": [
     "A public IP and an NSG rule allowing 443 inbound",
@@ -171,7 +158,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
   },
   {
-   "id": "vms-availability-014",
+   "id": "vms-availability-013",
    "q": "Which statement about VM extensions is correct?",
    "choices": [
     "Only one extension can be installed per VM",
@@ -184,7 +171,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-015",
+   "id": "vms-availability-014",
    "q": "A workload must survive the loss of an entire region. What do you configure?",
    "choices": [
     "Availability zones",
@@ -197,7 +184,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/reliability/"
   },
   {
-   "id": "vms-availability-016",
+   "id": "vms-availability-015",
    "q": "Which VM disk caching option should be used for a read-heavy OS disk?",
    "choices": [
     "None",
@@ -210,7 +197,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-017",
+   "id": "vms-availability-016",
    "q": "A VM must join an Azure virtual network and also reach an on-premises network. What does the VNet need?",
    "choices": [
     "A public IP on every VM",
@@ -223,7 +210,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
   },
   {
-   "id": "vms-availability-018",
+   "id": "vms-availability-017",
    "q": "Which action protects a VM from being deleted by a Contributor?",
    "choices": [
     "A backup policy",
@@ -236,7 +223,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
   },
   {
-   "id": "vms-availability-019",
+   "id": "vms-availability-018",
    "q": "What is the difference between stopping and deallocating a VM?",
    "choices": [
     "Nothing",
@@ -249,7 +236,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-020",
+   "id": "vms-availability-019",
    "q": "Which image source can be used to create a VM with the same configuration repeatedly?",
    "choices": [
     "A running VM's memory dump",
@@ -262,7 +249,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
   },
   {
-   "id": "vms-availability-021",
+   "id": "vms-availability-020",
    "q": "A VM must run a container workload without managing an orchestrator. Which service fits?",
    "choices": [
     "Azure Container Apps",
@@ -275,7 +262,7 @@
    "source": "https://learn.microsoft.com/en-us/azure/container-apps/overview"
   },
   {
-   "id": "vms-availability-022",
+   "id": "vms-availability-021",
    "q": "Which setting controls how many update domains a scale set uses?",
    "choices": [
     "The platform decides and it cannot be set",
