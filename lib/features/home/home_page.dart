@@ -338,7 +338,7 @@ class _CategoryTile extends ConsumerWidget {
                         if (!earned || !context.mounted) return;
                         ref
                             .read(rewardedUnlocksProvider.notifier)
-                            .update((s) => {...s, category.id});
+                            .add(category.id);
                       },
                     ),
                   _AccuracyBadge(questions: questions, progress: progress),

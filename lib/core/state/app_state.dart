@@ -358,4 +358,12 @@ final progressProvider =
 
 /// Lessons opened for this session by watching a rewarded ad. Kept in memory on
 /// purpose: the reward buys one session, not a permanent unlock.
-final rewardedUnlocksProvider = StateProvider<Set<String>>((ref) => <String>{});
+class RewardedUnlocks extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => <String>{};
+
+  void add(String lessonId) => state = {...state, lessonId};
+}
+
+final rewardedUnlocksProvider =
+    NotifierProvider<RewardedUnlocks, Set<String>>(RewardedUnlocks.new);
