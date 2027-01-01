@@ -51,7 +51,7 @@
    ],
    "answer": 2,
    "explanation": "The activity log keeps 90 days by default; longer retention requires sending it to a Log Analytics workspace or a storage account.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log"
   },
   {
    "id": "monitor-alerts-005",
@@ -64,7 +64,7 @@
    ],
    "answer": 1,
    "explanation": "Platform metrics are kept for 93 days. Longer retention needs a diagnostic setting that exports them to Log Analytics or storage.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics"
   },
   {
    "id": "monitor-alerts-006",
