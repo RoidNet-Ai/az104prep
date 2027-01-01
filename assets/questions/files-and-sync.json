@@ -16,16 +16,16 @@
   },
   {
    "id": "files-and-sync-002",
-   "q": "Which protocol is available only on premium file shares?",
+   "q": "Which capability is not supported today by NFS Azure file shares?",
    "choices": [
-    "SMB 3.1.1",
-    "NFS 4.1",
-    "SMB 2.1",
-    "HTTPS"
+    "The NFSv4.1 protocol itself",
+    "Kerberos authentication and ACLs",
+    "Mounting from Linux clients",
+    "Being used by container workloads"
    ],
    "answer": 1,
-   "explanation": "NFS 4.1 file shares are supported on premium file share accounts, not on standard general-purpose shares.",
-   "source": "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"
+   "explanation": "NFS Azure file shares support most of the NFSv4.1 specification, but Kerberos authentication and ACLs are listed as not supported.",
+   "source": "https://learn.microsoft.com/en-us/azure/storage/files/files-nfs-protocol"
   },
   {
    "id": "files-and-sync-003",
