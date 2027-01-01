@@ -355,3 +355,7 @@ class ProgressNotifier extends Notifier<ProgressData> {
 
 final progressProvider =
     NotifierProvider<ProgressNotifier, ProgressData>(ProgressNotifier.new);
+
+/// Lessons opened for this session by watching a rewarded ad. Kept in memory on
+/// purpose: the reward buys one session, not a permanent unlock.
+final rewardedUnlocksProvider = StateProvider<Set<String>>((ref) => <String>{});

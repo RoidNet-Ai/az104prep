@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/ad_flow.dart';
 import '../../core/ads/banner_ad_bar.dart';
 import '../../core/ads/inline_ad_card.dart';
 import '../../core/billing/billing.dart';
@@ -293,7 +294,9 @@ class _CategoryTile extends ConsumerWidget {
         const <Question>[];
     final pro = ref.watch(billingProvider).pro;
     final free = QuestionRepository.freeLimit(all.length);
-    final questions = pro || all.length <= free ? all : all.take(free).toList();
+    final rewarded = ref.watch(rewardedUnlocksProvider).contains(category.id);
+    final open = pro || rewarded || all.length <= free;
+    final questions = open ? all : all.take(free).toList();
     final progress = ref.watch(progressProvider);
     final answered =
         questions.where((q) => progress.attempts.containsKey(q.id)).length;
@@ -315,7 +318,7 @@ class _CategoryTile extends ConsumerWidget {
         subtitle: Text(empty
             ? context.tr('comingSoon')
             : context.tr('questionsCount', {'n': '${all.length}'}) +
-                (pro || all.length <= free
+                (open
                     ? ''
                     : '  ·  ${context.tr('freeShareNote', {'free': '$free', 'total': '${all.length}'})}') +
                 (answered > 0
@@ -323,7 +326,24 @@ class _CategoryTile extends ConsumerWidget {
                     : '')),
         trailing: empty
             ? null
-            : _AccuracyBadge(questions: questions, progress: progress),
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!open)
+                    IconButton(
+                      tooltip: context.tr('unlockWithAd'),
+                      icon: const Icon(Icons.lock_open),
+                      onPressed: () async {
+                        final earned = await AdFlow.rewarded();
+                        if (!earned || !context.mounted) return;
+                        ref
+                            .read(rewardedUnlocksProvider.notifier)
+                            .update((s) => {...s, category.id});
+                      },
+                    ),
+                  _AccuracyBadge(questions: questions, progress: progress),
+                ],
+              ),
         onTap: empty
             ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                 content: Text(context.tr('emptyCategoryBody'))))
