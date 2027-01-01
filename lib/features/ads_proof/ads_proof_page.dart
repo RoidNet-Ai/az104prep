@@ -50,6 +50,7 @@ class _AdsProofPageState extends State<AdsProofPage> {
           ),
           Text('Last: $_last', style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
+          const InlineAdCard(),
           FilledButton(
             onPressed: () => _run('interstitial', AdFlow.interstitial),
             child: const Text('Interstitial'),
@@ -67,10 +68,6 @@ class _AdsProofPageState extends State<AdsProofPage> {
             },
             child: const Text('Rewarded'),
           ),
-          const SizedBox(height: 16),
-          Text('Native, in a list', style: theme.textTheme.titleSmall),
-          const SizedBox(height: 8),
-          const InlineAdCard(),
         ],
       ),
     );

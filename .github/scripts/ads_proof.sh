@@ -10,7 +10,7 @@ mkdir -p proof
 adb install -r "${APK}"; echo "install exit: $?"
 adb logcat -c
 adb shell am start -W -n "${PKG}/${ACT}"
-sleep 12
+sleep 18
 
 shot() { adb shell screencap -p "/sdcard/$1.png"; adb pull "/sdcard/$1.png" "proof/$1.png" >/dev/null 2>&1; }
 
@@ -25,7 +25,7 @@ tap_text() {
 import re, sys
 want = sys.argv[1]
 xml = open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
-for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
+for m in re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
     if m.group(1).strip() == want:
         x = (int(m.group(2)) + int(m.group(4))) // 2
         y = (int(m.group(3)) + int(m.group(5))) // 2
