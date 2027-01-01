@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/ad_config.dart';
 import 'core/ads/ad_flow.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
@@ -21,10 +22,16 @@ import 'features/quiz/session.dart';
 import 'features/review/review_page.dart';
 import 'features/search/search_page.dart';
 import 'features/settings/settings_page.dart';
+import 'features/ads_proof/ads_proof_page.dart';
 import 'features/stats/stats_page.dart';
 
+/// A proof build can start straight on the ads proof screen, so a device run
+/// photographs each placement without driving the UI by hand.
+const bool _startOnAdsProof =
+    bool.fromEnvironment('PROOF_ADS') && AdConfig.proofMode;
+
 final _router = GoRouter(
-  initialLocation: '/home',
+  initialLocation: _startOnAdsProof ? '/ads-proof' : '/home',
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
@@ -79,6 +86,13 @@ final _router = GoRouter(
       path: '/stats',
       builder: (_, _) => const StatsPage(),
     ),
+    // Proof builds only: AdConfig.proofMode is false in any release build, so a
+    // store build has no route to the ads proof screen.
+    if (AdConfig.proofMode)
+      GoRoute(
+        path: '/ads-proof',
+        builder: (_, _) => const AdsProofPage(),
+      ),
   ],
 );
 
