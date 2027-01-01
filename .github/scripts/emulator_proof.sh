@@ -27,16 +27,22 @@ for loc in ar en; do
   adb root >/dev/null 2>&1
   sleep 2
   adb shell "setprop persist.sys.locale ${loc}; setprop ctl.restart zygote" >/dev/null 2>&1
-  # wait for the framework to come back
-  for i in $(seq 1 60); do
-    if adb shell pm list packages 2>/dev/null | grep -q "${PKG}"; then break; fi
+  # The framework restarts, so wait for the package manager AND a booted system
+  # before launching; launching into a half-started framework gives an empty pid
+  # with nothing in the log, which is not the crash this proof is looking for.
+  adb wait-for-device
+  for i in $(seq 1 90); do
+    booted=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+    if [ "${booted}" = "1" ] && adb shell pm list packages 2>/dev/null | grep -q "${PKG}"; then break; fi
     sleep 2
   done
-  sleep 5
+  sleep 20
+  adb shell am force-stop "${PKG}" >/dev/null 2>&1
+  sleep 2
   adb logcat -c
   adb shell am start -W -n "${PKG}/${ACT}"
   echo "launch exit: $?"
-  sleep 20
+  sleep 25
   PID=$(adb shell pidof "${PKG}")
   echo "locale=${loc} pid=[${PID}]"
   adb shell screencap -p "/sdcard/proof_${loc}.png"
