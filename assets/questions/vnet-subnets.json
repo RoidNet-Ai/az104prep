@@ -64,7 +64,7 @@
    ],
    "answer": 1,
    "explanation": "Peering requires non-overlapping address spaces. 10.10.5.0/24 sits inside 10.10.0.0/16, so the peering is refused.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
   },
   {
    "id": "vnet-subnets-006",
@@ -233,7 +233,7 @@
    ],
    "answer": 1,
    "explanation": "Peered networks do not pass traffic through to each other's peers. Hub-and-spoke needs routing through the hub, for example with Azure Firewall or a gateway.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
   },
   {
    "id": "vnet-subnets-019",
