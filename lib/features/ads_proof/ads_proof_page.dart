@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,12 +24,23 @@ class AdsProofPage extends StatefulWidget {
 class _AdsProofPageState extends State<AdsProofPage> {
   String _last = '';
 
+  /// The device script cannot tap reliably (Flutter draws to a canvas), so in a
+  /// proof build the screen runs the placements on a fixed clock instead: the
+  /// script photographs at known seconds.
+  static const bool _sequence = bool.fromEnvironment('PROOF_ADS_SEQUENCE');
+
   @override
   void initState() {
     super.initState();
-    // Turn semantics on so a device script can find the buttons by their text
-    // (Flutter draws to a canvas and exposes nothing to uiautomator otherwise).
     SemanticsBinding.instance.ensureSemantics();
+    if (_sequence) {
+      Timer(const Duration(seconds: 14), () => _run('interstitial', AdFlow.interstitial));
+      Timer(const Duration(seconds: 45), () => _run('app-open', AdFlow.onResume));
+      Timer(const Duration(seconds: 76), () async {
+        final earned = await AdFlow.rewarded();
+        if (mounted) setState(() => _last = 'rewarded earned=$earned');
+      });
+    }
   }
 
   Future<void> _run(String name, Future<void> Function() action) async {
