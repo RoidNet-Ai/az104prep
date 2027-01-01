@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/ad_config.dart';
@@ -20,6 +21,14 @@ class AdsProofPage extends StatefulWidget {
 
 class _AdsProofPageState extends State<AdsProofPage> {
   String _last = '';
+
+  @override
+  void initState() {
+    super.initState();
+    // Turn semantics on so a device script can find the buttons by their text
+    // (Flutter draws to a canvas and exposes nothing to uiautomator otherwise).
+    SemanticsBinding.instance.ensureSemantics();
+  }
 
   Future<void> _run(String name, Future<void> Function() action) async {
     setState(() => _last = name);

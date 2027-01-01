@@ -32,7 +32,7 @@ jobs:
           ORG_GRADLE_PROJECT_allowTestAdmob: 'true'
         run: |
           set -eu
-          flutter build apk --profile --dart-define=ADMOB_PROOF=true --dart-define=PROOF_ADS=true
+          flutter build apk --profile --dart-define=ADMOB_PROOF=true --dart-define=PROOF_ADS=true --dart-define=ADMOB_APP_ID_ANDROID=ca-app-pub-3940256099942544~3347511713
           ls -l build/app/outputs/flutter-apk/
       - name: Read the package and launcher activity from the app
         run: |
