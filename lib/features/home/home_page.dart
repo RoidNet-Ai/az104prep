@@ -305,9 +305,7 @@ class _CategoryTile extends ConsumerWidget {
             : context.tr('questionsCount', {'n': '${all.length}'}) +
                 (pro || all.length <= free
                     ? ''
-                    : '  ·  ' +
-                        context.tr('freeShareNote',
-                            {'free': '$free', 'total': '${all.length}'})) +
+                    : '  ·  ${context.tr('freeShareNote', {'free': '$free', 'total': '${all.length}'})}') +
                 (answered > 0
                     ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
                     : '')),
