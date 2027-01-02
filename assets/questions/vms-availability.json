@@ -12,20 +12,30 @@
    ],
    "answer": 1,
    "explanation": "An availability set distributes VMs across fault domains (separate power and network) and update domains (separate maintenance batches). A set can have up to 3 fault domains and 20 update domains, and the values cannot be changed after creation.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview"
+   "source": "Azure availability sets (https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview",
+    "quote": "Each availability set can have up to 3 fault domains and 20 update domains.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-002",
-   "q": "A VM must be resized with no downtime. Which statement is correct?",
+   "q": "A VM must be resized. Which statement is correct?",
    "choices": [
-    "Every resize requires a restart",
-    "Some resizes are possible without a restart when the target size is available on the current host",
-    "Resizing deletes the disks",
-    "Resizing changes the region"
+    "Resizing a running VM causes a restart even when deallocation isn't needed",
+    "A running VM can always be resized with no restart",
+    "A resize never needs a deallocation",
+    "Resizing is only possible after the VM is deleted"
    ],
-   "answer": 1,
-   "explanation": "A resize that fits on the current host can happen live; a size that needs different hardware requires a restart and possibly a redeploy.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "answer": 0,
+   "explanation": "A size that fits on the current host can be set without deallocating first, but the VM still restarts. A size the host does not offer needs a deallocation before the resize.",
+   "source": "Resize a virtual machine (https://learn.microsoft.com/en-us/azure/virtual-machines/resize-vm, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/resize-vm",
+    "quote": "Even when deallocation isn't required, changing the size of a running VM will cause it to restart.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-003",
@@ -38,7 +48,12 @@
    ],
    "answer": 3,
    "explanation": "Ultra disks are the tier designed for the highest IOPS and lowest latency, and they are available only in supported regions and zone configurations.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "Azure managed disk types (https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types",
+    "quote": "performance-sensitive workloads that consistently require low latency, high IOPS, and high throughput.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-004",
@@ -51,7 +66,12 @@
    ],
    "answer": 1,
    "explanation": "Managed disks are replicated storage independent of the host. An ephemeral OS disk lives on the host and is lost with it.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "Introduction to Azure managed disks (https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
+    "quote": "redundant storage (LRS) disks provide at least 99.999999999% (11 9's) of durability over a year.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-005",
@@ -64,7 +84,12 @@
    ],
    "answer": 1,
    "explanation": "E-series are memory optimised. B-series are burstable, F-series are compute optimised and N-series are GPU.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "Virtual machine sizes in Azure (https://learn.microsoft.com/en-us/azure/virtual-machines/sizes, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes",
+    "quote": "Equipped with high memory-to-core ratios, E-series VMs support applications and services that benefit from faster data access and more efficient data processing capabilities.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-006",
@@ -77,7 +102,12 @@
    ],
    "answer": 0,
    "explanation": "The Custom Script Extension downloads and runs a script on the VM, which is the standard post-deployment configuration path.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "Azure virtual machine extensions and features (https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/overview",
+    "quote": "Extensions are small applications that provide post-deployment configuration and automation on Azure virtual machines (VMs).",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-007",
@@ -90,7 +120,12 @@
    ],
    "answer": 1,
    "explanation": "A proximity placement group co-locates resources in the same datacenter to minimise network latency between them.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
+   "source": "Proximity placement groups (https://learn.microsoft.com/en-us/azure/virtual-machines/co-location, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/co-location",
+    "quote": "close as possible, achieving the lowest possible latency, you should deploy them within a proximity placement group.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-008",
@@ -103,20 +138,12 @@
    ],
    "answer": 1,
    "explanation": "Azure Backup uses a vault and a policy that defines schedule and retention, and it manages the snapshots and their lifecycle.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
-  },
-  {
-   "id": "vms-availability-009",
-   "q": "Which VM setting must be enabled to install the Azure Monitor Agent through an extension and collect guest logs?",
-   "choices": [
-    "A system-assigned managed identity and the agent extension",
-    "A public IP",
-    "A resource lock",
-    "Accelerated networking"
-   ],
-   "answer": 0,
-   "explanation": "The agent needs the extension and an identity to authenticate to the data collection endpoint, plus a data collection rule.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "Azure VM backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+    "quote": "Backups are stored in a Recovery Services vault with built-in management of recovery points.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-010",
@@ -129,7 +156,12 @@
    ],
    "answer": 1,
    "explanation": "Setting the NIC's private IP allocation to static keeps the address across stops, starts and redeployments.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+   "source": "Configure IP addresses for a network interface (https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/virtual-network-network-interface-addresses, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/virtual-network-network-interface-addresses",
+    "quote": "Static : You manually assign an unused private IP address from the address space of the subnet that the network interface is deployed in.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-011",
@@ -142,7 +174,12 @@
    ],
    "answer": 1,
    "explanation": "Ephemeral OS disks use local host storage, which gives lower latency but loses the OS disk when the VM is deallocated or moved.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "Overview of virtual machines in Azure (https://learn.microsoft.com/en-us/azure/virtual-machines/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview",
+    "quote": "Since data stored on these disks isn't backed up, it's lost when the VM is deallocated or deleted.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-012",
@@ -155,20 +192,12 @@
    ],
    "answer": 0,
    "explanation": "The VM needs a public address and a network security rule that permits the traffic; the default deny rule blocks it otherwise.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
-  },
-  {
-   "id": "vms-availability-013",
-   "q": "Which statement about VM extensions is correct?",
-   "choices": [
-    "Only one extension can be installed per VM",
-    "Several extensions can be installed, and their order can be controlled",
-    "Extensions require a restart of the subscription",
-    "Extensions are only for Windows"
-   ],
-   "answer": 1,
-   "explanation": "Multiple extensions can coexist, and the extension sequence can be set so one runs after another.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "What is Azure Virtual Network? (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
+    "quote": "You can communicate inbound with a resource by assigning a public IP address",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-014",
@@ -181,33 +210,30 @@
    ],
    "answer": 1,
    "explanation": "Site Recovery replicates VMs to a secondary region and orchestrates failover, which is the cross-region requirement.",
-   "source": "https://learn.microsoft.com/en-us/azure/reliability/"
-  },
-  {
-   "id": "vms-availability-015",
-   "q": "Which VM disk caching option should be used for a read-heavy OS disk?",
-   "choices": [
-    "None",
-    "Read-only",
-    "Read/write",
-    "Write-only"
-   ],
-   "answer": 1,
-   "explanation": "Read-only caching is the recommendation for OS disks and read-heavy data disks; read/write caching is used for write-heavy workloads where durability allows.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "About Azure Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview",
+    "quote": "Site Recovery replicates workloads running on physical and virtual machines (VMs) from a primary site to a secondary location.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-016",
-   "q": "A VM must join an Azure virtual network and also reach an on-premises network. What does the VNet need?",
+   "q": "A virtual network must reach an on-premises network over the public internet with encryption. Which service does that?",
    "choices": [
-    "A public IP on every VM",
-    "A gateway subnet and a VPN or ExpressRoute connection",
-    "An NSG only",
-    "A NAT gateway only"
+    "A VPN gateway in a gateway subnet",
+    "A NAT gateway",
+    "A public load balancer",
+    "An NSG rule allowing port 443"
    ],
-   "answer": 1,
-   "explanation": "On-premises connectivity terminates on a gateway in a dedicated gateway subnet, either VPN or ExpressRoute.",
-   "source": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
+   "answer": 0,
+   "explanation": "VPN Gateway sends encrypted traffic between the virtual network and the on-premises location over the public internet; the gateway lives in its own gateway subnet.",
+   "source": "What is Azure VPN Gateway? (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
+    "quote": "Azure VPN Gateway service can be used to send encrypted traffic between an Azure virtual network and on-premises locations over the public Internet.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-017",
@@ -220,7 +246,12 @@
    ],
    "answer": 1,
    "explanation": "A lock applies to all principals regardless of role, so Contributor cannot delete the VM while the lock exists.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+    "quote": "you use management locks to apply a restriction across all users and roles.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-018",
@@ -233,7 +264,12 @@
    ],
    "answer": 1,
    "explanation": "Deallocate releases the host allocation so compute billing stops. A guest-level shutdown alone leaves the VM allocated.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "States and billing status of Azure Virtual Machines (https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing",
+    "quote": "The virtual machine has released the lease on the underlying hardware.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-019",
@@ -246,7 +282,12 @@
    ],
    "answer": 1,
    "explanation": "A custom image (or a gallery image version) captures the configuration and can be deployed repeatedly and versioned.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+   "source": "Store and share images in an Azure Compute Gallery (https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries",
+    "quote": "An image source can be an existing Azure VM that is either generalized or specialized",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "vms-availability-020",
@@ -259,20 +300,12 @@
    ],
    "answer": 0,
    "explanation": "Container Apps runs containers with scaling and revisions and no cluster to manage, which is the requirement.",
-   "source": "https://learn.microsoft.com/en-us/azure/container-apps/overview"
-  },
-  {
-   "id": "vms-availability-021",
-   "q": "Which setting controls how many update domains a scale set uses?",
-   "choices": [
-    "The platform decides and it cannot be set",
-    "The fault domain count on the scale set",
-    "The OS disk type",
-    "The load balancer SKU"
-   ],
-   "answer": 1,
-   "explanation": "For scale sets the fault domain count (which maps to update behaviour across zones or groups) is a property of the scale set, set at creation.",
-   "source": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview"
+   "source": "Azure Container Apps overview (https://learn.microsoft.com/en-us/azure/container-apps/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/container-apps/overview",
+    "quote": "Azure Container Apps is a serverless platform for running containerized applications without managing the underlying infrastructure.",
+    "on": "2 Jan 2027"
+   }
   }
  ]
 }
