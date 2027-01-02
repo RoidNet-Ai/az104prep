@@ -12,7 +12,12 @@
    ],
    "answer": 1,
    "explanation": "Percentage CPU is a platform metric, so a metric alert with a five-minute window and an average aggregation is the direct signal.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+   "source": "Overview of alerts in Microsoft Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+    "quote": "Metric alerts evaluate resource metrics at regular intervals.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-002",
@@ -25,7 +30,12 @@
    ],
    "answer": 0,
    "explanation": "An action group holds the notification and action definitions (email, SMS, webhook, function, Logic App) that an alert invokes.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+   "source": "Create and manage action groups (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups",
+    "quote": "Notification types include voice call, SMS, push notifications, and email",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-003",
@@ -38,7 +48,12 @@
    ],
    "answer": 0,
    "explanation": "Alert processing rules can suppress notifications on a schedule or by scope without editing each alert rule.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+   "source": "Overview of alerts in Microsoft Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+    "quote": "You can use alert processing rules to make modifications to triggered alerts as they're being fired.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-004",
@@ -51,7 +66,12 @@
    ],
    "answer": 2,
    "explanation": "The activity log keeps 90 days by default; longer retention requires sending it to a Log Analytics workspace or a storage account.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log"
+   "source": "Activity Log in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log",
+    "quote": "Azure retains activity log events for 90 days and then deletes them.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-005",
@@ -64,33 +84,12 @@
    ],
    "answer": 1,
    "explanation": "Platform metrics are kept for 93 days. Longer retention needs a diagnostic setting that exports them to Log Analytics or storage.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics"
-  },
-  {
-   "id": "monitor-alerts-006",
-   "q": "Which signal type tells you that an Azure service in your region is having an outage?",
-   "choices": [
-    "Service health alert",
-    "Metric alert on CPU",
-    "Log alert on a custom table",
-    "Activity log alert on a resource"
-   ],
-   "answer": 0,
-   "explanation": "Service Health reports platform incidents and planned maintenance for the services and regions you use.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
-  },
-  {
-   "id": "monitor-alerts-007",
-   "q": "An alert fires but no email arrives. What is the first thing to check?",
-   "choices": [
-    "The action group's notification settings and whether the rule has an action group attached",
-    "The VM's CPU",
-    "The storage account's tier",
-    "The resource lock"
-   ],
-   "answer": 0,
-   "explanation": "An alert rule without an action group records the alert but notifies nobody, so the action group and its email/webhook configuration are the first check.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+   "source": "Metrics in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics",
+    "quote": "Platform and custom metrics are stored for 93 days with the following exceptions:",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-008",
@@ -103,7 +102,12 @@
    ],
    "answer": 0,
    "explanation": "Dimensions let one rule watch a specific slice of a metric, such as a single backend instance or an HTTP status code.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+   "source": "Overview of alerts in Microsoft Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+    "quote": "You can also create resource-centric alerts instead of workspace-centric alerts by using Split by dimensions .",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-009",
@@ -116,20 +120,12 @@
    ],
    "answer": 0,
    "explanation": "Workbooks and dashboards combine metrics, logs and text from many resources into one view that can be shared.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
-  },
-  {
-   "id": "monitor-alerts-010",
-   "q": "Which component collects guest OS performance counters from a VM?",
-   "choices": [
-    "The Azure Monitor Agent with a data collection rule",
-    "The platform metrics pipeline alone",
-    "An NSG flow log",
-    "The activity log"
-   ],
-   "answer": 0,
-   "explanation": "Guest counters come from the Azure Monitor Agent, which sends data to the workspace defined in a data collection rule.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "Azure Monitor overview (https://learn.microsoft.com/en-us/azure/azure-monitor/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview",
+    "quote": "Use prebuilt workbooks and Grafana dashboards in the Azure portal or create your own custom dashboards.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-011",
@@ -142,20 +138,12 @@
    ],
    "answer": 0,
    "explanation": "Action groups support Logic Apps, Functions, Automation runbooks, webhooks and notification channels.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
-  },
-  {
-   "id": "monitor-alerts-012",
-   "q": "Which metric should be watched for an App Service app that is running out of memory?",
-   "choices": [
-    "Memory working set",
-    "Requests",
-    "Http 5xx",
-    "Data In"
-   ],
-   "answer": 0,
-   "explanation": "Memory working set reports the app's memory use, which is the signal for a memory problem.",
-   "source": "https://learn.microsoft.com/en-us/azure/app-service/overview"
+   "source": "Create and manage action groups (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups",
+    "quote": "webhook, an Azure Function , or a Logic Apps workflow that posts a message to Microsoft Teams",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-013",
@@ -168,7 +156,12 @@
    ],
    "answer": 0,
    "explanation": "Evaluation frequency is how often the rule checks the signal; the window is the period of data it looks at.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+   "source": "Overview of alerts in Microsoft Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+    "quote": "Log search alerts allow users to use a Log Analytics query to evaluate resource logs at a predefined frequency.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-014",
@@ -181,7 +174,12 @@
    ],
    "answer": 0,
    "explanation": "Metric alerts target a resource, and multi-resource rules target several resources of the same type in a scope.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+   "source": "Metric alerts for multiple resources (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-metric-multiple-time-series-single-rule, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-metric-multiple-time-series-single-rule",
+    "quote": "Multiple resources (multi-resource)",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-015",
@@ -194,7 +192,12 @@
    ],
    "answer": 0,
    "explanation": "Log alerts evaluate a KQL query, and the number of rows or an aggregated value is compared with the threshold over the window.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries"
+   "source": "Overview of alerts in Microsoft Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+    "quote": "Simple Log alerts allow users to use a Log Analytics query to evaluate each row individually.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-016",
@@ -207,7 +210,12 @@
    ],
    "answer": 0,
    "explanation": "A diagnostic setting chooses categories and can fan out to Log Analytics, storage and Event Hubs at once, per resource.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "Diagnostic settings in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings",
+    "quote": "You can use diagnostic settings in Azure Monitor to collect resource logs and to send platform metrics and the activity log to various destinations.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-017",
@@ -220,7 +228,12 @@
    ],
    "answer": 0,
    "explanation": "Metrics are lightweight numeric series kept for 93 days; logs are records in a workspace queried with KQL and retained per the workspace.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "Metrics in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics",
+    "quote": "Platform and custom metrics are stored for 93 days with the following exceptions:",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-018",
@@ -233,46 +246,12 @@
    ],
    "answer": 0,
    "explanation": "The action group defines who is notified, and the processing rule applies the schedule that limits it to the required hours.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
-  },
-  {
-   "id": "monitor-alerts-019",
-   "q": "Which recommendation engine suggests right-sizing and cost savings?",
-   "choices": [
-    "Azure Advisor",
-    "Service Health",
-    "Network Watcher",
-    "Cost analysis"
-   ],
-   "answer": 0,
-   "explanation": "Advisor produces recommendations across reliability, security, performance, cost and operational excellence.",
-   "source": "https://learn.microsoft.com/en-us/azure/advisor/advisor-overview"
-  },
-  {
-   "id": "monitor-alerts-020",
-   "q": "An alert rule is disabled but the resource still has a problem. What is the effect?",
-   "choices": [
-    "No alert is evaluated or fired",
-    "The alert fires silently",
-    "The resource is fixed",
-    "The action group runs"
-   ],
-   "answer": 0,
-   "explanation": "A disabled rule is not evaluated, so nothing fires and nobody is notified until it is enabled again.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
-  },
-  {
-   "id": "monitor-alerts-021",
-   "q": "Which metric indicates that a storage account is being throttled?",
-   "choices": [
-    "Throttling errors or client throttling errors",
-    "Ingress",
-    "Egress",
-    "Transactions"
-   ],
-   "answer": 0,
-   "explanation": "Throttling and client throttling error metrics count requests the service rejected for rate, which is the signal for throttling.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "Overview of alerts in Microsoft Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview",
+    "quote": "You can use alert processing rules to make modifications to triggered alerts as they're being fired.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "monitor-alerts-022",
@@ -285,7 +264,12 @@
    ],
    "answer": 0,
    "explanation": "The activity log records subscription-level control-plane events: who did what to which resource and when.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+   "source": "Activity Log in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log",
+    "quote": "These management operations are also called control plane operations.",
+    "on": "2 Jan 2027"
+   }
   }
  ]
 }
