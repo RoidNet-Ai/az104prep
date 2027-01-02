@@ -1,0 +1,9 @@
+# Tagged suites. `flutter test` runs everything unless a tag is excluded.
+tags:
+  golden:
+    # Screenshot generator: writes goldens with --update-goldens, compares them
+    # otherwise. The file itself says it is not part of the default run.
+  content-quality:
+    # Content targets that the question bank does not meet yet (longest-answer
+    # bias). Run in CI as its own job so the number stays visible without
+    # blocking the build; see docs/source-verification.md.

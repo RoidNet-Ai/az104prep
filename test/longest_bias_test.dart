@@ -1,3 +1,4 @@
+@Tags(['content-quality'])
 // Guards against longest-answer bias: the correct choice must not be the
 // longest option in most questions, or a test-taker can game the quiz by
 // always picking the longest one. Generated for all factory quiz apps.

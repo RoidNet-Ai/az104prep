@@ -49,3 +49,29 @@ A question was deleted only when no current page states its claim. Each entry na
 - `vnet-subnets-005` — No current peering page states that overlapping address spaces make a peering fail; the peering overview only describes peering across address spaces.
 - `vnet-subnets-016` — The public IP page describes SKUs and allocation methods but no sentence states that a static public IP survives a stop and start.
 - `vnet-subnets-018` — No current peering page states that peering is non-transitive; the overview covers gateway transit instead.
+
+## Longest-answer bias (known gap, not a gate)
+
+The bank fails the longest-answer guard (`test/longest_bias_test.dart`, threshold 45%): the correct choice is the strictly longest option in most questions. The numbers below are measured on this head; the same guard failed on the commit this work started from as well (61% of the 474 questions then in the tree), so the pass did not introduce it.
+
+| Lesson | Questions | Correct answer strictly longest |
+| --- | --- | --- |
+| app-service | 21 | 20 (95%) |
+| arm-templates | 19 | 17 (89%) |
+| backup-dr | 22 | 21 (95%) |
+| blob-access | 20 | 15 (75%) |
+| connectivity-dns | 18 | 11 (61%) |
+| entra-identities | 22 | 18 (82%) |
+| files-and-sync | 21 | 16 (76%) |
+| governance-policy | 22 | 20 (91%) |
+| log-analytics | 19 | 13 (68%) |
+| monitor-alerts | 20 | 15 (75%) |
+| nsg-rules | 21 | 15 (71%) |
+| rbac-scopes | 22 | 17 (77%) |
+| storage-redundancy | 22 | 11 (50%) |
+| vms-availability | 17 | 12 (71%) |
+| vnet-subnets | 19 | 8 (42%) |
+| **total** | **305** | **229 (75%)** |
+
+Fixing it means rewriting the distractors so the options are parallel in length (or trimming the correct answer to a phrase and moving the detail into the explanation). That is a content rewrite across the whole bank, so the guard runs in its own CI job (`continue-on-error`) instead of blocking the build, and the number stays visible until the rewrite lands.
+

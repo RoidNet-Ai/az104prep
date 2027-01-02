@@ -141,7 +141,7 @@
    "source": "Azure custom roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles, read 2 Jan 2027)",
    "verified": {
     "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
-    "quote": "AssignableScopes",
+    "quote": "An array of strings that specifies the scopes that the custom role is available for assignment.",
     "on": "2 Jan 2027"
    }
   },

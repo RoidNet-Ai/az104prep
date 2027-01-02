@@ -1,3 +1,4 @@
+@Tags(['golden'])
 // Screenshot generator. Run with:
 //   flutter test test/screenshot_test.dart --update-goldens
 // Goldens land in test/screenshots/*.png and are uploaded by CI.

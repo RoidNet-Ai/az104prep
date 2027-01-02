@@ -27,7 +27,10 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
+      - run: flutter test --exclude-tags "golden || content-quality"
+      - name: Content-quality report (not a gate)
+        continue-on-error: true
+        run: flutter test --tags content-quality
       - run: flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:

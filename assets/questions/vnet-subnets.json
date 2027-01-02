@@ -275,7 +275,7 @@
    "id": "vnet-subnets-019",
    "q": "What does the AllowGatewayTransit setting on a peering do?",
    "choices": [
-    "Enables global peering",
+    "Blocks all traffic from the peered network until a gateway connection is approved",
     "Blocks all traffic",
     "Lets the peered network use the local network's VPN gateway",
     "Creates a route table"
