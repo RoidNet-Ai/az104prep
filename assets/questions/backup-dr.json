@@ -12,7 +12,12 @@
    ],
    "answer": 0,
    "explanation": "Azure Backup uses a vault and a policy that defines the schedule, retention and backup type.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "quote": "Define the schedule, frequency, and retention based on your requirements.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-002",
@@ -25,7 +30,12 @@
    ],
    "answer": 0,
    "explanation": "Recovery Services vaults cover the established workloads, and Backup vaults cover newer data sources such as blobs and managed disks.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Backup vaults overview (https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview",
+    "quote": "A Backup vault is a storage entity in Azure that houses backup data for certain newer workloads that Azure Backup supports.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-003",
@@ -38,7 +48,12 @@
    ],
    "answer": 0,
    "explanation": "Soft delete keeps deleted backup data recoverable, and an immutable vault prevents retention from being shortened or backups deleted.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "quote": "Soft delete: Retains deleted backup data for a defined period to protect against accidental or malicious deletion.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-004",
@@ -51,7 +66,12 @@
    ],
    "answer": 0,
    "explanation": "RPO is how much data you can afford to lose, expressed as time since the last recoverable point. RTO is the acceptable downtime.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "quote": "Recovery objectives (RPO and RTO): Define your Recovery Point Objective (RPO",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-005",
@@ -64,7 +84,12 @@
    ],
    "answer": 0,
    "explanation": "Site Recovery replicates VMs and runs recovery plans that order the failover steps across machines.",
-   "source": "https://learn.microsoft.com/en-us/azure/reliability/"
+   "source": "About Azure Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview",
+    "quote": "Site Recovery replicates workloads running on physical and virtual machines (VMs) from a primary site to a secondary location.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-006",
@@ -90,7 +115,12 @@
    ],
    "answer": 0,
    "explanation": "Incremental backups store only changed blocks since the previous backup, which keeps the storage and time cost down.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Azure VM backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+    "quote": "Backup is incremental (only changed data).",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-008",
@@ -103,7 +133,12 @@
    ],
    "answer": 0,
    "explanation": "MARS backs up files and folders directly to a vault; MABS adds application-aware backups through a server.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "quote": "Microsoft Azure Recovery Server (MARS) Agent overview",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-009",
@@ -116,7 +151,12 @@
    ],
    "answer": 0,
    "explanation": "A backup policy supports separate daily, weekly, monthly and yearly retention rules, so both requirements live on one policy.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "quote": "Define the schedule, frequency, and retention based on your requirements.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-010",
@@ -129,7 +169,12 @@
    ],
    "answer": 0,
    "explanation": "Blob backup is configured on the storage account, and its policy lives in a Backup vault rather than a Recovery Services vault.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Azure Blob backup overview (https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview",
+    "quote": "The backup data using vaulted backups is copied and stored in the Backup vault as per the schedule and frequency you define via the backup policy",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-011",
@@ -142,7 +187,12 @@
    ],
    "answer": 0,
    "explanation": "Backup reports cover job success and failure, protected item health and the storage consumed.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Configure Azure Backup reports (https://learn.microsoft.com/en-us/azure/backup/configure-reports, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/configure-reports",
+    "quote": "This article describes how to configure and view Azure Backup reports.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-012",
@@ -168,7 +218,12 @@
    ],
    "answer": 0,
    "explanation": "Application consistency depends on the guest's writer or scripts quiescing the application before the snapshot.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Azure VM backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+    "quote": "For Windows VMs, Azure Backup coordinates with VSS to take an application-consistent",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-014",
@@ -207,7 +262,12 @@
    ],
    "answer": 0,
    "explanation": "Recovery plans group machines and order the groups, so the database group runs before the application group.",
-   "source": "https://learn.microsoft.com/en-us/azure/reliability/"
+   "source": "About Azure Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview",
+    "quote": "Using recovery plans, you can customize and sequence the failover and recovery of multi-tier applications running on multiple VMs.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-017",
@@ -285,7 +345,12 @@
    ],
    "answer": 0,
    "explanation": "Backup center aggregates backup management and reporting across vaults and subscriptions in one place.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Backup center overview (https://learn.microsoft.com/en-us/azure/backup/backup-center-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-center-overview",
+    "quote": "Backup center provides a single unified management experience in Azure for enterprises to govern, monitor, operate, and analyze backups at scale.",
+    "on": "2 Jan 2027"
+   }
   }
  ]
 }
