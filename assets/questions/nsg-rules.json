@@ -1,383 +1,383 @@
 {
- "lesson": "nsg-rules",
- "questions": [
-  {
-   "id": "nsg-rules-001",
-   "q": "An NSG has two inbound rules: Allow port 443 from Any at priority 200 and Deny port 443 from Any at priority 100. What happens to inbound HTTPS?",
-   "choices": [
-    "Denied",
-    "Allowed",
-    "Allowed after the first packet",
-    "Depends on the subnet NSG"
-   ],
-   "answer": 0,
-   "explanation": "Lower priority numbers are evaluated first, so the deny at 100 wins and the allow at 200 is never reached.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "Rules are processed in priority order, with lower numbers processed before higher numbers because lower numbers have higher priority.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-002",
-   "q": "What is the valid priority range for a custom NSG rule?",
-   "choices": [
-    "1 to 100",
-    "100 to 4096",
-    "1000 to 65500",
-    "0 to 65535"
-   ],
-   "answer": 1,
-   "explanation": "Custom rules use priorities from 100 to 4096, and no two rules in a group may share a priority.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "A number between 100 and 4096",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-003",
-   "q": "Which default inbound rule allows traffic from the virtual network?",
-   "choices": [
-    "DenyAllInBound at 65500",
-    "AllowAzureLoadBalancerInBound at 65001",
-    "AllowVNetInBound at 65000",
-    "AllowInternetInBound at 65000"
-   ],
-   "answer": 2,
-   "explanation": "AllowVNetInBound sits at 65000 and permits traffic from the VNet and peered networks; the load balancer rule is 65001 and the deny-all is 65500.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "65000|VirtualNetwork|0-65535|VirtualNetwork|0-65535|Any|Allow|",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-004",
-   "q": "Are network security groups stateful?",
-   "choices": [
-    "Only for outbound rules",
-    "No, a return rule is always needed",
-    "Only for UDP",
-    "Yes, return traffic for an allowed flow is permitted automatically"
-   ],
-   "answer": 3,
-   "explanation": "NSGs are stateful, so a permitted flow's response traffic is allowed without a matching reverse rule.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "The flow record allows a network security group to be stateful.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-005",
-   "q": "A rule must allow traffic from a group of NICs regardless of their IP addresses. What do you use?",
-   "choices": [
-    "A service tag",
-    "An application security group as the source",
-    "A port range",
-    "A route table"
-   ],
-   "answer": 1,
-   "explanation": "An application security group groups NICs, and an NSG rule can use the ASG as source or destination so membership follows the NICs.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "You can specify Any, an individual IP address, a CIDR block (for example, 10.0.0.0/24), a service tag , or an application security group .",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-006",
-   "q": "Which service tag represents the Azure load balancer health probe traffic?",
-   "choices": [
-    "VirtualNetwork",
-    "Internet",
-    "AzureLoadBalancer",
-    "AzureCloud"
-   ],
-   "answer": 2,
-   "explanation": "AzureLoadBalancer is the tag for the platform's load balancer probes, and the default rule at 65001 allows it inbound.",
-   "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
-    "quote": "The Azure infrastructure load balancer. The tag translates to the virtual IP address of the host (168.63.129.16) where the Azure health probes originate.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-007",
-   "q": "Which two targets can a network security group be associated with?",
-   "choices": [
-    "A load balancer or a public IP",
-    "A subscription or a resource group",
-    "A virtual network or a route table",
-    "A subnet or a network interface"
-   ],
-   "answer": 3,
-   "explanation": "A network security group is associated with a subnet or with a network interface, which is what decides where its rules are evaluated.",
-   "source": "How network security groups filter network traffic (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works",
-    "quote": "The same network security group can be associated with as many subnets and network interfaces as you choose.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-008",
-   "q": "A rule allows port 22 from the Internet to a production subnet. What is the security concern and the standard fix?",
-   "choices": [
-    "It exposes SSH to the internet; restrict the source to a bastion or a known range",
-    "None, it is required",
-    "It blocks the load balancer",
-    "It disables the NSG"
-   ],
-   "answer": 0,
-   "explanation": "Open SSH to the internet is a standing exposure. The fix is a narrow source range, a bastion host or Just-In-Time access.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "A network security group contains security rules that allow or deny inbound network traffic to, or outbound network traffic from, several types of Azure resources.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-009",
-   "q": "Which statement about NSG rule source and destination is correct?",
-   "choices": [
-    "Both must be single IP addresses",
-    "Only service tags are allowed",
-    "Either can be an IP, a range, a service tag or an application security group",
-    "Only ranges are allowed"
-   ],
-   "answer": 2,
-   "explanation": "Rules accept single addresses, CIDR ranges, service tags and ASGs for source and destination.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "You can specify Any, an individual IP address, a CIDR block (for example, 10.0.0.0/24), a service tag , or an application security group .",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-010",
-   "q": "An NSG rule uses the service tag Internet as the destination. What does it cover?",
-   "choices": [
-    "Only public IP addresses in the same region",
-    "Only the load balancer",
-    "Only addresses in the peered network",
-    "All addresses outside the virtual network, including public Azure services"
-   ],
-   "answer": 3,
-   "explanation": "Internet covers addresses outside the VNet's address space, including public endpoints, so it is the tag for general outbound access.",
-   "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
-    "quote": "The IP address space that's outside the virtual network and reachable by the public internet.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-011",
-   "q": "Traffic between two VMs in the same subnet is blocked. What is the most likely cause?",
-   "choices": [
-    "An NSG rule denying the traffic at a lower priority number than AllowVNetInBound",
-    "The default deny rule at 65500",
-    "A missing route",
-    "The VMs are in different regions"
-   ],
-   "answer": 0,
-   "explanation": "Same-subnet traffic is allowed by AllowVNetInBound at 65000, so a custom deny with a lower number (higher precedence) explains the block.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "65000|VirtualNetwork|0-65535|VirtualNetwork|0-65535|Any|Allow|",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-012",
-   "q": "Which rule must exist for a load balancer health probe to reach a backend VM?",
-   "choices": [
-    "Allow from Internet on the probe port",
-    "Allow from AzureLoadBalancer on the probe port",
-    "Deny from VirtualNetwork",
-    "Allow from GatewayManager"
-   ],
-   "answer": 1,
-   "explanation": "The probe originates from the AzureLoadBalancer tag, so an allow rule from that tag on the probe port is what keeps the backend healthy.",
-   "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
-    "quote": "This only includes probe traffic, not real traffic to your backend resource.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-013",
-   "q": "A subnet NSG denies outbound to the internet. What breaks, and how do you fix it while keeping the block?",
-   "choices": [
-    "Nothing breaks",
-    "The VNet is deleted",
-    "Only SSH breaks",
-    "Updates, DNS and service access break; add allow rules for the needed destinations or use a firewall with FQDN rules"
-   ],
-   "answer": 3,
-   "explanation": "A blanket outbound deny stops patching, DNS and platform calls. The fix is narrow allows or an Azure Firewall with FQDN rules.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "A network security group contains security rules that allow or deny inbound network traffic to, or outbound network traffic from, several types of Azure resources.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-014",
-   "q": "Which statement about virtual network flow logs is correct?",
-   "choices": [
-    "They capture packet payloads",
-    "They log IP traffic flowing through a virtual network",
-    "They replace network security groups",
-    "They only work on a single VM"
-   ],
-   "answer": 0,
-   "explanation": "Flow logs record the traffic flowing through a virtual network with its endpoints and action; they are the replacement for NSG flow logs, which retire on 30 September 2027.",
-   "source": "Virtual network flow logs (https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview",
-    "quote": "Virtual network flow logs are a feature of Azure Network Watcher. You can use them to log information about IP traffic flowing through a virtual network.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-015",
-   "q": "An NSG rule uses the tag GatewayManager. What traffic does it cover?",
-   "choices": [
-    "Traffic from the internet",
-    "Traffic from the Azure VPN and ExpressRoute gateways",
-    "Traffic from the load balancer",
-    "Traffic from Azure DNS"
-   ],
-   "answer": 1,
-   "explanation": "GatewayManager is the tag for the gateway infrastructure, and it is used when a gateway must reach resources behind an NSG.",
-   "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
-    "quote": "Management traffic for deployments dedicated to Azure VPN Gateway and Application Gateway.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-016",
-   "q": "Which two NSG rules would you write to allow HTTPS from the internet to a web subnet and nothing else inbound?",
-   "choices": [
-    "Deny 443 and allow all",
-    "Allow all from Internet",
-    "Allow 443 from Internet, and rely on the default deny for the rest",
-    "Allow 80 and 443 from VirtualNetwork"
-   ],
-   "answer": 2,
-   "explanation": "One allow for 443 from Internet plus the default deny at 65500 gives exactly that posture.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "65500|0.0.0.0/0|0-65535|0.0.0.0/0|0-65535|Any|Deny|",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-018",
-   "q": "Which statement about ASGs and NSG rules is correct?",
-   "choices": [
-    "An ASG must be in the same VNet as the NICs it groups",
-    "An ASG can be used in rules from any NSG in the same VNet",
-    "An ASG replaces an NSG",
-    "An ASG has its own rules"
-   ],
-   "answer": 0,
-   "explanation": "All NICs in an ASG must be in the same virtual network, and rules reference the ASG by name.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "or an application security group",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-019",
-   "q": "An allow rule for port 3389 from Internet sits at priority 4000, and a deny for 3389 from Internet sits at priority 4096. What happens to RDP from the internet?",
-   "choices": [
-    "Denied, because a deny always wins",
-    "Allowed, because 4000 is evaluated before 4096",
-    "Ignored",
-    "The NSG rejects the configuration"
-   ],
-   "answer": 1,
-   "explanation": "Rules are evaluated by priority number from low to high, so the allow at 4000 is matched first and the deny is never reached.",
-   "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-    "quote": "Rules are processed in priority order, with lower numbers processed before higher numbers because lower numbers have higher priority.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-020",
-   "q": "Which tool shows the effective security rules applied to a VM's NIC, including both subnet and NIC NSGs?",
-   "choices": [
-    "Metrics explorer",
-    "Activity log",
-    "Effective security rules in Network Watcher",
-    "Cost analysis"
-   ],
-   "answer": 2,
-   "explanation": "Network Watcher's effective security rules view merges the subnet and NIC NSGs into the rules actually in force.",
-   "source": "What is Azure Network Watcher? (https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview",
-    "quote": "Effective security rules allows you to view the effective security rules applied to a network interface.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-021",
-   "q": "Which NSG rule would allow DNS queries from a subnet to Azure's DNS resolver?",
-   "choices": [
-    "Allow TCP 443 to AzureCloud",
-    "Allow TCP 53 to Internet",
-    "Allow UDP 123 to Internet",
-    "Allow UDP 53 to the VirtualNetwork tag"
-   ],
-   "answer": 3,
-   "explanation": "Azure DNS is inside the virtual network service tag space, so an allow for UDP 53 to VirtualNetwork (or to 168.63.129.16) covers it.",
-   "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
-    "quote": "The virtual network address space (all IP address ranges defined for the virtual network), all connected on-premises address spaces, peered virtual networks, virtual networks connected to a virtual network gateway , the virtual IP address of the host , and address prefixes used on user-defined routes .",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "nsg-rules-022",
-   "q": "An NSG blocks traffic that should be allowed, and the rule order looks right. What else can silently block it?",
-   "choices": [
-    "A resource lock",
-    "A route table sending the traffic to a firewall or to None",
-    "A backup policy",
-    "A tag"
-   ],
-   "answer": 1,
-   "explanation": "Routing decides whether the packet reaches the NSG path at all. A UDR to a firewall or to the None next hop drops traffic before the rule is reached.",
-   "source": "Virtual network traffic routing (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
-    "quote": "Azure routes outbound traffic from a subnet based on the routes in a subnet's route table.",
-    "on": "2 Jan 2027"
-   }
-  }
- ]
+  "lesson": "nsg-rules",
+  "questions": [
+    {
+      "id": "nsg-rules-001",
+      "q": "An NSG has two inbound rules: Allow port 443 from Any at priority 200 and Deny port 443 from Any at priority 100. What happens to inbound HTTPS?",
+      "choices": [
+        "Denied",
+        "Allowed",
+        "Allowed after the first packet",
+        "Depends on the subnet NSG"
+      ],
+      "answer": 0,
+      "explanation": "Lower priority numbers are evaluated first, so the deny at 100 wins and the allow at 200 is never reached.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "Rules are processed in priority order, with lower numbers processed before higher numbers because lower numbers have higher priority.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-002",
+      "q": "What is the valid priority range for a custom NSG rule?",
+      "choices": [
+        "1 to 100",
+        "100 to 4096",
+        "1000 to 65500",
+        "0 to 65535"
+      ],
+      "answer": 1,
+      "explanation": "Custom rules use priorities from 100 to 4096, and no two rules in a group may share a priority.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "Priority A number between 100 and 4096. Rules are processed in priority order, with lower numbers processed before higher numbers because lower numbers have higher priority.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-003",
+      "q": "Which default inbound rule allows traffic from the virtual network?",
+      "choices": [
+        "DenyAllInBound at 65500",
+        "AllowAzureLoadBalancerInBound at 65001",
+        "AllowVNetInBound at 65000",
+        "AllowInternetInBound at 65000"
+      ],
+      "answer": 2,
+      "explanation": "AllowVNetInBound sits at 65000 and permits traffic from the VNet and peered networks; the load balancer rule is 65001 and the deny-all is 65500.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "65000|VirtualNetwork|0-65535|VirtualNetwork|0-65535|Any|Allow|",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-004",
+      "q": "Are network security groups stateful?",
+      "choices": [
+        "Only for outbound rules",
+        "No, a return rule is always needed",
+        "Only for UDP",
+        "Yes, return traffic for an allowed flow is permitted automatically"
+      ],
+      "answer": 3,
+      "explanation": "NSGs are stateful, so a permitted flow's response traffic is allowed without a matching reverse rule.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "The flow record allows a network security group to be stateful.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-005",
+      "q": "A rule must allow traffic from a group of NICs regardless of their IP addresses. What do you use?",
+      "choices": [
+        "A service tag",
+        "An application security group as the source",
+        "A port range",
+        "A route table"
+      ],
+      "answer": 1,
+      "explanation": "An application security group groups NICs, and an NSG rule can use the ASG as source or destination so membership follows the NICs.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "You can specify Any, an individual IP address, a CIDR block (for example, 10.0.0.0/24), a service tag , or an application security group .",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-006",
+      "q": "Which service tag represents the Azure load balancer health probe traffic?",
+      "choices": [
+        "VirtualNetwork",
+        "Internet",
+        "AzureLoadBalancer",
+        "AzureCloud"
+      ],
+      "answer": 2,
+      "explanation": "AzureLoadBalancer is the tag for the platform's load balancer probes, and the default rule at 65001 allows it inbound.",
+      "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
+        "quote": "The Azure infrastructure load balancer. The tag translates to the virtual IP address of the host (168.63.129.16) where the Azure health probes originate.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-007",
+      "q": "Which two targets can a network security group be associated with?",
+      "choices": [
+        "A load balancer or a public IP",
+        "A subscription or a resource group",
+        "A virtual network or a route table",
+        "A subnet or a network interface"
+      ],
+      "answer": 3,
+      "explanation": "A network security group is associated with a subnet or with a network interface, which is what decides where its rules are evaluated.",
+      "source": "How network security groups filter network traffic (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works",
+        "quote": "The same network security group can be associated with as many subnets and network interfaces as you choose.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-008",
+      "q": "A rule allows port 22 from the Internet to a production subnet. What is the security concern and the standard fix?",
+      "choices": [
+        "It exposes SSH to the internet; restrict the source to a bastion or a known range",
+        "None, it is required",
+        "It blocks the load balancer",
+        "It disables the NSG"
+      ],
+      "answer": 0,
+      "explanation": "Open SSH to the internet is a standing exposure. The fix is a narrow source range, a bastion host or Just-In-Time access.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "A network security group contains security rules that allow or deny inbound network traffic to, or outbound network traffic from, several types of Azure resources.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-009",
+      "q": "Which statement about NSG rule source and destination is correct?",
+      "choices": [
+        "Both must be single IP addresses",
+        "Only service tags are allowed",
+        "Either can be an IP, a range, a service tag or an application security group",
+        "Only ranges are allowed"
+      ],
+      "answer": 2,
+      "explanation": "Rules accept single addresses, CIDR ranges, service tags and ASGs for source and destination.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "You can specify Any, an individual IP address, a CIDR block (for example, 10.0.0.0/24), a service tag , or an application security group .",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-010",
+      "q": "An NSG rule uses the service tag Internet as the destination. What does it cover?",
+      "choices": [
+        "Only public IP addresses in the same region",
+        "Only the load balancer",
+        "Only addresses in the peered network",
+        "All addresses outside the virtual network, including public Azure services"
+      ],
+      "answer": 3,
+      "explanation": "Internet covers addresses outside the VNet's address space, including public endpoints, so it is the tag for general outbound access.",
+      "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
+        "quote": "The IP address space that's outside the virtual network and reachable by the public internet.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-011",
+      "q": "Traffic between two VMs in the same subnet is blocked. What is the most likely cause?",
+      "choices": [
+        "An NSG rule denying the traffic at a lower priority number than AllowVNetInBound",
+        "The default deny rule at 65500",
+        "A missing route",
+        "The VMs are in different regions"
+      ],
+      "answer": 0,
+      "explanation": "Same-subnet traffic is allowed by AllowVNetInBound at 65000, so a custom deny with a lower number (higher precedence) explains the block.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "65000|VirtualNetwork|0-65535|VirtualNetwork|0-65535|Any|Allow|",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-012",
+      "q": "Which rule must exist for a load balancer health probe to reach a backend VM?",
+      "choices": [
+        "Allow from Internet on the probe port",
+        "Allow from AzureLoadBalancer on the probe port",
+        "Deny from VirtualNetwork",
+        "Allow from GatewayManager"
+      ],
+      "answer": 1,
+      "explanation": "The probe originates from the AzureLoadBalancer tag, so an allow rule from that tag on the probe port is what keeps the backend healthy.",
+      "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
+        "quote": "This only includes probe traffic, not real traffic to your backend resource.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-013",
+      "q": "A subnet NSG denies outbound to the internet. What breaks, and how do you fix it while keeping the block?",
+      "choices": [
+        "Nothing breaks",
+        "The VNet is deleted",
+        "Only SSH breaks",
+        "Updates, DNS and service access break; add allow rules for the needed destinations or use a firewall with FQDN rules"
+      ],
+      "answer": 3,
+      "explanation": "A blanket outbound deny stops patching, DNS and platform calls. The fix is narrow allows or an Azure Firewall with FQDN rules.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "A network security group contains security rules that allow or deny inbound network traffic to, or outbound network traffic from, several types of Azure resources.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-014",
+      "q": "Which statement about virtual network flow logs is correct?",
+      "choices": [
+        "They capture packet payloads",
+        "They log IP traffic flowing through a virtual network",
+        "They replace network security groups",
+        "They only work on a single VM"
+      ],
+      "answer": 0,
+      "explanation": "Flow logs record the traffic flowing through a virtual network with its endpoints and action; they are the replacement for NSG flow logs, which retire on 30 September 2027.",
+      "source": "Virtual network flow logs (https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview",
+        "quote": "Virtual network flow logs are a feature of Azure Network Watcher. You can use them to log information about IP traffic flowing through a virtual network.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-015",
+      "q": "An NSG rule uses the tag GatewayManager. What traffic does it cover?",
+      "choices": [
+        "Traffic from the internet",
+        "Traffic from the Azure VPN and ExpressRoute gateways",
+        "Traffic from the load balancer",
+        "Traffic from Azure DNS"
+      ],
+      "answer": 1,
+      "explanation": "GatewayManager is the tag for the gateway infrastructure, and it is used when a gateway must reach resources behind an NSG.",
+      "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
+        "quote": "Management traffic for deployments dedicated to Azure VPN Gateway and Application Gateway.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-016",
+      "q": "Which two NSG rules would you write to allow HTTPS from the internet to a web subnet and nothing else inbound?",
+      "choices": [
+        "Deny 443 and allow all",
+        "Allow all from Internet",
+        "Allow 443 from Internet, and rely on the default deny for the rest",
+        "Allow 80 and 443 from VirtualNetwork"
+      ],
+      "answer": 2,
+      "explanation": "One allow for 443 from Internet plus the default deny at 65500 gives exactly that posture.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "65500|0.0.0.0/0|0-65535|0.0.0.0/0|0-65535|Any|Deny|",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-018",
+      "q": "Which statement about ASGs and NSG rules is correct?",
+      "choices": [
+        "An ASG must be in the same VNet as the NICs it groups",
+        "An ASG can be used in rules from any NSG in the same VNet",
+        "An ASG replaces an NSG",
+        "An ASG has its own rules"
+      ],
+      "answer": 0,
+      "explanation": "All NICs in an ASG must be in the same virtual network, and rules reference the ASG by name.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "Enter a range, service tag, or application security group to reduce the number of security rules needed.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-019",
+      "q": "An allow rule for port 3389 from Internet sits at priority 4000, and a deny for 3389 from Internet sits at priority 4096. What happens to RDP from the internet?",
+      "choices": [
+        "Denied, because a deny always wins",
+        "Allowed, because 4000 is evaluated before 4096",
+        "Ignored",
+        "The NSG rejects the configuration"
+      ],
+      "answer": 1,
+      "explanation": "Rules are evaluated by priority number from low to high, so the allow at 4000 is matched first and the deny is never reached.",
+      "source": "Azure network security groups overview (https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "quote": "Rules are processed in priority order, with lower numbers processed before higher numbers because lower numbers have higher priority.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-020",
+      "q": "Which tool shows the effective security rules applied to a VM's NIC, including both subnet and NIC NSGs?",
+      "choices": [
+        "Metrics explorer",
+        "Activity log",
+        "Effective security rules in Network Watcher",
+        "Cost analysis"
+      ],
+      "answer": 2,
+      "explanation": "Network Watcher's effective security rules view merges the subnet and NIC NSGs into the rules actually in force.",
+      "source": "What is Azure Network Watcher? (https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview",
+        "quote": "Effective security rules allows you to view the effective security rules applied to a network interface.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-021",
+      "q": "Which NSG rule would allow DNS queries from a subnet to Azure's DNS resolver?",
+      "choices": [
+        "Allow TCP 443 to AzureCloud",
+        "Allow TCP 53 to Internet",
+        "Allow UDP 123 to Internet",
+        "Allow UDP 53 to the VirtualNetwork tag"
+      ],
+      "answer": 3,
+      "explanation": "Azure DNS is inside the virtual network service tag space, so an allow for UDP 53 to VirtualNetwork (or to 168.63.129.16) covers it.",
+      "source": "Virtual network service tags (https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
+        "quote": "The virtual network address space (all IP address ranges defined for the virtual network), all connected on-premises address spaces, peered virtual networks, virtual networks connected to a virtual network gateway , the virtual IP address of the host , and address prefixes used on user-defined routes .",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "nsg-rules-022",
+      "q": "An NSG blocks traffic that should be allowed, and the rule order looks right. What else can silently block it?",
+      "choices": [
+        "A resource lock",
+        "A route table sending the traffic to a firewall or to None",
+        "A backup policy",
+        "A tag"
+      ],
+      "answer": 1,
+      "explanation": "Routing decides whether the packet reaches the NSG path at all. A UDR to a firewall or to the None next hop drops traffic before the rule is reached.",
+      "source": "Virtual network traffic routing (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
+        "quote": "Azure routes outbound traffic from a subnet based on the routes in a subnet's route table.",
+        "on": "2 Jan 2027"
+      }
+    }
+  ]
 }

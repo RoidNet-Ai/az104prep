@@ -1,329 +1,329 @@
 {
- "lesson": "connectivity-dns",
- "questions": [
-  {
-   "id": "connectivity-dns-001",
-   "q": "Two VNets are peered. A VM in VNet A resolves a private DNS name for a VM in VNet B and fails. What is the usual fix?",
-   "choices": [
-    "Link the private DNS zone to both VNets",
-    "Add a public DNS record",
-    "Create a VPN gateway",
-    "Disable the NSG"
-   ],
-   "answer": 0,
-   "explanation": "A private DNS zone resolves only for VNets linked to it, so the zone must be linked to both networks (or use a hub resolver).",
-   "source": "What is Azure DNS private zones? (https://learn.microsoft.com/en-us/azure/dns/private-dns-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview",
-    "quote": "To resolve the records of a private DNS zone from your virtual network, you must link the virtual network with the zone.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-002",
-   "q": "Which IP address does Azure provide for DNS resolution inside a virtual network?",
-   "choices": [
-    "8.8.8.8",
-    "168.63.129.16",
-    "169.254.169.254",
-    "10.0.0.1"
-   ],
-   "answer": 1,
-   "explanation": "168.63.129.16 is the Azure-provided DNS address; 169.254.169.254 is the instance metadata service.",
-   "source": "Name resolution for resources in Azure virtual networks (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances",
-    "quote": "The Azure DNS IP address is 168.63.129.16. This address is a static IP address and doesn't change.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-003",
-   "q": "A private DNS zone must register VM records automatically. What must be enabled on the VNet link?",
-   "choices": [
-    "A NAT gateway",
-    "A service endpoint",
-    "Auto registration",
-    "A route table"
-   ],
-   "answer": 2,
-   "explanation": "Auto registration on the VNet link creates and updates A records for the VMs in that VNet.",
-   "source": "Autoregistration in Azure DNS private zones (https://learn.microsoft.com/en-us/azure/dns/private-dns-autoregistration, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/dns/private-dns-autoregistration",
-    "quote": "The Azure DNS private zones autoregistration feature manages DNS records for virtual machines deployed in a virtual network.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-004",
-   "q": "Which Azure load balancer operates at layer 4 and can distribute TCP and UDP?",
-   "choices": [
-    "Application Gateway",
-    "Traffic Manager",
-    "Front Door",
-    "Azure Load Balancer"
-   ],
-   "answer": 3,
-   "explanation": "Azure Load Balancer is the layer 4 service. Application Gateway is layer 7, Front Door is global layer 7 and Traffic Manager is DNS-based.",
-   "source": "What is Azure Load Balancer? (https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
-    "quote": "Use Azure Load Balancer when you need to distribute Layer 4",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-005",
-   "q": "A public load balancer must be zone-redundant. Which SKU is required?",
-   "choices": [
-    "Basic",
-    "Standard",
-    "Gateway",
-    "None"
-   ],
-   "answer": 1,
-   "explanation": "The Standard SKU supports zone-redundant front ends and is the SKU required for the current feature set; Basic is being retired.",
-   "source": "Azure Load Balancer SKUs (https://learn.microsoft.com/en-us/azure/load-balancer/skus, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/load-balancer/skus",
-    "quote": "availability zones for high resiliency.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-006",
-   "q": "Which component decides whether a backend pool member receives traffic?",
-   "choices": [
-    "The route table",
-    "The NSG",
-    "The health probe",
-    "The DNS zone"
-   ],
-   "answer": 2,
-   "explanation": "The health probe marks a backend healthy or unhealthy, and only healthy members receive new flows.",
-   "source": "What is Azure Load Balancer? (https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
-    "quote": "Use health probes to ensure traffic is only sent to healthy instances.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-007",
-   "q": "Traffic must be routed by URL path to different backend pools with TLS termination. Which service?",
-   "choices": [
-    "Azure Load Balancer",
-    "VPN Gateway",
-    "Traffic Manager",
-    "Application Gateway"
-   ],
-   "answer": 3,
-   "explanation": "Application Gateway is the layer 7 load balancer with path-based routing and TLS termination, plus an optional WAF.",
-   "source": "What is Azure Application Gateway? (https://learn.microsoft.com/en-us/azure/application-gateway/overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
-    "quote": "Application Gateway operates at the application layer (OSI layer 7",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-008",
-   "q": "A global service must route users to the closest healthy regional endpoint. Which service does this by DNS?",
-   "choices": [
-    "Traffic Manager",
-    "Azure Load Balancer",
-    "Application Gateway",
-    "NAT gateway"
-   ],
-   "answer": 0,
-   "explanation": "Traffic Manager answers DNS queries with the endpoint chosen by the routing method, such as performance or priority.",
-   "source": "Traffic Manager routing methods (https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods",
-    "quote": "With the Performance traffic-routing method, you can route traffic to the location that's closest",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-009",
-   "q": "An on-premises network must connect to Azure with a private, dedicated circuit and a guaranteed bandwidth. Which service?",
-   "choices": [
-    "Site-to-site VPN",
-    "Point-to-site VPN",
-    "ExpressRoute",
-    "VNet peering"
-   ],
-   "answer": 2,
-   "explanation": "ExpressRoute is a private dedicated connection through a connectivity provider, which is the guaranteed-bandwidth requirement.",
-   "source": "What is Azure ExpressRoute? (https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
-    "quote": "private connection with the help of a connectivity provider.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-010",
-   "q": "A site-to-site VPN must stay up if one tunnel fails. What do you configure?",
-   "choices": [
-    "A private endpoint",
-    "A single tunnel",
-    "A NAT gateway",
-    "Active-active with two tunnels"
-   ],
-   "answer": 3,
-   "explanation": "Active-active deploys two gateway instances and two tunnels so one failure does not end connectivity.",
-   "source": "Design highly available gateway connections (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-highlyavailable, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-highlyavailable",
-    "quote": "Active-active Azure VPN gateway",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-012",
-   "q": "Which statement about VNet-to-VNet connectivity through gateways is correct?",
-   "choices": [
-    "It requires a gateway in each VNet and a connection between them",
-    "It works without gateways",
-    "It requires ExpressRoute",
-    "It is the same as peering"
-   ],
-   "answer": 0,
-   "explanation": "A gateway-to-gateway connection needs a virtual network gateway in each VNet plus a connection resource; it is not the same as peering and it encrypts the traffic.",
-   "source": "What is Azure VPN Gateway? (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
-    "quote": "VNet-to-VNet",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-013",
-   "q": "Users must connect to Azure from home laptops without a site-to-site tunnel. Which VPN type?",
-   "choices": [
-    "Site-to-site",
-    "Point-to-site",
-    "ExpressRoute",
-    "VNet peering"
-   ],
-   "answer": 1,
-   "explanation": "Point-to-site lets individual clients connect over the internet with a certificate or Entra ID authentication.",
-   "source": "What is Azure VPN Gateway? (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
-    "quote": "Point-to-site",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-014",
-   "q": "Which service lets you reach a VM over RDP or SSH through the portal without a public IP on the VM?",
-   "choices": [
-    "Traffic Manager",
-    "A NAT gateway",
-    "A service endpoint",
-    "Azure Bastion"
-   ],
-   "answer": 3,
-   "explanation": "Bastion provides RDP and SSH over TLS through the portal or a native client, and the VM needs no public address.",
-   "source": "What is Azure Bastion? (https://learn.microsoft.com/en-us/azure/bastion/bastion-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
-    "quote": "Azure Bastion is a fully managed PaaS service that provides secure and seamless RDP/SSH connectivity to your virtual machines directly over TLS from the Azure portal",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-015",
-   "q": "A private DNS zone must be resolvable from on-premises. What is required?",
-   "choices": [
-    "A DNS forwarder or a resolver in the VNet that on-premises DNS points at",
-    "A public DNS record",
-    "A service endpoint",
-    "A NAT gateway"
-   ],
-   "answer": 0,
-   "explanation": "On-premises resolution of private zones needs a conditional forwarder to a DNS server (or a DNS private resolver) that can see the zone.",
-   "source": "What is Azure DNS Private Resolver? (https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
-    "quote": "enables secure and seamless DNS resolution between Azure virtual networks and on-premises environments",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-019",
-   "q": "A subnet must reach an Azure SQL private endpoint. Which two things are needed?",
-   "choices": [
-    "A service endpoint only",
-    "A private endpoint in the subnet and a private DNS zone linked to the VNet",
-    "A public IP",
-    "A NAT gateway"
-   ],
-   "answer": 1,
-   "explanation": "The private endpoint provides the private IP, and the private DNS zone makes the server name resolve to it inside the VNet.",
-   "source": "Azure Private Endpoint private DNS zone values (https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns",
-    "quote": "You can use Private DNS Zones to override the DNS resolution for a private endpoint.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-020",
-   "q": "Which service provides a managed, highly available DNS resolver inside a virtual network for hybrid resolution?",
-   "choices": [
-    "Azure Bastion",
-    "Azure Firewall",
-    "Azure DNS Private Resolver",
-    "A NAT gateway"
-   ],
-   "answer": 2,
-   "explanation": "DNS Private Resolver provides inbound and outbound endpoints for conditional forwarding between on-premises and Azure.",
-   "source": "What is Azure DNS Private Resolver? (https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
-    "quote": "Azure DNS Private Resolver is a fully managed, highly available service",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-021",
-   "q": "A hub VNet must inspect all spoke-to-spoke traffic. What is the standard design?",
-   "choices": [
-    "Hub-and-spoke with a firewall or NVA in the hub and UDRs from the spokes",
-    "Full mesh peering",
-    "A VPN gateway in every spoke",
-    "Service endpoints"
-   ],
-   "answer": 0,
-   "explanation": "Spokes peer with the hub, and UDRs send traffic to the hub firewall, which inspects and forwards it. Mesh peering would bypass inspection.",
-   "source": "Hub-spoke network topology in Azure (https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke",
-    "quote": "This reference architecture implements a hub-spoke network pattern with customer-managed hub infrastructure components.",
-    "on": "2 Jan 2027"
-   }
-  },
-  {
-   "id": "connectivity-dns-022",
-   "q": "Which record type should point a custom domain at an Azure Front Door endpoint without hardcoding an IP?",
-   "choices": [
-    "A",
-    "CNAME",
-    "TXT",
-    "MX"
-   ],
-   "answer": 1,
-   "explanation": "A CNAME alias follows the endpoint's address, which is why it is used for platform endpoints that can change IPs.",
-   "source": "DNS zones and records (https://learn.microsoft.com/en-us/azure/dns/dns-zones-records, read 2 Jan 2027)",
-   "verified": {
-    "page": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records",
-    "quote": "Azure DNS supports all common DNS record types: A, AAAA, CAA, CNAME, MX, NS, PTR, SOA, SRV, and TXT.",
-    "on": "2 Jan 2027"
-   }
-  }
- ]
+  "lesson": "connectivity-dns",
+  "questions": [
+    {
+      "id": "connectivity-dns-001",
+      "q": "Two VNets are peered. A VM in VNet A resolves a private DNS name for a VM in VNet B and fails. What is the usual fix?",
+      "choices": [
+        "Link the private DNS zone to both VNets",
+        "Add a public DNS record",
+        "Create a VPN gateway",
+        "Disable the NSG"
+      ],
+      "answer": 0,
+      "explanation": "A private DNS zone resolves only for VNets linked to it, so the zone must be linked to both networks (or use a hub resolver).",
+      "source": "What is Azure DNS private zones? (https://learn.microsoft.com/en-us/azure/dns/private-dns-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview",
+        "quote": "To resolve the records of a private DNS zone from your virtual network, you must link the virtual network with the zone.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-002",
+      "q": "Which IP address does Azure provide for DNS resolution inside a virtual network?",
+      "choices": [
+        "8.8.8.8",
+        "168.63.129.16",
+        "169.254.169.254",
+        "10.0.0.1"
+      ],
+      "answer": 1,
+      "explanation": "168.63.129.16 is the Azure-provided DNS address; 169.254.169.254 is the instance metadata service.",
+      "source": "Name resolution for resources in Azure virtual networks (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances",
+        "quote": "The Azure DNS IP address is 168.63.129.16. This address is a static IP address and doesn't change.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-003",
+      "q": "A private DNS zone must register VM records automatically. What must be enabled on the VNet link?",
+      "choices": [
+        "A NAT gateway",
+        "A service endpoint",
+        "Auto registration",
+        "A route table"
+      ],
+      "answer": 2,
+      "explanation": "Auto registration on the VNet link creates and updates A records for the VMs in that VNet.",
+      "source": "Autoregistration in Azure DNS private zones (https://learn.microsoft.com/en-us/azure/dns/private-dns-autoregistration, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/dns/private-dns-autoregistration",
+        "quote": "The Azure DNS private zones autoregistration feature manages DNS records for virtual machines deployed in a virtual network.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-004",
+      "q": "Which Azure load balancer operates at layer 4 and can distribute TCP and UDP?",
+      "choices": [
+        "Application Gateway",
+        "Traffic Manager",
+        "Front Door",
+        "Azure Load Balancer"
+      ],
+      "answer": 3,
+      "explanation": "Azure Load Balancer is the layer 4 service. Application Gateway is layer 7, Front Door is global layer 7 and Traffic Manager is DNS-based.",
+      "source": "What is Azure Load Balancer? (https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
+        "quote": "Use Azure Load Balancer when you need to distribute Layer 4",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-005",
+      "q": "A public load balancer must be zone-redundant. Which SKU is required?",
+      "choices": [
+        "Basic",
+        "Standard",
+        "Gateway",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "The Standard SKU supports zone-redundant front ends and is the SKU required for the current feature set; Basic is being retired.",
+      "source": "Azure Load Balancer SKUs (https://learn.microsoft.com/en-us/azure/load-balancer/skus, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/load-balancer/skus",
+        "quote": "Routes traffic within and across regions, and to availability zones for high resiliency.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-006",
+      "q": "Which component decides whether a backend pool member receives traffic?",
+      "choices": [
+        "The route table",
+        "The NSG",
+        "The health probe",
+        "The DNS zone"
+      ],
+      "answer": 2,
+      "explanation": "The health probe marks a backend healthy or unhealthy, and only healthy members receive new flows.",
+      "source": "What is Azure Load Balancer? (https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
+        "quote": "Use health probes to ensure traffic is only sent to healthy instances.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-007",
+      "q": "Traffic must be routed by URL path to different backend pools with TLS termination. Which service?",
+      "choices": [
+        "Azure Load Balancer",
+        "VPN Gateway",
+        "Traffic Manager",
+        "Application Gateway"
+      ],
+      "answer": 3,
+      "explanation": "Application Gateway is the layer 7 load balancer with path-based routing and TLS termination, plus an optional WAF.",
+      "source": "What is Azure Application Gateway? (https://learn.microsoft.com/en-us/azure/application-gateway/overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
+        "quote": "Application Gateway operates at the application layer (OSI layer 7",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-008",
+      "q": "A global service must route users to the closest healthy regional endpoint. Which service does this by DNS?",
+      "choices": [
+        "Traffic Manager",
+        "Azure Load Balancer",
+        "Application Gateway",
+        "NAT gateway"
+      ],
+      "answer": 0,
+      "explanation": "Traffic Manager answers DNS queries with the endpoint chosen by the routing method, such as performance or priority.",
+      "source": "Traffic Manager routing methods (https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods",
+        "quote": "With the Performance traffic-routing method, you can route traffic to the location that's closest",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-009",
+      "q": "An on-premises network must connect to Azure with a private, dedicated circuit and a guaranteed bandwidth. Which service?",
+      "choices": [
+        "Site-to-site VPN",
+        "Point-to-site VPN",
+        "ExpressRoute",
+        "VNet peering"
+      ],
+      "answer": 2,
+      "explanation": "ExpressRoute is a private dedicated connection through a connectivity provider, which is the guaranteed-bandwidth requirement.",
+      "source": "What is Azure ExpressRoute? (https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
+        "quote": "private connection with the help of a connectivity provider.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-010",
+      "q": "A site-to-site VPN must stay up if one tunnel fails. What do you configure?",
+      "choices": [
+        "A private endpoint",
+        "A single tunnel",
+        "A NAT gateway",
+        "Active-active with two tunnels"
+      ],
+      "answer": 3,
+      "explanation": "Active-active deploys two gateway instances and two tunnels so one failure does not end connectivity.",
+      "source": "Design highly available gateway connections (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-highlyavailable, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-highlyavailable",
+        "quote": "You can create an Azure VPN gateway in an active-active mode configuration.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-012",
+      "q": "Which statement about VNet-to-VNet connectivity through gateways is correct?",
+      "choices": [
+        "It requires a gateway in each VNet and a connection between them",
+        "It works without gateways",
+        "It requires ExpressRoute",
+        "It is the same as peering"
+      ],
+      "answer": 0,
+      "explanation": "A gateway-to-gateway connection needs a virtual network gateway in each VNet plus a connection resource; it is not the same as peering and it encrypts the traffic.",
+      "source": "What is Azure VPN Gateway? (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
+        "quote": "This type of connection, when used in the VNet-to-VNet architecture, uses the Site-to-site (IPsec) connection type, which allows cross-premises connections to the gateway in addition connections between VPN gateways.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-013",
+      "q": "Users must connect to Azure from home laptops without a site-to-site tunnel. Which VPN type?",
+      "choices": [
+        "Site-to-site",
+        "Point-to-site",
+        "ExpressRoute",
+        "VNet peering"
+      ],
+      "answer": 1,
+      "explanation": "Point-to-site lets individual clients connect over the internet with a certificate or Entra ID authentication.",
+      "source": "What is Azure VPN Gateway? (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
+        "quote": "Point-to-site connection: VPN over OpenVPN, IKEv2, or SSTP.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-014",
+      "q": "Which service lets you reach a VM over RDP or SSH through the portal without a public IP on the VM?",
+      "choices": [
+        "Traffic Manager",
+        "A NAT gateway",
+        "A service endpoint",
+        "Azure Bastion"
+      ],
+      "answer": 3,
+      "explanation": "Bastion provides RDP and SSH over TLS through the portal or a native client, and the VM needs no public address.",
+      "source": "What is Azure Bastion? (https://learn.microsoft.com/en-us/azure/bastion/bastion-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
+        "quote": "Azure Bastion is a fully managed PaaS service that provides secure and seamless RDP/SSH connectivity to your virtual machines directly over TLS from the Azure portal",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-015",
+      "q": "A private DNS zone must be resolvable from on-premises. What is required?",
+      "choices": [
+        "A DNS forwarder or a resolver in the VNet that on-premises DNS points at",
+        "A public DNS record",
+        "A service endpoint",
+        "A NAT gateway"
+      ],
+      "answer": 0,
+      "explanation": "On-premises resolution of private zones needs a conditional forwarder to a DNS server (or a DNS private resolver) that can see the zone.",
+      "source": "What is Azure DNS Private Resolver? (https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
+        "quote": "enables secure and seamless DNS resolution between Azure virtual networks and on-premises environments",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-019",
+      "q": "A subnet must reach an Azure SQL private endpoint. Which two things are needed?",
+      "choices": [
+        "A service endpoint only",
+        "A private endpoint in the subnet and a private DNS zone linked to the VNet",
+        "A public IP",
+        "A NAT gateway"
+      ],
+      "answer": 1,
+      "explanation": "The private endpoint provides the private IP, and the private DNS zone makes the server name resolve to it inside the VNet.",
+      "source": "Azure Private Endpoint private DNS zone values (https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns",
+        "quote": "You can use Private DNS Zones to override the DNS resolution for a private endpoint.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-020",
+      "q": "Which service provides a managed, highly available DNS resolver inside a virtual network for hybrid resolution?",
+      "choices": [
+        "Azure Bastion",
+        "Azure Firewall",
+        "Azure DNS Private Resolver",
+        "A NAT gateway"
+      ],
+      "answer": 2,
+      "explanation": "DNS Private Resolver provides inbound and outbound endpoints for conditional forwarding between on-premises and Azure.",
+      "source": "What is Azure DNS Private Resolver? (https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
+        "quote": "Azure DNS Private Resolver is a fully managed, highly available service",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-021",
+      "q": "A hub VNet must inspect all spoke-to-spoke traffic. What is the standard design?",
+      "choices": [
+        "Hub-and-spoke with a firewall or NVA in the hub and UDRs from the spokes",
+        "Full mesh peering",
+        "A VPN gateway in every spoke",
+        "Service endpoints"
+      ],
+      "answer": 0,
+      "explanation": "Spokes peer with the hub, and UDRs send traffic to the hub firewall, which inspects and forwards it. Mesh peering would bypass inspection.",
+      "source": "Hub-spoke network topology in Azure (https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke",
+        "quote": "This reference architecture implements a hub-spoke network pattern with customer-managed hub infrastructure components.",
+        "on": "2 Jan 2027"
+      }
+    },
+    {
+      "id": "connectivity-dns-022",
+      "q": "Which record type should point a custom domain at an Azure Front Door endpoint without hardcoding an IP?",
+      "choices": [
+        "A",
+        "CNAME",
+        "TXT",
+        "MX"
+      ],
+      "answer": 1,
+      "explanation": "A CNAME alias follows the endpoint's address, which is why it is used for platform endpoints that can change IPs.",
+      "source": "DNS zones and records (https://learn.microsoft.com/en-us/azure/dns/dns-zones-records, read 2 Jan 2027)",
+      "verified": {
+        "page": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records",
+        "quote": "Azure DNS supports all common DNS record types: A, AAAA, CAA, CNAME, MX, NS, PTR, SOA, SRV, and TXT.",
+        "on": "2 Jan 2027"
+      }
+    }
+  ]
 }
