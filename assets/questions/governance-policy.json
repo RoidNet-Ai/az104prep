@@ -12,7 +12,12 @@
    ],
    "answer": 1,
    "explanation": "Policy evaluates new and updated resources, so Deny stops new ones while an audit or a modify remediation handles what already exists.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Azure Policy definitions deny effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny",
+    "quote": "During evaluation of existing resources, resources that match a deny policy definition are marked as non-compliant.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-002",
@@ -25,7 +30,12 @@
    ],
    "answer": 1,
    "explanation": "Append adds the missing field to the request, which is how a required tag value gets onto resources that did not specify it.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Azure Policy definitions append effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-append, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-append",
+    "quote": "The append effect is used to add more fields to the requested resource during creation or update.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-003",
@@ -38,7 +48,12 @@
    ],
    "answer": 1,
    "explanation": "DeployIfNotExists deploys the related resource when the condition is not met, and the remediation task fixes resources that already exist.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Azure Policy definitions deployIfNotExists effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists",
+    "quote": "A deployIfNotExists policy definition executes a template deployment when the condition is met.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-004",
@@ -51,7 +66,12 @@
    ],
    "answer": 1,
    "explanation": "Exemptions lift an assignment for a scope without editing the definition, and they are the supported way to carve out one resource group.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Details of the policy exemption structure (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure",
+    "quote": "The Azure Policy exemptions feature is used to exempt a resource hierarchy or an individual resource from evaluation of initiatives or definitions.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-005",
@@ -64,7 +84,12 @@
    ],
    "answer": 1,
    "explanation": "CanNotDelete blocks delete operations while update operations still work. ReadOnly blocks both.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+    "quote": "CanNotDelete means authorized users can read and modify a resource, but they can't delete it.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-006",
@@ -77,7 +102,12 @@
    ],
    "answer": 2,
    "explanation": "Locks apply to the control plane. Reading properties is a control-plane read and is allowed; writes and deletes are refused.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+    "quote": "ReadOnly means authorized users can read a resource, but they can't delete or update it.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-007",
@@ -90,7 +120,12 @@
    ],
    "answer": 1,
    "explanation": "A lock at a resource group or subscription inherits to the resources beneath it, and removing a lock needs Microsoft.Authorization/locks/delete.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+    "quote": "When you apply a lock at a parent scope, all resources within that scope inherit the same lock.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-008",
@@ -103,7 +138,12 @@
    ],
    "answer": 0,
    "explanation": "Deny refuses resources without the tag, and Modify adds or corrects tags on existing resources through remediation.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Azure Policy definitions modify effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-modify, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-modify",
+    "quote": "The modify effect is used to add, update, or remove properties or tags on a subscription or resource during creation or update.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-009",
@@ -116,7 +156,12 @@
    ],
    "answer": 1,
    "explanation": "Tags are not inherited automatically. A policy with the Modify effect or an inherit definition is what carries them down.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Use tags to organize your Azure resources and management hierarchy (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources",
+    "quote": "Resources don't inherit the tags you apply to a resource group or a subscription.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-010",
@@ -129,7 +174,12 @@
    ],
    "answer": 1,
    "explanation": "A lock applies to every principal, including Owner. A deny assignment can be removed by whoever manages assignments; a lock is the direct control for deletion.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+    "quote": "you use management locks to apply a restriction across all users and roles.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-011",
@@ -142,7 +192,12 @@
    ],
    "answer": 1,
    "explanation": "Definitions and assignments at a management group flow to every subscription beneath it, which is how one standard is applied company-wide.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+    "quote": "several business rules can be grouped together to form a policy initiative , also referred to as a policySet .",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-012",
@@ -155,7 +210,12 @@
    ],
    "answer": 1,
    "explanation": "The built-in allowed locations policy uses Deny with a list parameter, so any other region fails at deployment.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+    "quote": "Allowed Locations (Deny): Restricts the available locations for new resources.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-013",
@@ -168,7 +228,12 @@
    ],
    "answer": 1,
    "explanation": "Remediation applies the policy's deploy or modify effect to resources that already exist, using a managed identity with the needed rights.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Azure Policy definitions deployIfNotExists effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists",
+    "quote": "Existing non-compliant resources can be remediated with a remediation task",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-014",
@@ -181,7 +246,12 @@
    ],
    "answer": 1,
    "explanation": "The assignment carries a system- or user-assigned managed identity, and it needs a role such as Contributor or a narrower one at the remediation scope.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Remediate non-compliant resources (https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources",
+    "quote": "You can use either a system-assigned managed identity created by the policy service or a user-assigned identity provided by the user.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-015",
@@ -194,7 +264,12 @@
    ],
    "answer": 1,
    "explanation": "Initiatives group the definitions for a standard and report a single compliance percentage against it.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+    "quote": "implementing governance for resource consistency, regulatory compliance, security, cost, and management",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-016",
@@ -207,7 +282,12 @@
    ],
    "answer": 1,
    "explanation": "Assign at the subscription or management group so every resource beneath inherits the restriction; a resource-scope assignment would not cover new resources.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+    "quote": "the policy definition or initiative is assigned to any scope of resources that Azure supports.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-017",
@@ -220,7 +300,12 @@
    ],
    "answer": 0,
    "explanation": "RBAC answers who may perform an operation. Policy answers whether the resulting resource is allowed by the rules, regardless of who deploys it.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+    "quote": "Azure Policy ensures that resource state is compliant to your business rules without concern for who made the change or who has permission to make a change.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-018",
@@ -233,7 +318,12 @@
    ],
    "answer": 1,
    "explanation": "Budgets are alerting only. Stopping spend needs a policy, a quota, or a manual action; the budget itself cannot block.",
-   "source": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/"
+   "source": "Tutorial - Create and manage budgets (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+    "quote": "Resources aren't affected, and your consumption isn't stopped.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-019",
@@ -246,7 +336,12 @@
    ],
    "answer": 1,
    "explanation": "Move is supported per resource type, and the portal or API validates before moving. Resources that fail validation must be recreated.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"
+   "source": "Move Azure resources to a new resource group or subscription (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription",
+    "quote": "Azure resources can't be moved if a read-only lock exists on the source, destination resource group, or subscription.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-020",
@@ -259,7 +354,12 @@
    ],
    "answer": 1,
    "explanation": "Cost analysis reads the billing data, and an export writes it on a schedule to storage for reporting.",
-   "source": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/"
+   "source": "Tutorial - Create and manage Cost Management exports (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-export-acm-data, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-export-acm-data",
+    "quote": "you can create a recurring task that automatically exports your Cost Management data to Azure storage on a daily, or monthly basis.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-021",
@@ -272,7 +372,12 @@
    ],
    "answer": 1,
    "explanation": "Audit only records non-compliance. Enforcement comes from Deny, Modify or DeployIfNotExists.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Azure Policy definitions audit effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-audit, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-audit",
+    "quote": "The audit effect is used to create a warning event in the activity log when evaluating a non-compliant resource, but it doesn't stop the request.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "governance-policy-022",
@@ -285,7 +390,12 @@
    ],
    "answer": 1,
    "explanation": "CanNotDelete blocks delete operations and leaves updates such as resize allowed.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+    "quote": "CanNotDelete means authorized users can read and modify a resource, but they can't delete it.",
+    "on": "2 Jan 2027"
+   }
   }
  ]
 }
