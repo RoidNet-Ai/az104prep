@@ -23,12 +23,12 @@
    "id": "backup-dr-002",
    "q": "What is the difference between a Recovery Services vault and a Backup vault?",
    "choices": [
-    "Recovery Services vault is for VMs, SQL and files; Backup vault is for newer workloads such as blobs and disks",
     "They are identical",
+    "Recovery Services vault is for VMs, SQL and files; Backup vault is for newer workloads such as blobs and disks",
     "Backup vault is for VMs only",
     "Recovery Services vault is deprecated"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Recovery Services vaults cover the established workloads, and Backup vaults cover newer data sources such as blobs and managed disks.",
    "source": "Backup vaults overview (https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview, read 2 Jan 2027)",
    "verified": {
@@ -41,12 +41,12 @@
    "id": "backup-dr-003",
    "q": "Backup data must be protected from accidental or malicious deletion. Which two features help?",
    "choices": [
-    "Soft delete and immutable vault",
-    "Versioning and lifecycle",
     "Resource locks and tags",
+    "Versioning and lifecycle",
+    "Soft delete and immutable vault",
     "NSG rules and UDRs"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Soft delete keeps deleted backup data recoverable, and an immutable vault prevents retention from being shortened or backups deleted.",
    "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
    "verified": {
@@ -59,12 +59,12 @@
    "id": "backup-dr-004",
    "q": "What does the Recovery Point Objective (RPO) describe?",
    "choices": [
-    "The acceptable amount of data loss measured in time",
+    "The restore order",
     "The acceptable downtime",
     "The backup cost",
-    "The restore order"
+    "The acceptable amount of data loss measured in time"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "RPO is how much data you can afford to lose, expressed as time since the last recoverable point. RTO is the acceptable downtime.",
    "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
    "verified": {
@@ -77,12 +77,12 @@
    "id": "backup-dr-005",
    "q": "A site must fail over to a secondary region with an orchestrated runbook. Which service?",
    "choices": [
-    "Azure Site Recovery",
     "Azure Backup",
+    "Azure Site Recovery",
     "Traffic Manager",
     "Azure Advisor"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Site Recovery replicates VMs and runs recovery plans that order the failover steps across machines.",
    "source": "About Azure Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read 2 Jan 2027)",
    "verified": {
@@ -93,27 +93,32 @@
   },
   {
    "id": "backup-dr-006",
-   "q": "A test failover must not affect production. What does Site Recovery provide?",
+   "q": "How often must a test failover be run to keep a recovery plan ready?",
    "choices": [
-    "A test failover into an isolated network",
-    "A permanent failover",
-    "A backup restore",
-    "A DNS change"
+    "At least once every 180 days",
+    "Once a week",
+    "Only after a real failover",
+    "Never, it is optional"
    ],
    "answer": 0,
-   "explanation": "Test failover brings up the replica in an isolated VNet so the recovery plan can be validated without touching production.",
-   "source": "https://learn.microsoft.com/en-us/azure/reliability/"
+   "explanation": "Site Recovery raises a failover-readiness health issue when no successful test failover exists or the last one is older than 180 days.",
+   "source": "About failover in Azure Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-failover, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-failover",
+    "quote": "Run a successful test failover at least once every 180 days.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-007",
    "q": "Which backup type backs up only the changes since the last backup?",
    "choices": [
-    "Incremental",
+    "Snapshot",
     "Full",
     "Differential",
-    "Snapshot"
+    "Incremental"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Incremental backups store only changed blocks since the previous backup, which keeps the storage and time cost down.",
    "source": "Azure VM backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction, read 2 Jan 2027)",
    "verified": {
@@ -144,12 +149,12 @@
    "id": "backup-dr-009",
    "q": "A backup policy must keep daily backups for 30 days and monthly backups for 12 months. What do you configure?",
    "choices": [
-    "Retention rules on the policy for daily, weekly, monthly and yearly",
-    "A single retention of 30 days",
     "Two vaults",
+    "A single retention of 30 days",
+    "Retention rules on the policy for daily, weekly, monthly and yearly",
     "A resource lock"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "A backup policy supports separate daily, weekly, monthly and yearly retention rules, so both requirements live on one policy.",
    "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
    "verified": {
@@ -162,12 +167,12 @@
    "id": "backup-dr-010",
    "q": "Which statement about Azure Backup for blobs is correct?",
    "choices": [
-    "It is configured at the storage account with a backup policy in a Backup vault",
+    "It backs up only the account keys",
     "It requires a Recovery Services vault only",
     "It cannot be scheduled",
-    "It backs up only the account keys"
+    "It is configured at the storage account with a backup policy in a Backup vault"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Blob backup is configured on the storage account, and its policy lives in a Backup vault rather than a Recovery Services vault.",
    "source": "Azure Blob backup overview (https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview, read 2 Jan 2027)",
    "verified": {
@@ -198,25 +203,30 @@
    "id": "backup-dr-012",
    "q": "A restore must bring back a single file from a VM backup. What is the fastest method?",
    "choices": [
-    "File recovery from the recovery point, which mounts the volume",
     "Restore the whole VM",
+    "File recovery from the recovery point, which mounts the volume",
     "Re-deploy the VM",
     "Use a snapshot"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "File recovery mounts the recovery point's disks to a machine and copies the file, which avoids a full VM restore.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Restore files from an Azure VM backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-restore-files-from-vm, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-restore-files-from-vm",
+    "quote": "In the Backup dashboard menu, select File Recovery .",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-013",
    "q": "Which factor decides whether a VM backup is application consistent?",
    "choices": [
-    "Whether the workload's writer participates, such as VSS for Windows or pre/post scripts for Linux",
+    "The region",
     "The VM size",
     "The disk type",
-    "The region"
+    "Whether the workload's writer participates, such as VSS for Windows or pre/post scripts for Linux"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Application consistency depends on the guest's writer or scripts quiescing the application before the snapshot.",
    "source": "Azure VM backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction, read 2 Jan 2027)",
    "verified": {
@@ -236,31 +246,41 @@
    ],
    "answer": 0,
    "explanation": "Cross-region restore needs the vault configured with geo-redundant backup storage, which is a vault-level setting.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Restore Azure VMs from backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms",
+    "quote": "Cross Region restore can be used to restore Azure VMs in the secondary region, which is an Azure paired region .",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-015",
    "q": "Which statement about backup retention and cost is correct?",
    "choices": [
-    "Longer retention and more recovery points increase storage cost",
     "Retention does not affect cost",
+    "Longer retention and more recovery points increase storage cost",
     "Only egress costs",
     "Backups are free"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Each recovery point consumes backup storage, so longer retention and higher frequency raise the cost.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "quote": "Define the schedule, frequency, and retention based on your requirements.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-016",
    "q": "A recovery plan must start the database before the application servers. How is that expressed?",
    "choices": [
-    "Groups in the recovery plan with ordered startup",
-    "A single group",
     "A tag",
+    "A single group",
+    "Groups in the recovery plan with ordered startup",
     "An NSG rule"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Recovery plans group machines and order the groups, so the database group runs before the application group.",
    "source": "About Azure Site Recovery (https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview, read 2 Jan 2027)",
    "verified": {
@@ -280,70 +300,95 @@
    ],
    "answer": 0,
    "explanation": "Soft delete keeps deleted backups recoverable for a period, which is the protection against accidental or malicious deletion.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Secure by default with soft delete for Azure Backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-security-feature-cloud, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-security-feature-cloud",
+    "quote": "You can use the secure by default feature with soft delete for Azure Backup to recover your backup data after it's deleted.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-018",
    "q": "Which workload can Azure Backup protect with application-consistent snapshots without an agent?",
    "choices": [
-    "Azure SQL Database with a long-term retention policy",
     "An on-premises Oracle database",
+    "Azure SQL Database with a long-term retention policy",
     "A Linux VM without scripts",
     "A blob container with immutable policy"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Azure SQL Database has built-in backup, and long-term retention extends it without a guest agent.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Long-term retention backups - Azure SQL Database (https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview",
+    "quote": "Long-term retention can be configured for up to 10 years on backups for Azure SQL Database",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-019",
    "q": "Which metric shows whether the last backup succeeded?",
    "choices": [
-    "The backup job status and the backup health of the item",
-    "CPU usage",
     "The vault's storage used",
+    "CPU usage",
+    "The backup job status and the backup health of the item",
     "The number of recovery points"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Job status and item health are the direct signals; storage used and recovery point count say nothing about success.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Configure Azure Backup reports (https://learn.microsoft.com/en-us/azure/backup/configure-reports, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/configure-reports",
+    "quote": "Information on the successful and failed backup jobs over a specified duration of time.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-020",
    "q": "An RTO of one hour is required for a business-critical app. What does that drive?",
    "choices": [
-    "The recovery approach and the automation, such as a tested recovery plan or an active-passive deployment",
+    "Only the storage tier",
     "Only the backup frequency",
     "Only the retention",
-    "Only the storage tier"
+    "The recovery approach and the automation, such as a tested recovery plan or an active-passive deployment"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "RTO decides how fast recovery must complete, which drives warm standby or automated failover, not just backup frequency.",
-   "source": "https://learn.microsoft.com/en-us/azure/reliability/"
+   "source": "What is Azure Backup? (https://learn.microsoft.com/en-us/azure/backup/backup-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "quote": "Define your Recovery Point Objective (RPO) and Recovery Time Objective (RTO) to determine how often backups run and how quickly you must restore data during a failure.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-021",
    "q": "Which statement about restoring a VM with a new name is correct?",
    "choices": [
-    "The restore can create a new VM from the recovery point",
     "A restore always overwrites the original",
+    "The restore can create a new VM from the recovery point",
     "A restore requires the original VM to exist",
     "A restore cannot change the network"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A VM restore can create a new VM from the recovery point with its own name and network settings.",
-   "source": "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
+   "source": "Restore Azure VMs from backup (https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms",
+    "quote": "new VM must be created in the same region as the source VM.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "backup-dr-022",
    "q": "What is the purpose of backup centre?",
    "choices": [
-    "A single view to manage vaults, policies, jobs and compliance across subscriptions",
-    "A storage account",
     "A monitoring agent",
+    "A storage account",
+    "A single view to manage vaults, policies, jobs and compliance across subscriptions",
     "A DNS zone"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Backup center aggregates backup management and reporting across vaults and subscriptions in one place.",
    "source": "Backup center overview (https://learn.microsoft.com/en-us/azure/backup/backup-center-overview, read 2 Jan 2027)",
    "verified": {

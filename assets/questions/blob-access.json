@@ -5,12 +5,12 @@
    "id": "blob-access-001",
    "q": "A partner needs to upload files to one container for 7 days without an account key. What do you issue?",
    "choices": [
-    "The storage account key",
     "A user delegation SAS or a service SAS scoped to the container with write permission and an expiry",
+    "The storage account key",
     "A connection string",
     "An Entra ID guest account with Owner"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A SAS grants scoped, time-limited access without the key. The user delegation form is backed by Entra ID and is the preferred shape for blobs.",
    "source": "Grant limited access to Azure Storage resources using shared access signatures (SAS) (https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview, read 2 Jan 2027)",
    "verified": {
@@ -43,10 +43,10 @@
    "choices": [
     "Hot",
     "Cool",
-    "Cold",
-    "Archive"
+    "Archive",
+    "Cold"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Archive has the lowest storage cost and the highest retrieval cost and latency, and data there should be stored for a minimum of 180 days.",
    "source": "Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview, read 2 Jan 2027)",
    "verified": {
@@ -60,11 +60,11 @@
    "q": "Blobs in the archive tier must be read. What must happen first?",
    "choices": [
     "Nothing, they are readable",
-    "They must be rehydrated to hot, cool or cold, which takes time",
+    "They must be deleted and restored",
     "They must be copied to a new account",
-    "They must be deleted and restored"
+    "They must be rehydrated to hot, cool or cold, which takes time"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Archive blobs are offline. Reading requires rehydration, and the standard priority can take hours while high priority is faster and costs more.",
    "source": "Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview, read 2 Jan 2027)",
    "verified": {
@@ -96,11 +96,11 @@
    "q": "Which two conditions must hold for last-accessed tracking to drive a lifecycle rule?",
    "choices": [
     "Versioning is on and the account is premium",
-    "Last access time tracking is enabled and the rule uses it",
     "The container is immutable",
+    "Last access time tracking is enabled and the rule uses it",
     "The account uses LRS"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "The account must have last access time tracking enabled before a rule can use days after last access, and the rule must reference it.",
    "source": "Optimize costs by automatically managing the data lifecycle (https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview, read 2 Jan 2027)",
    "verified": {
@@ -114,11 +114,11 @@
    "q": "Blobs must be prevented from modification or deletion for seven years to meet a legal requirement. What do you configure?",
    "choices": [
     "Soft delete",
-    "An immutable policy with a time-based retention or a legal hold",
+    "Versioning",
     "A CanNotDelete lock",
-    "Versioning"
+    "An immutable policy with a time-based retention or a legal hold"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Immutable storage (WORM) blocks modification and deletion for the retention period or until the legal hold is cleared.",
    "source": "Immutable Storage for Blob Data Overview (https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview, read 2 Jan 2027)",
    "verified": {
@@ -131,12 +131,12 @@
    "id": "blob-access-008",
    "q": "Which authentication method is preferred for an application reading blobs, when it runs in Azure?",
    "choices": [
-    "Account key in configuration",
     "A managed identity with the Storage Blob Data Reader role",
+    "Account key in configuration",
     "A SAS in source control",
     "Anonymous public access"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A managed identity with a data-plane RBAC role removes the secret from the application and can be revoked centrally.",
    "source": "Authorize access to blobs by using Microsoft Entra ID (https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory, read 2 Jan 2027)",
    "verified": {
@@ -150,11 +150,11 @@
    "q": "A container must allow anonymous read access. Which statement is correct today?",
    "choices": [
     "It is allowed by default",
-    "Anonymous access can be disabled at the account level and is often blocked by policy",
     "It requires a SAS",
+    "Anonymous access can be disabled at the account level and is often blocked by policy",
     "It is only for tables"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Anonymous blob access is a setting that can be disabled on the account, and many organisations deny it by policy. It is not the default posture.",
    "source": "Configure anonymous read access for containers and blobs (https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-configure, read 2 Jan 2027)",
    "verified": {
@@ -168,11 +168,11 @@
    "q": "You need to copy 5 TB of files into a container and keep a log of what transferred. Which tool is designed for this?",
    "choices": [
     "The portal upload",
-    "AzCopy with the copy command and a log file",
+    "A PowerShell loop",
     "Storage Explorer only",
-    "A PowerShell loop"
+    "AzCopy with the copy command and a log file"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "AzCopy is the command-line tool built for large transfers, supports resumption and logs, and writes to blob, file and ADLS endpoints.",
    "source": "Copy or move data to Azure Storage by using AzCopy v10 (https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10, read 2 Jan 2027)",
    "verified": {
@@ -185,12 +185,12 @@
    "id": "blob-access-011",
    "q": "AzCopy must synchronise a directory so that files deleted at the source are deleted at the destination. Which command and flag?",
    "choices": [
-    "azcopy copy --overwrite",
     "azcopy sync --delete-destination=true",
+    "azcopy copy --overwrite",
     "azcopy remove --all",
     "azcopy login"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "azcopy sync mirrors a source to a destination, and delete-destination controls whether deletions propagate.",
    "source": "azcopy sync (AzCopy wiki) (https://github.com/Azure/azure-storage-azcopy/wiki/azcopy_sync, read 2 Jan 2027)",
    "verified": {
@@ -222,11 +222,11 @@
    "q": "Which permission does a SAS need to write a new blob but not to read existing ones?",
    "choices": [
     "Read",
-    "Write and create",
+    "List",
     "Delete",
-    "List"
+    "Write and create"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Blob SAS permissions are granular: write covers creating and writing, and create is needed to create a new blob where the service distinguishes it.",
    "source": "Create a service SAS (REST API) (https://learn.microsoft.com/en-us/rest/api/storageservices/create-service-sas, read 2 Jan 2027)",
    "verified": {
@@ -239,12 +239,12 @@
    "id": "blob-access-014",
    "q": "Which statement about blob leases is correct?",
    "choices": [
-    "A lease prevents all reads",
     "A lease locks a blob for write and delete operations for a period",
+    "A lease prevents all reads",
     "A lease is permanent",
     "A lease replaces RBAC"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A lease provides exclusive write and delete access for a duration, which is how concurrent writers are serialised.",
    "source": "Lease Blob (REST API) (https://learn.microsoft.com/en-us/rest/api/storageservices/lease-blob, read 2 Jan 2027)",
    "verified": {
@@ -276,11 +276,11 @@
    "q": "A SAS is generated with an IP restriction. What does that restrict?",
    "choices": [
     "Which account can be used",
-    "Which client IP addresses may use the SAS",
     "Which blobs are visible",
+    "Which client IP addresses may use the SAS",
     "The time of day"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "The IP range in a SAS limits use to requests from those addresses, which narrows a leaked link's usefulness.",
    "source": "Grant limited access to Azure Storage resources using shared access signatures (SAS) (https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview, read 2 Jan 2027)",
    "verified": {
@@ -293,12 +293,12 @@
    "id": "blob-access-018",
    "q": "Which setting protects against the accidental deletion of an entire container?",
    "choices": [
-    "Blob soft delete only",
     "Container soft delete",
+    "Blob soft delete only",
     "Versioning",
     "A lease"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Container soft delete keeps a deleted container recoverable for the retention period, separately from blob soft delete.",
    "source": "Soft delete for containers (https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-container-overview, read 2 Jan 2027)",
    "verified": {
@@ -329,12 +329,12 @@
    "id": "blob-access-020",
    "q": "Which two ways can a client authenticate to blob storage? (Choose the best answer.)",
    "choices": [
-    "Entra ID with a data-plane role, or a SAS",
-    "Account key only",
     "Anonymous access only",
+    "Account key only",
+    "Entra ID with a data-plane role, or a SAS",
     "A resource lock"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Entra ID with a data-plane RBAC role and a SAS are the two supported ways to authorise blob data access without handing over the account key.",
    "source": "Grant limited access to Azure Storage resources using shared access signatures (SAS) (https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview, read 2 Jan 2027)",
    "verified": {
@@ -347,12 +347,12 @@
    "id": "blob-access-021",
    "q": "You must find every blob with the tag project=alpha without scanning contents. Which feature do you use?",
    "choices": [
-    "Blob index tags",
+    "Soft delete",
     "Lifecycle management",
     "Object replication",
-    "Soft delete"
+    "Blob index tags"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Blob index tags are key-value tags stored with the blob and queryable through the service, which finds blobs without reading them.",
    "source": "Manage and find Azure Blob data with blob index tags (https://learn.microsoft.com/en-us/azure/storage/blobs/storage-manage-find-blobs, read 2 Jan 2027)",
    "verified": {

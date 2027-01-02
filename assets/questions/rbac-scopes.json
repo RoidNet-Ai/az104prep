@@ -5,12 +5,12 @@
    "id": "rbac-scopes-001",
    "q": "A user needs to manage virtual machines in one resource group but must not change networking. Which built-in role fits best?",
    "choices": [
-    "Contributor on the resource group",
     "Virtual Machine Contributor on the resource group",
+    "Contributor on the resource group",
     "Reader on the subscription",
     "Owner on the subscription"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Virtual Machine Contributor can manage VMs and their extensions but not the virtual network or other resource types, which is the least privilege asked for.",
    "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
    "verified": {
@@ -42,11 +42,11 @@
    "q": "A user has Reader at the subscription and Contributor on one resource group. What can they do in that resource group?",
    "choices": [
     "Read only, because the broader assignment wins",
-    "Contribute, because role assignments are additive",
     "Nothing, because the assignments conflict",
+    "Contribute, because role assignments are additive",
     "Contribute only after the Reader assignment is removed"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Azure RBAC is additive: effective permissions are the union of all assignments. The Contributor assignment at the narrower scope grants write access there.",
    "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
    "verified": {
@@ -60,11 +60,11 @@
    "q": "Which role is required to grant other users access to a resource?",
    "choices": [
     "Contributor",
-    "Owner or User Access Administrator",
+    "Virtual Machine Contributor",
     "Reader",
-    "Virtual Machine Contributor"
+    "Owner or User Access Administrator"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Only Owner and User Access Administrator include Microsoft.Authorization/roleAssignments/write, which is what granting access requires.",
    "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
    "verified": {
@@ -96,11 +96,11 @@
    "q": "A pipeline must write blobs in one container and nothing else on the storage account. Which role do you assign at the container scope?",
    "choices": [
     "Storage Account Contributor",
-    "Storage Blob Data Contributor on the container",
     "Reader on the storage account",
+    "Storage Blob Data Contributor on the container",
     "Contributor on the resource group"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Storage Blob Data Contributor reads, writes and deletes containers and blobs; assigned on the container it covers that container only.",
    "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
    "verified": {
@@ -113,12 +113,12 @@
    "id": "rbac-scopes-007",
    "q": "A custom role must allow reading everything except secrets. Which role definition sections express that?",
    "choices": [
-    "actions and notActions",
+    "conditions and roleAssignments",
     "assignableScopes and permissions",
     "dataActions and notDataActions only",
-    "conditions and roleAssignments"
+    "actions and notActions"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "actions lists the allowed control-plane operations and notActions subtracts from them, which is how a read-everything-but-secrets role is written.",
    "source": "Azure custom roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles, read 2 Jan 2027)",
    "verified": {
@@ -131,12 +131,12 @@
    "id": "rbac-scopes-008",
    "q": "Where must a custom role be declared so it can be assigned at subscription scope?",
    "choices": [
-    "In the resource group only",
     "In assignableScopes including that subscription or a parent management group",
+    "In the resource group only",
     "In the tenant root only",
     "In the role definition name"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "assignableScopes limits where a custom role can be assigned. A subscription assignment requires that subscription, or a management group above it, to be listed.",
    "source": "Azure custom roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles, read 2 Jan 2027)",
    "verified": {
@@ -168,11 +168,11 @@
    "q": "You assign Reader at a management group. What happens to a resource group three levels below?",
    "choices": [
     "Nothing, assignments do not cross management group boundaries",
-    "The assignment inherits down to the resource group and its resources",
+    "The assignment must be repeated at each level",
     "The assignment applies only to subscriptions",
-    "The assignment must be repeated at each level"
+    "The assignment inherits down to the resource group and its resources"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Assignments inherit from the scope where they are made to every child scope, including subscriptions, resource groups and resources beneath a management group.",
    "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
    "verified": {
@@ -185,12 +185,12 @@
    "id": "rbac-scopes-011",
    "q": "A user must be able to start and stop VMs but not delete them. Which approach is correct?",
    "choices": [
-    "Assign Contributor and rely on policy",
     "Assign a custom role that allows start/restart/deallocate and not delete",
+    "Assign Contributor and rely on policy",
     "Assign Reader and use the portal",
     "Assign Owner with a resource lock"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A custom role limited to the start, restart and deallocate actions gives exactly that, while Contributor would also allow deletion.",
    "source": "Azure custom roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles, read 2 Jan 2027)",
    "verified": {
@@ -222,11 +222,11 @@
    "q": "Role assignment inheritance is evaluated from which direction first when permissions conflict?",
    "choices": [
     "Broadest scope first",
-    "Most specific scope first, with deny taking precedence",
+    "Most recently created assignment first",
     "Alphabetical by role name",
-    "Most recently created assignment first"
+    "Most specific scope first, with deny taking precedence"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Azure evaluates the effective permissions from all assignments; a deny assignment overrides, and the narrowest scope is not silently overridden by a broader allow.",
    "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
    "verified": {
@@ -239,12 +239,12 @@
    "id": "rbac-scopes-014",
    "q": "A group has Contributor on a resource group. A member is also in a group with Reader on the same group. What are the member's effective rights?",
    "choices": [
-    "Reader",
     "Contributor",
+    "Reader",
     "No access",
     "Depends on group ordering"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Permissions from all group memberships are combined additively, so the Contributor grant applies.",
    "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
    "verified": {
@@ -257,12 +257,12 @@
    "id": "rbac-scopes-015",
    "q": "You need to audit who assigned Azure roles on a subscription in the last 30 days. Which log do you query?",
    "choices": [
-    "The activity log for the subscription",
     "The Entra ID sign-in log",
+    "The activity log for the subscription",
     "The NSG flow log",
     "Azure Advisor"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Role assignment writes on a subscription or resource are control-plane operations recorded in the activity log, which keeps events for 90 days.",
    "source": "Activity Log in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log, read 2 Jan 2027)",
    "verified": {
@@ -276,11 +276,11 @@
    "q": "A service principal must read secrets from one Key Vault only. Which assignment is correct?",
    "choices": [
     "Key Vault Contributor on the vault",
-    "Key Vault Secrets User on the vault",
     "Reader on the resource group",
+    "Key Vault Secrets User on the vault",
     "Owner on the subscription"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Key Vault Secrets User reads secret contents at the data plane. Key Vault Contributor manages the vault itself and does not grant secret reads.",
    "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
    "verified": {
@@ -330,11 +330,11 @@
    "q": "A subscription must be moved to another management group. What is required?",
    "choices": [
     "Delete all resources first",
-    "The user needs the required permissions on both the source and destination management groups",
     "The subscription must be empty",
+    "The user needs the required permissions on both the source and destination management groups",
     "Only billing owner approval"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Moving a subscription in the hierarchy is an RBAC operation that needs rights on both sides; the resources themselves stay in place.",
    "source": "What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview, read 2 Jan 2027)",
    "verified": {
@@ -348,11 +348,11 @@
    "q": "Which scope should hold a policy that must apply to every subscription in the company?",
    "choices": [
     "Each resource group",
-    "The tenant root management group",
+    "A resource lock",
     "One subscription",
-    "A resource lock"
+    "The tenant root management group"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Policy assigned at the root management group inherits to every management group, subscription and resource below it.",
    "source": "What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview, read 2 Jan 2027)",
    "verified": {
@@ -383,12 +383,12 @@
    "id": "rbac-scopes-022",
    "q": "Which role is needed to create a resource lock on a storage account?",
    "choices": [
-    "Owner or User Access Administrator",
-    "Contributor only",
     "Reader with a policy exemption",
+    "Contributor only",
+    "Owner or User Access Administrator",
     "Backup Operator"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Managing locks needs the Microsoft.Authorization/locks actions, and of the built-in roles only Owner and User Access Administrator carry them.",
    "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
    "verified": {

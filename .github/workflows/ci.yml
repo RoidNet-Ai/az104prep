@@ -27,10 +27,10 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test test/widget_test.dart
+      - run: flutter test
       - run: flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
-          name: commissioncalc-ci-apk
+          name: az104prep-ci-apk
           path: |
             build/app/outputs/flutter-apk/app-release.apk

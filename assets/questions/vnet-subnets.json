@@ -5,12 +5,12 @@
    "id": "vnet-subnets-001",
    "q": "A virtual network uses 10.20.0.0/16. A subnet is created with the prefix 10.20.4.0/24. How many usable IP addresses does the subnet provide for resources?",
    "choices": [
-    "256",
     "251",
+    "256",
     "254",
     "250"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A /24 holds 256 addresses, and Azure reserves five in every subnet, so 251 are usable.",
    "source": "Azure Virtual Network FAQ (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq, read 2 Jan 2027)",
    "verified": {
@@ -60,11 +60,11 @@
    "q": "A subnet must hold 500 virtual machines. What is the smallest prefix that works?",
    "choices": [
     "/24",
-    "/23",
+    "/25",
     "/22",
-    "/25"
+    "/23"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "A /23 has 512 addresses, and after the five reserved addresses 507 remain, which covers 500 VMs.",
    "source": "Azure Virtual Network FAQ (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq, read 2 Jan 2027)",
    "verified": {
@@ -95,12 +95,12 @@
    "id": "vnet-subnets-007",
    "q": "A subnet must be dedicated to a VPN gateway. What name must it have?",
    "choices": [
-    "GatewaySubnet",
-    "AzureGateway",
     "VpnSubnet",
+    "AzureGateway",
+    "GatewaySubnet",
     "Any name works"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Azure identifies the gateway subnet by the exact name GatewaySubnet; any other name means the gateway cannot be deployed.",
    "source": "VPN Gateway settings (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings, read 2 Jan 2027)",
    "verified": {
@@ -115,10 +115,10 @@
    "choices": [
     "/29",
     "/28 or larger",
-    "/27 or larger",
-    "Any size"
+    "Any size",
+    "/27 or larger"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "A /27 or larger is recommended for a gateway subnet so the gateway has room for its instances and future SKUs.",
    "source": "VPN Gateway settings (https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings, read 2 Jan 2027)",
    "verified": {
@@ -149,12 +149,12 @@
    "id": "vnet-subnets-010",
    "q": "A virtual network must provide 4,000 addresses. Which prefix is the smallest that works?",
    "choices": [
-    "/20",
-    "/21",
     "/22",
+    "/21",
+    "/20",
     "/19"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "A /20 provides 4,096 addresses, the smallest listed prefix that covers 4,000.",
    "source": "Azure Virtual Network FAQ (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq, read 2 Jan 2027)",
    "verified": {
@@ -164,15 +164,51 @@
    }
   },
   {
+   "id": "vnet-subnets-011",
+   "q": "What does a user-defined route with the next hop type VirtualNetworkGateway do?",
+   "choices": [
+    "Sends traffic to the internet",
+    "Sends traffic to a peering",
+    "Drops traffic",
+    "Sends traffic to the VPN or ExpressRoute gateway"
+   ],
+   "answer": 3,
+   "explanation": "The VirtualNetworkGateway next hop sends matching traffic to the gateway, which is how forced tunnelling to on-premises is built.",
+   "source": "Virtual network traffic routing (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
+    "quote": "Default Route (0.0.0.0/0) with Next Hop Type = Virtual Network Gateway will cause these Default System Routes with Next Hop Type = None to be removed.",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
+   "id": "vnet-subnets-012",
+   "q": "Which statement about the default system routes is correct?",
+   "choices": [
+    "They can be overridden by user-defined routes with a longer prefix or by BGP routes",
+    "They cannot be overridden",
+    "They only apply to peered networks",
+    "They only apply to the gateway subnet"
+   ],
+   "answer": 0,
+   "explanation": "System routes are defaults. A user-defined route for the same prefix, or a learned BGP route, takes precedence.",
+   "source": "Virtual network traffic routing (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
+    "quote": "You can override some of the Azure system routes",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
    "id": "vnet-subnets-013",
    "q": "A subnet must reach a storage account over the Microsoft backbone without a public IP on the subnet's resources. Which feature?",
    "choices": [
-    "A service endpoint for Microsoft.Storage on the subnet",
     "A NAT gateway",
+    "A service endpoint for Microsoft.Storage on the subnet",
     "A public IP on each VM",
     "A VPN gateway"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A service endpoint routes traffic to the service over the Azure backbone and lets the storage firewall allow that subnet.",
    "source": "Azure virtual network service endpoints (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview, read 2 Jan 2027)",
    "verified": {
@@ -186,11 +222,11 @@
    "q": "A storage account must be reachable only through a private IP inside a VNet. What do you create?",
    "choices": [
     "A service endpoint",
-    "A private endpoint with a private DNS zone",
+    "A route table",
     "A NAT gateway",
-    "A route table"
+    "A private endpoint with a private DNS zone"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "A private endpoint places a private IP for the service in the subnet, and the private DNS zone resolves the service name to it.",
    "source": "What is a private endpoint? (https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview, read 2 Jan 2027)",
    "verified": {
@@ -239,12 +275,12 @@
    "id": "vnet-subnets-019",
    "q": "What does the AllowGatewayTransit setting on a peering do?",
    "choices": [
-    "Lets the peered network use the local network's VPN gateway",
-    "Blocks all traffic",
     "Enables global peering",
+    "Blocks all traffic",
+    "Lets the peered network use the local network's VPN gateway",
     "Creates a route table"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Gateway transit lets a spoke use the hub's gateway for on-premises connectivity instead of deploying a gateway per spoke.",
    "source": "Virtual network peering (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview, read 2 Jan 2027)",
    "verified": {
@@ -257,12 +293,12 @@
    "id": "vnet-subnets-020",
    "q": "Which two address spaces can be peered across regions?",
    "choices": [
-    "Only within the same region",
     "Any two VNets in different regions with global peering",
+    "Only within the same region",
     "Only through ExpressRoute",
     "Only if both are in the same subscription"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Global VNet peering connects VNets in different regions, subject to the same non-overlap rule.",
    "source": "Virtual network peering (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview, read 2 Jan 2027)",
    "verified": {
@@ -275,12 +311,12 @@
    "id": "vnet-subnets-021",
    "q": "A subnet needs 1,000 usable addresses. Which prefix is the smallest that provides them?",
    "choices": [
-    "/22",
     "/23",
+    "/22",
     "/21",
     "/24"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A /22 has 1,024 addresses and 1,019 usable after the five reserved, the smallest listed prefix that covers 1,000.",
    "source": "Azure Virtual Network FAQ (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq, read 2 Jan 2027)",
    "verified": {
@@ -293,12 +329,12 @@
    "id": "vnet-subnets-022",
    "q": "Which record type resolves a name to an IPv4 address in Azure DNS?",
    "choices": [
-    "A",
-    "AAAA",
     "CNAME",
+    "AAAA",
+    "A",
     "TXT"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "An A record maps a name to an IPv4 address; AAAA is IPv6, CNAME is an alias and TXT carries text.",
    "source": "DNS zones and records (https://learn.microsoft.com/en-us/azure/dns/dns-zones-records, read 2 Jan 2027)",
    "verified": {

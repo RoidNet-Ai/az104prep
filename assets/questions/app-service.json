@@ -5,12 +5,12 @@
    "id": "app-service-001",
    "q": "An App Service app must be deployed to a staging slot, warmed up, and then swapped into production with no downtime. Which plan tier is the minimum?",
    "choices": [
-    "Free",
+    "Standard",
     "Shared",
     "Basic",
-    "Standard"
+    "Free"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Deployment slots start at the Standard tier; Free, Shared and Basic do not support them.",
    "source": "Set up staging environments in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots, read 2 Jan 2027)",
    "verified": {
@@ -42,11 +42,11 @@
    "q": "An App Service app must scale automatically between 2 and 10 instances based on CPU. What do you configure?",
    "choices": [
     "Scale up to a larger plan",
-    "Autoscale rules on the App Service plan",
     "A deployment slot",
+    "Autoscale rules on the App Service plan",
     "A traffic manager profile"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Autoscale adds or removes instances of the plan based on rules, which is scale out. Scaling up changes the plan's size.",
    "source": "Overview of autoscale in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview, read 2 Jan 2027)",
    "verified": {
@@ -60,11 +60,11 @@
    "q": "Which statement about App Service plan pricing tiers and custom domains with TLS is correct?",
    "choices": [
     "Free supports custom domains with TLS",
-    "Basic and above support custom domains and TLS binding",
+    "TLS is not supported",
     "Only Isolated supports TLS",
-    "TLS is not supported"
+    "Basic and above support custom domains and TLS binding"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Custom domains with TLS binding require Basic or higher; Free and Shared are limited and do not support the full binding path.",
    "source": "Azure App Service plan overview (https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans, read 2 Jan 2027)",
    "verified": {
@@ -96,11 +96,11 @@
    "q": "Which feature lets an App Service app reach a database inside a virtual network without a public endpoint?",
    "choices": [
     "Inbound private endpoint",
-    "Regional VNet integration for outbound traffic",
     "A deployment slot",
+    "Regional VNet integration for outbound traffic",
     "Autoscale"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "VNet integration gives the app an outbound path into the VNet's subnet, which is how it reaches private resources.",
    "source": "Enable virtual network integration in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration, read 2 Jan 2027)",
    "verified": {
@@ -113,12 +113,12 @@
    "id": "app-service-007",
    "q": "A deployment fails because the app cannot start. Which two artefacts help diagnose it?",
    "choices": [
-    "The Kudu log stream and the deployment log",
+    "The resource lock history",
     "NSG flow logs",
     "The billing export",
-    "The resource lock history"
+    "The Kudu log stream and the deployment log"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "App Service exposes container and application logs through the log stream and keeps a deployment log per deployment.",
    "source": "Enable diagnostics logging for apps in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs, read 2 Jan 2027)",
    "verified": {
@@ -150,11 +150,11 @@
    "q": "Which statement about App Service Environment is correct?",
    "choices": [
     "It is a shared multi-tenant plan",
-    "It is a dedicated, isolated environment deployed into a virtual network",
     "It is only for Linux",
+    "It is a dedicated, isolated environment deployed into a virtual network",
     "It replaces deployment slots"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "An App Service Environment is a single-tenant deployment inside a VNet, which is what the Isolated tier provides.",
    "source": "App Service Environment overview (https://learn.microsoft.com/en-us/azure/app-service/environment/overview, read 2 Jan 2027)",
    "verified": {
@@ -167,12 +167,12 @@
    "id": "app-service-011",
    "q": "Which command-line tool deploys a zip package to an App Service app?",
    "choices": [
-    "az webapp deploy or the Kudu zipdeploy endpoint",
+    "az network vnet peering",
     "azcopy copy",
     "az vm run-command",
-    "az network vnet peering"
+    "az webapp deploy or the Kudu zipdeploy endpoint"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "az webapp deploy (or the zipdeploy API) publishes a zip package to the app, which is the standard CI deployment path.",
    "source": "Deploy files to App Service (https://learn.microsoft.com/en-us/azure/app-service/deploy-zip, read 2 Jan 2027)",
    "verified": {
@@ -203,12 +203,12 @@
    "id": "app-service-013",
    "q": "A staging slot must use a different database connection than production. What do you do?",
    "choices": [
-    "Mark the connection string as a slot setting",
     "Use the same connection string",
+    "Mark the connection string as a slot setting",
     "Create a second plan",
     "Disable slots"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A slot setting stays with the slot during a swap, so staging keeps its own connection string.",
    "source": "Set up staging environments in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots, read 2 Jan 2027)",
    "verified": {
@@ -222,11 +222,11 @@
    "q": "Which statement about App Service backups is correct?",
    "choices": [
     "Backups are automatic and always on",
-    "Backups must be configured on the app and require Standard tier or higher",
+    "Backups replace source control",
     "Backups are not supported",
-    "Backups replace source control"
+    "Backups must be configured on the app and require Standard tier or higher"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "App Service backup is a configured feature with a storage account target, available from Standard tier upward.",
    "source": "Back up and restore an App Service app (https://learn.microsoft.com/en-us/azure/app-service/manage-backup, read 2 Jan 2027)",
    "verified": {
@@ -257,12 +257,12 @@
    "id": "app-service-016",
    "q": "Which two things does a deployment slot swap do? (Choose the best answer.)",
    "choices": [
-    "Swaps the app content and the non-slot settings between slots",
     "Deletes the old version",
+    "Swaps the app content and the non-slot settings between slots",
     "Changes the pricing tier",
     "Restarts the database"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "The swap exchanges the content and the settings that are not marked as slot settings, which is why a warmed staging slot goes live cleanly.",
    "source": "Set up staging environments in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots, read 2 Jan 2027)",
    "verified": {
@@ -275,12 +275,12 @@
    "id": "app-service-017",
    "q": "Which health check feature restarts an instance that stops responding?",
    "choices": [
-    "Health check on the app with a path",
-    "Autoscale",
     "A backup policy",
+    "Autoscale",
+    "Health check on the app with a path",
     "A resource lock"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "The App Service health check probes a path and removes or replaces unhealthy instances.",
    "source": "Monitor App Service instances by using Health check (https://learn.microsoft.com/en-us/azure/app-service/monitor-instances-health-check, read 2 Jan 2027)",
    "verified": {
@@ -290,15 +290,33 @@
    }
   },
   {
+   "id": "app-service-018",
+   "q": "An app must be deployed from a container image that is rebuilt on every commit. Which setting makes App Service pull the new image?",
+   "choices": [
+    "Continuous deployment with the webhook or the CI/CD setting enabled",
+    "Always On",
+    "A slot swap",
+    "Autoscale"
+   ],
+   "answer": 0,
+   "explanation": "Enabling continuous deployment makes the app pull the image when the registry reports a new tag.",
+   "source": "Configure continuous deployment to Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/deploy-continuous-deployment, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/app-service/deploy-continuous-deployment",
+    "quote": "This article explains how you can configure continuous deployment (CD) to Azure App Service by pulling in updates from GitHub , Bitbucket, Azure Repos , or other repositories.",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
    "id": "app-service-019",
    "q": "Which statement about custom containers and App Service is correct?",
    "choices": [
-    "The container must listen on the port in WEBSITES_PORT",
     "Any port works automatically",
+    "The container must listen on the port in WEBSITES_PORT",
     "Only Windows containers are supported",
     "Containers cannot use slots"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "App Service routes traffic to the port named in WEBSITES_PORT (or the default 8080 for Linux), so the container must listen there.",
    "source": "Configure a custom container for Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container, read 2 Jan 2027)",
    "verified": {
@@ -312,11 +330,11 @@
    "q": "An app in the Standard tier must be moved to a Premium tier for more memory. What kind of operation is that?",
    "choices": [
     "Scale out",
-    "Scale up",
     "A slot swap",
+    "Scale up",
     "A region move"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Changing the plan's size is scaling up (vertical). Adding instances is scaling out.",
    "source": "Scale up an app in Azure App Service (https://learn.microsoft.com/en-us/azure/app-service/manage-scale-up, read 2 Jan 2027)",
    "verified": {
@@ -329,12 +347,12 @@
    "id": "app-service-021",
    "q": "Which feature protects an app from a sudden burst of traffic without manual intervention?",
    "choices": [
-    "Autoscale with a scale-out rule",
+    "A backup",
     "A resource lock",
     "Always On",
-    "A backup"
+    "Autoscale with a scale-out rule"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Autoscale rules add instances when the metric crosses the threshold, which absorbs the burst within the plan's limits.",
    "source": "Overview of autoscale in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview, read 2 Jan 2027)",
    "verified": {
@@ -347,12 +365,12 @@
    "id": "app-service-022",
    "q": "Which App Service feature requires the app to be in a VNet-integrated subnet and provides a private inbound address?",
    "choices": [
-    "A private endpoint",
     "VNet integration",
+    "A private endpoint",
     "A slot",
     "Autoscale"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A private endpoint gives the app a private IP for inbound traffic; VNet integration covers outbound.",
    "source": "App Service networking features (https://learn.microsoft.com/en-us/azure/app-service/networking-features, read 2 Jan 2027)",
    "verified": {

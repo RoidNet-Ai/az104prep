@@ -2,15 +2,33 @@
  "lesson": "log-analytics",
  "questions": [
   {
+   "id": "log-analytics-001",
+   "q": "Which KQL operator filters rows by a condition?",
+   "choices": [
+    "where",
+    "project",
+    "summarize",
+    "extend"
+   ],
+   "answer": 0,
+   "explanation": "where filters rows; project selects columns, summarize aggregates and extend adds a calculated column.",
+   "source": "where operator (https://learn.microsoft.com/en-us/kusto/query/where-operator, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/kusto/query/where-operator",
+    "quote": "Filters a table to the subset of rows that satisfy a predicate.",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
    "id": "log-analytics-002",
    "q": "Which operator groups rows and computes aggregates such as count or avg?",
    "choices": [
-    "summarize",
     "where",
+    "summarize",
     "take",
     "join"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "summarize groups by the keys you name and computes the aggregate expressions for each group.",
    "source": "Get started with log queries in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries, read 2 Jan 2027)",
    "verified": {
@@ -23,12 +41,12 @@
    "id": "log-analytics-004",
    "q": "Which operator limits the number of returned rows without ordering them?",
    "choices": [
-    "take",
-    "where",
     "summarize",
+    "where",
+    "take",
     "order by"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "take returns the first N rows it finds. For a deterministic top N, order by is needed first.",
    "source": "Get started with log queries in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries, read 2 Jan 2027)",
    "verified": {
@@ -41,12 +59,12 @@
    "id": "log-analytics-005",
    "q": "A query must look back exactly 24 hours. Which expression is correct?",
    "choices": [
-    "TimeGenerated > ago(24h)",
+    "TimeGenerated > bin(24h)",
     "TimeGenerated > now(24h)",
     "TimeGenerated > 24h",
-    "TimeGenerated > bin(24h)"
+    "TimeGenerated > ago(24h)"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "ago(24h) returns the timestamp 24 hours before now, which is the standard way to bound a query window.",
    "source": "Get started with log queries in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries, read 2 Jan 2027)",
    "verified": {
@@ -59,12 +77,12 @@
    "id": "log-analytics-007",
    "q": "Which table receives the activity log when it is exported to a workspace?",
    "choices": [
-    "AzureActivity",
     "AzureMetrics",
+    "AzureActivity",
     "Perf",
     "Event"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "AzureActivity is the table for activity log records in a Log Analytics workspace.",
    "source": "AzureActivity table reference (https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity, read 2 Jan 2027)",
    "verified": {
@@ -77,17 +95,35 @@
    "id": "log-analytics-008",
    "q": "A query must count errors per computer. Which shape is correct?",
    "choices": [
-    "Event | where EventLevelName == 'Error' | summarize count() by Computer",
-    "Event | project Computer",
     "Event | take 10",
+    "Event | project Computer",
+    "Event | where EventLevelName == 'Error' | summarize count() by Computer",
     "Event | extend Computer"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Filter to the error rows, then summarize with a count grouped by Computer, which is the per-computer breakdown.",
    "source": "Get started with log queries in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries, read 2 Jan 2027)",
    "verified": {
     "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries",
     "quote": "The most common use of summarize is count , which returns the number of results in each group.",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
+   "id": "log-analytics-009",
+   "q": "What does the join operator require you to state?",
+   "choices": [
+    "The retention period",
+    "Nothing",
+    "Only the table name",
+    "The kind of join, such as innerunique or leftouter"
+   ],
+   "answer": 3,
+   "explanation": "KQL joins take a kind (innerunique is the default) and a matching column via on, which decides what is kept.",
+   "source": "join operator (https://learn.microsoft.com/en-us/kusto/query/join-operator, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/kusto/query/join-operator",
+    "quote": "LeftTable | join [ kind = JoinFlavor ] [ Hints ] ( RightTable ) on Conditions",
     "on": "2 Jan 2027"
    }
   },
@@ -113,12 +149,12 @@
    "id": "log-analytics-011",
    "q": "A query must find the top 5 computers by event count. Which operators are needed?",
    "choices": [
-    "summarize count() by Computer, then top 5 by count_",
-    "take 5",
     "where Computer",
+    "take 5",
+    "summarize count() by Computer, then top 5 by count_",
     "project Computer"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Aggregate first, then order and take the top rows. take alone returns arbitrary rows, not the highest counts.",
    "source": "Get started with log queries in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries, read 2 Jan 2027)",
    "verified": {
@@ -131,12 +167,12 @@
    "id": "log-analytics-012",
    "q": "Which operator adds a calculated column to every row?",
    "choices": [
-    "extend",
+    "where",
     "project",
     "summarize",
-    "where"
+    "extend"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "extend computes a new column from existing ones and keeps the rest of the row.",
    "source": "Get started with log queries in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries, read 2 Jan 2027)",
    "verified": {
@@ -167,12 +203,12 @@
    "id": "log-analytics-014",
    "q": "Which query would show the average CPU per VM over the last hour?",
    "choices": [
-    "Perf | where ObjectName == 'Processor' and CounterName == '% Processor Time' | where TimeGenerated > ago(1h) | summarize avg(CounterValue) by Computer",
     "Perf | take 100",
+    "Perf | where ObjectName == 'Processor' and CounterName == '% Processor Time' | where TimeGenerated > ago(1h) | summarize avg(CounterValue) by Computer",
     "Heartbeat | summarize count()",
     "AzureActivity | where TimeGenerated > ago(1h)"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "The Perf table holds guest counters, so filtering to the processor counter and averaging by Computer gives the per-VM value.",
    "source": "Perf table reference (https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/perf, read 2 Jan 2027)",
    "verified": {
@@ -185,12 +221,12 @@
    "id": "log-analytics-015",
    "q": "Which table would you query to confirm a VM's agent is still reporting?",
    "choices": [
-    "Heartbeat",
+    "AzureActivity",
     "AzureMetrics",
     "Perf",
-    "AzureActivity"
+    "Heartbeat"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "The agent writes a heartbeat record on a schedule, so a missing heartbeat means the agent or the VM is down.",
    "source": "Heartbeat table reference (https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/heartbeat, read 2 Jan 2027)",
    "verified": {
@@ -200,15 +236,51 @@
    }
   },
   {
+   "id": "log-analytics-016",
+   "q": "What does a saved query (function) in a workspace provide?",
+   "choices": [
+    "A reusable query stored with the workspace",
+    "A scheduled alert",
+    "A dashboard",
+    "A data export"
+   ],
+   "answer": 0,
+   "explanation": "A saved query or function stores a query in the workspace so it can be reused and shared without retyping.",
+   "source": "Functions in Azure Monitor log queries (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/functions, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/functions",
+    "quote": "A function is a log query in Azure Monitor that can be used in other log queries as though it's a command.",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
+   "id": "log-analytics-017",
+   "q": "Which statement about cross-workspace queries is correct?",
+   "choices": [
+    "Queries cannot cross workspaces",
+    "A query can reference tables in another workspace with workspace()",
+    "Only metrics can cross",
+    "Only the portal can cross"
+   ],
+   "answer": 1,
+   "explanation": "The workspace() expression lets one query read another workspace's tables, subject to access.",
+   "source": "Cross-workspace and cross-resource queries (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cross-workspace-query, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cross-workspace-query",
+    "quote": "Explicit - target the workspace, app, or resource by using the workspace() , app() , or resource() expressions",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
    "id": "log-analytics-018",
    "q": "A log alert must evaluate a query every five minutes. Which setting controls that?",
    "choices": [
-    "Evaluation frequency on the scheduled query rule",
-    "Retention on the table",
     "The action group",
+    "Retention on the table",
+    "Evaluation frequency on the scheduled query rule",
     "The workspace pricing tier"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "A scheduled query rule has an evaluation frequency and a lookback window, which together decide what the alert sees.",
    "source": "Overview of alerts in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview, read 2 Jan 2027)",
    "verified": {
@@ -239,12 +311,12 @@
    "id": "log-analytics-021",
    "q": "Which statement about log search jobs is correct?",
    "choices": [
-    "They query archived data that is outside the interactive retention",
     "They replace alerts",
+    "They query archived data that is outside the interactive retention",
     "They delete data",
     "They only work on metrics"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A search job scans archived tables and writes results to a new table, which is how older data is queried.",
    "source": "Manage data retention in a Log Analytics workspace (https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-archive, read 2 Jan 2027)",
    "verified": {
@@ -257,12 +329,12 @@
    "id": "log-analytics-022",
    "q": "A workspace must be queried by a team without giving them contributor rights. Which role fits?",
    "choices": [
-    "Log Analytics Reader",
-    "Contributor",
     "Owner",
+    "Contributor",
+    "Log Analytics Reader",
     "Monitoring Contributor"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Log Analytics Reader grants query access to the workspace's data without the right to change it.",
    "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
    "verified": {

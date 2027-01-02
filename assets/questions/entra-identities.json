@@ -5,12 +5,12 @@
    "id": "entra-identities-001",
    "q": "A new employee needs access to Azure resources. The company wants the account created and licensed without a mailbox in Exchange Online. Which Entra ID object do you create?",
    "choices": [
-    "A member user with a mailbox license",
-    "A guest user invited by email",
     "A member user with usage location set and no Exchange license",
+    "A guest user invited by email",
+    "A member user with a mailbox license",
     "A mail-enabled security group"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "A license can be assigned only after the user has a usage location, so the member user is created with one. Leaving Exchange Online out of the licence set keeps a mailbox from being provisioned for an account that only needs Azure.",
    "source": "Assign or unassign licenses to a group in the Microsoft 365 admin center (https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign, read 2 Jan 2027)",
    "verified": {
@@ -23,12 +23,12 @@
    "id": "entra-identities-002",
    "q": "Contractors must be blocked from signing in while their contract is paused, and their accounts must stay in place. Which control blocks their access?",
    "choices": [
-    "A Conditional Access policy with the Block access control assigned to the contractor group",
     "Security defaults enabled for the tenant",
+    "A Conditional Access policy with the Block access control assigned to the contractor group",
     "A password reset forced on every contractor account",
     "An access review that removes the contractor group"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "The Block access control evaluates the policy's assignments and prevents access, so scoping the policy to the contractor group blocks exactly those accounts and leaves them in the directory.",
    "source": "Conditional Access: Grant (https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant, read 2 Jan 2027)",
    "verified": {
@@ -42,11 +42,11 @@
    "q": "You must give 40 users access to a set of Azure resources and keep membership current from the HR system. Which group type and membership do you use?",
    "choices": [
     "Microsoft 365 group with assigned membership",
-    "Security group with dynamic user membership",
     "Distribution list",
+    "Security group with dynamic user membership",
     "Administrative unit with assigned membership"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A security group is what Azure RBAC assignments use, and dynamic membership maintains it from a rule over user attributes such as department, so the HR feed drives access.",
    "source": "Manage rules for dynamic membership groups in Microsoft Entra ID (https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership, read 2 Jan 2027)",
    "verified": {
@@ -60,11 +60,11 @@
    "q": "Dynamic group membership rules do not evaluate. What is the most likely missing requirement?",
    "choices": [
     "The group is a Microsoft 365 group",
-    "The tenant has Entra ID P1 or P2 licences",
+    "The group has no owner",
     "The users are guests",
-    "The group has no owner"
+    "The tenant has Entra ID P1 or P2 licences"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Dynamic membership requires Entra ID P1 (or P2) licences for the members. Without the licence the rule is stored but never evaluated.",
    "source": "Manage rules for dynamic membership groups in Microsoft Entra ID (https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership, read 2 Jan 2027)",
    "verified": {
@@ -96,11 +96,11 @@
    "q": "You need a non-interactive identity for a pipeline that manages resources in one resource group, with no password. What do you create?",
    "choices": [
     "A user account with a strong password",
-    "A managed identity assigned to the pipeline's Azure resource",
     "A guest user",
+    "A managed identity assigned to the pipeline's Azure resource",
     "A shared service account with MFA disabled"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A managed identity is an Entra ID service principal whose credential Azure rotates, so no secret is stored anywhere and access is scoped by RBAC on the resource group.",
    "source": "Managed identities for Azure resources (https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview, read 2 Jan 2027)",
    "verified": {
@@ -114,11 +114,11 @@
    "q": "Which two identity types can be assigned Azure RBAC roles? (Choose the best answer.)",
    "choices": [
     "Users and groups only",
-    "Users, groups, service principals and managed identities",
+    "Service principals and managed identities only",
     "Users and guest users only",
-    "Service principals and managed identities only"
+    "Users, groups, service principals and managed identities"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Azure RBAC accepts users, groups, service principals and managed identities as security principals at every scope.",
    "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
    "verified": {
@@ -131,12 +131,12 @@
    "id": "entra-identities-008",
    "q": "Self-service password reset must let users reset without calling the help desk, and must not allow a single weak factor. What do you configure?",
    "choices": [
-    "Password writeback only",
     "SSPR with two authentication methods required",
+    "Password writeback only",
     "Security defaults with SMS only",
     "A Conditional Access policy that blocks password change"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "SSPR with two methods required is the setting that enforces two factors before a reset. Writeback matters only for hybrid accounts, and one method alone is the weak case to avoid.",
    "source": "How it works: Microsoft Entra self-service password reset (https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks, read 2 Jan 2027)",
    "verified": {
@@ -150,11 +150,11 @@
    "q": "You must require MFA for administrators only, and allow other users to sign in with a password. Which tool enforces this per group?",
    "choices": [
     "Security defaults",
-    "Conditional Access policy scoped to the admin roles",
     "Per-user MFA enabled for everyone",
+    "Conditional Access policy scoped to the admin roles",
     "An Entra ID entitlement management access package"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Conditional Access targets directory roles and groups, so admins get the MFA requirement and everyone else keeps password sign-in. Security defaults would apply to all users.",
    "source": "Require MFA for administrators with Conditional Access (https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-old-require-mfa-admin, read 2 Jan 2027)",
    "verified": {
@@ -168,11 +168,11 @@
    "q": "A user leaves the company. Access must stop immediately, and the mailbox must remain readable by the manager. What do you do?",
    "choices": [
     "Delete the user",
-    "Block sign-in and revoke sessions, keeping the account",
+    "Remove all group memberships only",
     "Reset the password and keep the account enabled",
-    "Remove all group memberships only"
+    "Block sign-in and revoke sessions, keeping the account"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Blocking sign-in and revoking refresh tokens ends access at once, and the account stays for the mailbox. Deleting removes the mailbox path unless it is restored or converted.",
    "source": "Revoke user access in an emergency in Microsoft Entra ID (https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access, read 2 Jan 2027)",
    "verified": {
@@ -185,12 +185,12 @@
    "id": "entra-identities-011",
    "q": "Administrators must activate the User Access Administrator role for at most four hours, with approval. What do you configure?",
    "choices": [
-    "A permanent role assignment",
     "Privileged Identity Management eligible assignment with approval",
+    "A permanent role assignment",
     "A Conditional Access policy",
     "An access review"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "PIM makes the role eligible rather than active, requires approval, and expires the activation after the configured window.",
    "source": "What is Privileged Identity Management? (https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure, read 2 Jan 2027)",
    "verified": {
@@ -222,11 +222,11 @@
    "q": "Which statement about the relationship between Entra ID roles and Azure RBAC roles is correct?",
    "choices": [
     "They are the same role definitions",
-    "Entra ID roles control directory objects; Azure RBAC roles control Azure resources",
+    "Global Administrator grants Owner on every subscription",
     "Azure RBAC roles control directory objects",
-    "Global Administrator grants Owner on every subscription"
+    "Entra ID roles control directory objects; Azure RBAC roles control Azure resources"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Entra ID roles govern the directory (users, groups, apps). Azure RBAC roles govern management of Azure resources. Global Administrator can elevate, but it does not by itself grant subscription Owner.",
    "source": "Overview of Microsoft Entra role-based access control (RBAC) (https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-overview, read 2 Jan 2027)",
    "verified": {
@@ -239,12 +239,12 @@
    "id": "entra-identities-014",
    "q": "A group is deleted by mistake. Within what period can it be restored, and what else is restored with it?",
    "choices": [
-    "7 days, ownership only",
     "30 days, memberships and role assignments",
+    "7 days, ownership only",
     "90 days, nothing",
     "14 days, memberships only"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A deleted security group can be restored for 30 days, and its memberships and Azure role assignments come back with it.",
    "source": "Restore a deleted Microsoft 365 group or cloud security group (https://learn.microsoft.com/en-us/entra/identity/users/groups-restore-deleted, read 2 Jan 2027)",
    "verified": {
@@ -276,11 +276,11 @@
    "q": "A vendor needs access for 90 days to a specific resource group only, and must not see other resources. What is the least-privilege assignment?",
    "choices": [
     "Contributor at the subscription",
-    "Reader on the resource group",
     "Reader at the subscription",
+    "Reader on the resource group",
     "Owner on the resource group"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Reader on the resource group gives visibility of that group's resources and nothing else. Subscription-scope roles would expose every resource group.",
    "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
    "verified": {
@@ -330,11 +330,11 @@
    "q": "A user reports that MFA prompts stopped appearing after a phone change. What is the most direct check?",
    "choices": [
     "The tenant's Conditional Access policies",
-    "The user's registered authentication methods",
     "The subscription's RBAC assignments",
+    "The user's registered authentication methods",
     "The resource locks on the resource group"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Authentication methods registration is per user. A new phone means the old method is gone, so the registration has to be checked and redone.",
    "source": "Manage user authentication methods for Microsoft Entra multifactor authentication (https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userdevicesettings, read 2 Jan 2027)",
    "verified": {
@@ -348,11 +348,11 @@
    "q": "Which object should a Linux virtual machine use to read a secret from Key Vault without storing credentials?",
    "choices": [
     "A guest user",
-    "A system-assigned managed identity with a Key Vault access policy or RBAC role",
+    "A stored connection string in the VM extension",
     "An account SAS",
-    "A stored connection string in the VM extension"
+    "A system-assigned managed identity with a Key Vault access policy or RBAC role"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "A system-assigned managed identity gives the VM an Entra ID identity, and Key Vault grants it access by policy or RBAC, so no secret is stored on the disk.",
    "source": "Authenticate to Azure Key Vault (https://learn.microsoft.com/en-us/azure/key-vault/general/authentication, read 2 Jan 2027)",
    "verified": {
@@ -366,11 +366,11 @@
    "q": "You need to prove which users had access to a resource group three months ago. Where do you look?",
    "choices": [
     "Activity log",
-    "The resource group's role assignments only",
     "An access review history or the audit log for role assignment changes",
+    "The resource group's role assignments only",
     "Metrics"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Role assignment changes are recorded in the directory audit log, and access reviews keep their own decision history. Current assignments alone cannot show the past.",
    "source": "Activity Log in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log, read 2 Jan 2027)",
    "verified": {
@@ -384,11 +384,11 @@
    "q": "A team must be prevented from creating any resource outside Western Europe. Which control enforces the location?",
    "choices": [
     "A resource lock",
-    "An Azure Policy definition with a denied location effect",
     "A Conditional Access policy",
+    "An Azure Policy definition with a denied location effect",
     "A budget alert"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Policy evaluates resource requests, and a deny effect refuses the deployment in any other region regardless of who deploys it.",
    "source": "Azure Policy definitions deny effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny, read 2 Jan 2027)",
    "verified": {

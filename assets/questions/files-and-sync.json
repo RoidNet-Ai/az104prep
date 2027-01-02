@@ -5,12 +5,12 @@
    "id": "files-and-sync-001",
    "q": "A file share must be mounted by Windows servers using identity-based authentication against the on-premises Active Directory. What is required?",
    "choices": [
-    "A SAS",
     "Azure Files with AD DS authentication configured and the share mounted with a UNC path",
+    "A SAS",
     "Blob storage with a REST endpoint",
     "NFS 4.1"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Identity-based SMB access needs the storage account joined to AD DS (or Entra DS / Entra Kerberos) and the share mounted over SMB with the UNC path.",
    "source": "Overview - Azure Files Identity-Based Authentication (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview, read 2 Jan 2027)",
    "verified": {
@@ -42,11 +42,11 @@
    "q": "Azure File Sync is deployed to keep an on-premises file server in sync with an Azure file share. Which component holds the sync configuration?",
    "choices": [
     "The storage account",
-    "A Storage Sync Service",
     "A recovery vault",
+    "A Storage Sync Service",
     "A virtual network gateway"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "The Storage Sync Service is the top-level resource that holds sync groups and registered servers.",
    "source": "Migrate to Azure File Sync (https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction, read 2 Jan 2027)",
    "verified": {
@@ -60,11 +60,11 @@
    "q": "What does cloud tiering in Azure File Sync do?",
    "choices": [
     "Moves all files to Azure",
-    "Keeps frequently used files local and leaves placeholders for tiered files",
+    "Encrypts the share",
     "Deletes local copies",
-    "Encrypts the share"
+    "Keeps frequently used files local and leaves placeholders for tiered files"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Cloud tiering frees local space by replacing cold files with reparse-point placeholders that recall the data on access.",
    "source": "Migrate to Azure File Sync (https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction, read 2 Jan 2027)",
    "verified": {
@@ -77,12 +77,12 @@
    "id": "files-and-sync-005",
    "q": "Which requirement must be met by a server registered with Azure File Sync?",
    "choices": [
-    "It must be a domain member and run a supported Windows Server version with the agent",
     "It must run Linux",
+    "It must be a domain member and run a supported Windows Server version with the agent",
     "It must be an Azure VM",
     "It must have no local data"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "The File Sync agent runs on supported Windows Server versions, and the server is registered through the Sync Service with a key.",
    "source": "Planning for an Azure File Sync deployment (https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning, read 2 Jan 2027)",
    "verified": {
@@ -96,11 +96,11 @@
    "q": "A file share must be mounted on Linux using NFS. Which two choices are required?",
    "choices": [
     "A standard general-purpose v2 account with SMB",
-    "A premium file share account with NFS and a virtual network integration",
     "A blob container",
+    "A premium file share account with NFS and a virtual network integration",
     "A SAS token"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "NFS file shares are premium-only and are reached over a private endpoint or a service endpoint in a virtual network, not over the public internet.",
    "source": "NFS file shares in Azure Files (https://learn.microsoft.com/en-us/azure/storage/files/files-nfs-protocol, read 2 Jan 2027)",
    "verified": {
@@ -114,11 +114,11 @@
    "q": "Which tool mounts an Azure file share on Windows without a drive letter mapping script?",
    "choices": [
     "AzCopy",
-    "net use with the UNC path and credentials",
+    "A lifecycle rule",
     "Storage Explorer",
-    "A lifecycle rule"
+    "net use with the UNC path and credentials"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "net use with the \\\\account.file.core.windows.net\\share path and the storage key or an identity is the standard mount method on Windows.",
    "source": "Mount an Azure file share on Windows (https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-use-files-windows, read 2 Jan 2027)",
    "verified": {
@@ -150,11 +150,11 @@
    "q": "Which service should be used to migrate 20 TB of file data from a NAS to Azure Files over the network with a schedule?",
    "choices": [
     "Storage Explorer copy",
-    "AzCopy or Azure File Sync",
     "A blob lifecycle rule",
+    "AzCopy or Azure File Sync",
     "A VPN gateway"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "AzCopy moves the data directly, and File Sync keeps a server in step afterwards. Both are designed for large file migrations.",
    "source": "Migrate to Azure file shares (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview, read 2 Jan 2027)",
    "verified": {
@@ -168,11 +168,11 @@
    "q": "What is a sync group in Azure File Sync?",
    "choices": [
     "A set of storage accounts",
-    "A definition of one Azure file share and the registered servers that sync with it",
+    "A backup policy",
     "A group of users",
-    "A backup policy"
+    "A definition of one Azure file share and the registered servers that sync with it"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "A sync group binds one cloud endpoint (the Azure file share) to one or more server endpoints, and the namespace is kept consistent across them.",
    "source": "Migrate to Azure File Sync (https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction, read 2 Jan 2027)",
    "verified": {
@@ -185,12 +185,12 @@
    "id": "files-and-sync-011",
    "q": "A server endpoint shows a high recall rate. What does that indicate?",
    "choices": [
-    "Data is being deleted",
     "Tiered files are being read back from Azure frequently",
+    "Data is being deleted",
     "The share is full",
     "Sync has stopped"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Recall happens when a placeholder is opened. A high rate means the tiering policy is too aggressive for the access pattern.",
    "source": "Migrate to Azure File Sync (https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction, read 2 Jan 2027)",
    "verified": {
@@ -203,17 +203,35 @@
    "id": "files-and-sync-013",
    "q": "A file share must be backed up. Which Azure service handles it?",
    "choices": [
-    "Azure Backup with a recovery services vault and a file share policy",
     "Azure Site Recovery",
+    "Azure Backup with a recovery services vault and a file share policy",
     "Blob versioning",
     "AzCopy"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Azure Backup protects Azure file shares through a vault and a backup policy with daily or hourly snapshots.",
    "source": "Azure file share backup overview (https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview, read 2 Jan 2027)",
    "verified": {
     "page": "https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview",
     "quote": "configure the backup policy (backup tier, schedule, and retention) according to your requirements, and select the File Shares to back up.",
+    "on": "2 Jan 2027"
+   }
+  },
+  {
+   "id": "files-and-sync-014",
+   "q": "Which statement about Azure Files quotas is correct?",
+   "choices": [
+    "Quota is fixed at creation",
+    "Quota is per file",
+    "Quota applies only to NFS",
+    "The share quota can be increased, and it limits the size of the share"
+   ],
+   "answer": 3,
+   "explanation": "The quota caps the share's size and can be raised later; it is not a per-file limit.",
+   "source": "Azure Files scalability and performance targets (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-scale-targets, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-scale-targets",
+    "quote": "you might need to increase your file share quota .",
     "on": "2 Jan 2027"
    }
   },
@@ -258,11 +276,11 @@
    "q": "A file share must be reachable only from a specific virtual network. What do you configure?",
    "choices": [
     "A public endpoint with a firewall rule",
-    "A private endpoint or a service endpoint with the account's network rules",
     "A SAS",
+    "A private endpoint or a service endpoint with the account's network rules",
     "A lease"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Network rules on the storage account restrict access to selected networks, and a private endpoint gives the share a private IP inside the VNet.",
    "source": "NFS file shares in Azure Files (https://learn.microsoft.com/en-us/azure/storage/files/files-nfs-protocol, read 2 Jan 2027)",
    "verified": {
@@ -275,12 +293,12 @@
    "id": "files-and-sync-018",
    "q": "What is the purpose of a share snapshot?",
    "choices": [
-    "A full copy in another region",
     "A read-only point-in-time view of the share",
+    "A full copy in another region",
     "A backup vault",
     "An access policy"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Share snapshots are read-only copies at a point in time, stored within the same account, and are the basis of file share backup.",
    "source": "Share snapshots (https://learn.microsoft.com/en-us/azure/storage/files/storage-snapshots-files, read 2 Jan 2027)",
    "verified": {
@@ -312,11 +330,11 @@
    "q": "Which identity option lets a Linux VM mount an SMB share without storing the account key?",
    "choices": [
     "A SAS in fstab",
-    "Entra ID Kerberos with a managed identity or domain-joined host",
     "Anonymous access",
+    "Entra ID Kerberos with a managed identity or domain-joined host",
     "A stored access policy"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Entra Kerberos (or AD DS) authentication lets the mount use the host's identity, so no key is written to disk.",
    "source": "Overview - Azure Files Identity-Based Authentication (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview, read 2 Jan 2027)",
    "verified": {
@@ -330,11 +348,11 @@
    "q": "A share's data must be restored to a previous point after a bulk delete. What is the fastest supported route?",
    "choices": [
     "Restore the whole storage account",
-    "Restore from a share snapshot or a backup recovery point",
+    "Wait for replication",
     "Re-upload from a copy",
-    "Wait for replication"
+    "Restore from a share snapshot or a backup recovery point"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Share snapshots and backup recovery points restore the share in place, which is faster than rebuilding the account.",
    "source": "Planning for an Azure Files deployment (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning, read 2 Jan 2027)",
    "verified": {
