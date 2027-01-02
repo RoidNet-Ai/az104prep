@@ -12,7 +12,12 @@
    ],
    "answer": 1,
    "explanation": "Virtual Machine Contributor can manage VMs and their extensions but not the virtual network or other resource types, which is the least privilege asked for.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+    "quote": "This role does not grant you management access to the virtual network or storage account the virtual machines are connected to.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-002",
@@ -25,7 +30,12 @@
    ],
    "answer": 1,
    "explanation": "Role assignments apply at management group, subscription, resource group or individual resource scope, and they inherit downward from the scope chosen.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+    "quote": "In Azure, you can specify a scope at four levels: management group, subscription, resource group, or resource.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-003",
@@ -38,7 +48,12 @@
    ],
    "answer": 1,
    "explanation": "Azure RBAC is additive: effective permissions are the union of all assignments. The Contributor assignment at the narrower scope grants write access there.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+    "quote": "Azure RBAC is an additive model, so your effective permissions are the sum of your role assignments.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-004",
@@ -51,7 +66,12 @@
    ],
    "answer": 1,
    "explanation": "Only Owner and User Access Administrator include Microsoft.Authorization/roleAssignments/write, which is what granting access requires.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+    "quote": "Grants full access to manage all resources, including the ability to assign roles in Azure RBAC.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-005",
@@ -64,11 +84,16 @@
    ],
    "answer": 1,
    "explanation": "Deny assignments, such as those created by a managed application or Blueprints, take precedence over allow assignments.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+    "quote": "If a deny assignment applies, access is blocked. Otherwise, evaluation continues.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-006",
-   "q": "You must give a pipeline write access to blobs only, without letting it read the account keys. Which role do you assign?",
+   "q": "A pipeline must write blobs in one container and nothing else on the storage account. Which role do you assign at the container scope?",
    "choices": [
     "Storage Account Contributor",
     "Storage Blob Data Contributor on the container",
@@ -76,8 +101,13 @@
     "Contributor on the resource group"
    ],
    "answer": 1,
-   "explanation": "Storage Blob Data Contributor grants data-plane read and write on blobs. It does not include the control-plane right to list account keys, which Storage Account Contributor does.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "explanation": "Storage Blob Data Contributor reads, writes and deletes containers and blobs; assigned on the container it covers that container only.",
+   "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+    "quote": "Read, write, and delete Azure Storage containers and blobs.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-007",
@@ -90,7 +120,12 @@
    ],
    "answer": 0,
    "explanation": "actions lists the allowed control-plane operations and notActions subtracts from them, which is how a read-everything-but-secrets role is written.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "Azure custom roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
+    "quote": "If you have data actions, you will add those to the DataActions or NotDataActions properties.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-008",
@@ -103,7 +138,12 @@
    ],
    "answer": 1,
    "explanation": "assignableScopes limits where a custom role can be assigned. A subscription assignment requires that subscription, or a management group above it, to be listed.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "Azure custom roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
+    "quote": "AssignableScopes",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-009",
@@ -116,7 +156,12 @@
    ],
    "answer": 2,
    "explanation": "The hierarchy is a tree: each management group has at most one parent, subscriptions sit under one management group, and policy and RBAC inherit downward.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+    "quote": "Each management group and subscription can support only one parent.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-010",
@@ -129,7 +174,12 @@
    ],
    "answer": 1,
    "explanation": "Assignments inherit from the scope where they are made to every child scope, including subscriptions, resource groups and resources beneath a management group.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+    "quote": "Scopes are structured in a parent-child relationship. You can assign roles at any of these levels of scope.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-011",
@@ -142,7 +192,12 @@
    ],
    "answer": 1,
    "explanation": "A custom role limited to the start, restart and deallocate actions gives exactly that, while Contributor would also allow deletion.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "Azure custom roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
+    "quote": "you can create your own custom roles.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-012",
@@ -155,7 +210,12 @@
    ],
    "answer": 1,
    "explanation": "Backup Operator can perform backup and restore operations in a Recovery Services vault and nothing broader.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+    "quote": "Lets you manage backup services, except removal of backup, vault creation and giving access to others",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-013",
@@ -168,7 +228,12 @@
    ],
    "answer": 1,
    "explanation": "Azure evaluates the effective permissions from all assignments; a deny assignment overrides, and the narrowest scope is not silently overridden by a broader allow.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+    "quote": "If a deny assignment applies, access is blocked. Otherwise, evaluation continues.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-014",
@@ -181,20 +246,30 @@
    ],
    "answer": 1,
    "explanation": "Permissions from all group memberships are combined additively, so the Contributor grant applies.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+    "quote": "Azure RBAC is an additive model, so your effective permissions are the sum of your role assignments.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-015",
-   "q": "You need to audit who assigned roles in the last 30 days. Which log do you query?",
+   "q": "You need to audit who assigned Azure roles on a subscription in the last 30 days. Which log do you query?",
    "choices": [
-    "Activity log of the subscription",
-    "Entra ID audit log",
-    "Log Analytics heartbeat table",
-    "NSG flow logs"
+    "The activity log for the subscription",
+    "The Entra ID sign-in log",
+    "The NSG flow log",
+    "Azure Advisor"
    ],
-   "answer": 1,
-   "explanation": "Role assignment changes are directory operations recorded in the Entra ID audit log, not in the subscription activity log.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "answer": 0,
+   "explanation": "Role assignment writes on a subscription or resource are control-plane operations recorded in the activity log, which keeps events for 90 days.",
+   "source": "Activity Log in Azure Monitor (https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log",
+    "quote": "Azure retains activity log events for 90 days and then deletes them.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-016",
@@ -207,20 +282,30 @@
    ],
    "answer": 1,
    "explanation": "Key Vault Secrets User reads secret contents at the data plane. Key Vault Contributor manages the vault itself and does not grant secret reads.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+    "quote": "Read secret contents. Only works for key vaults that use the 'Azure role-based access control' permission model.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-017",
-   "q": "Which two permissions does the Contributor role deliberately exclude?",
+   "q": "Which two things does the Contributor role deliberately exclude?",
    "choices": [
-    "Read and write",
-    "Granting access and managing resource locks",
-    "Delete and restart",
-    "Tagging and deploying"
+    "Assigning roles in Azure RBAC and managing assignments in Azure Blueprints",
+    "Creating resources and deleting resources",
+    "Reading resource properties and listing resources",
+    "Restarting virtual machines and reading their logs"
    ],
-   "answer": 1,
-   "explanation": "Contributor can create and manage resources but cannot grant access to others (no roleAssignments/write) and cannot manage resource locks without extra rights.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "answer": 0,
+   "explanation": "Contributor manages every resource but cannot assign roles in Azure RBAC or manage Azure Blueprints assignments.",
+   "source": "Azure built-in roles (https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+    "quote": "Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-018",
@@ -233,7 +318,12 @@
    ],
    "answer": 1,
    "explanation": "Policy and custom roles restrict what can be written; a lock blocks changes altogether and does not distinguish templates from manual edits.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "Azure Policy definitions deny effect (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny",
+    "quote": "The deny effect is used to prevent a resource request that doesn't match defined standards through a policy definition and fails the request.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-019",
@@ -246,7 +336,12 @@
    ],
    "answer": 1,
    "explanation": "Moving a subscription in the hierarchy is an RBAC operation that needs rights on both sides; the resources themselves stay in place.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+    "quote": "To move a child subscription or management group the following permissions are needed:",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-020",
@@ -259,7 +354,12 @@
    ],
    "answer": 1,
    "explanation": "Policy assigned at the root management group inherits to every management group, subscription and resource below it.",
-   "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+   "source": "What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+    "quote": "This policy inherits all the Enterprise Agreement (EA) subscriptions that are descendants of that management group and applies to all VMs under those subscriptions.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-021",
@@ -272,20 +372,30 @@
    ],
    "answer": 1,
    "explanation": "Reader at a resource group inherits to its resources, so visible group but invisible resources points at a deny assignment or a resource-scope restriction.",
-   "source": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+   "source": "What is Azure role-based access control (Azure RBAC)? (https://learn.microsoft.com/en-us/azure/role-based-access-control/overview, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+    "quote": "If a deny assignment applies, access is blocked. Otherwise, evaluation continues.",
+    "on": "2 Jan 2027"
+   }
   },
   {
    "id": "rbac-scopes-022",
    "q": "Which role is needed to create a resource lock on a storage account?",
    "choices": [
-    "Reader",
-    "Contributor or Owner",
-    "Storage Blob Data Reader",
+    "Owner or User Access Administrator",
+    "Contributor only",
+    "Reader with a policy exemption",
     "Backup Operator"
    ],
-   "answer": 1,
-   "explanation": "Managing locks requires Microsoft.Authorization/locks/*, which Contributor and Owner include and Reader does not.",
-   "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+   "answer": 0,
+   "explanation": "Managing locks needs the Microsoft.Authorization/locks actions, and of the built-in roles only Owner and User Access Administrator carry them.",
+   "source": "Lock resources to prevent unexpected changes (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources, read 2 Jan 2027)",
+   "verified": {
+    "page": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+    "quote": "Users assigned to the Owner and the User Access Administrator roles have the required access.",
+    "on": "2 Jan 2027"
+   }
   }
  ]
 }
